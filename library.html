@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>লাইব্রেরি · Qurani Life Online Academy</title>
+<meta name="description" content="Qurani Life Online Academy-র শিক্ষার্থীদের জন্য দোয়া, কায়দা ও অন্যান্য বই।">
+<meta name="theme-color" content="#00703A">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:light dark;--g:#00703A;--gd:#00552C;--gold:#E0B415;--bg:light-dark(#F4F7F2,#0B1510);--card:light-dark(#fff,#13211A);--ink:light-dark(#16211B,#E8F0EA);--muted:light-dark(#5E6B63,#9DB0A4);--line:light-dark(#E2E9E3,#25362C);--mint:light-dark(#E7F4EC,#16301F);--sh:0 1px 2px rgba(0,0,0,.05),0 14px 34px -22px rgba(0,60,30,.45)}
+html[data-ql=dark]{color-scheme:dark}html[data-ql=light]{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.6 "Hind Siliguri",Inter,sans-serif}
+a{color:var(--g)}button,input{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .w{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 15px/1.1 Inter,sans-serif}.brand img{width:36px;height:40px;object-fit:contain}
+.brand small{display:block;font-size:10.5px;color:var(--gold);letter-spacing:.08em}
+.sp{flex:1}.who{font-size:13px;color:var(--muted);text-align:right}.who b{color:var(--ink);display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--g);color:#fff;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 18px -10px rgba(0,112,58,.8)}
+.btn:hover{transform:translateY(-1px)}.btn.l{background:transparent;color:var(--g);border:1.5px solid var(--line);box-shadow:none}.btn.s{padding:7px 13px;font-size:13.5px}.btn.gold{background:var(--gold);color:#1d1600}
+.btn:disabled{opacity:.6;cursor:wait}
+main{max-width:1100px;margin:auto;padding:26px 16px 60px}
+h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px}.lead{color:var(--muted);margin:0 0 22px}
+.auth{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--sh);margin-bottom:22px;display:grid;gap:16px;grid-template-columns:1.2fr 1fr}
+@media(max-width:760px){.auth{grid-template-columns:1fr}}
+.auth h3{margin:0 0 4px}.auth p{margin:0;color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:6px;background:var(--mint);padding:4px;border-radius:999px;margin-bottom:12px;width:max-content;max-width:100%;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-weight:700;cursor:pointer;color:var(--muted)}.tabs button.on{background:var(--card);color:var(--g);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+form{display:grid;gap:10px}label span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);outline:none}input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(0,112,58,.15)}
+.err{color:#C2410C;font-weight:600;font-size:13.5px;min-height:20px;margin:0}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px}.cats button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;color:var(--muted)}.cats button.on{border-color:var(--g);color:var(--g);background:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px}
+.bk{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.bk:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(0,80,40,.55)}
+.cov{aspect-ratio:3/4;max-height:250px;width:100%;background:linear-gradient(150deg,#00552C,#00703A 55%,#0C8A4C);display:grid;place-items:center;position:relative;overflow:hidden}
+.cov img{width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(1.05)}
+.cov .ph{color:#F2C832;font:700 46px/1 "Amiri","Hind Siliguri",serif;text-align:center;padding:14px}
+.cov .st{position:absolute;top:10px;left:10px;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:#00552C}
+.cov .st.p{background:#FEF3C7;color:#92400E}.cov .st.c{background:#FEE2E2;color:#991B1B}
+.bk .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.bk h3{margin:0;font-size:17px}.bk .m{font-size:13px;color:var(--muted)}
+.bk .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.empty{text-align:center;color:var(--muted);padding:40px 16px;background:var(--card);border:1px dashed var(--line);border-radius:20px}
+/* reader */
+.rd{position:fixed;inset:0;z-index:100;background:#1a1d1b;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.rd .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0f1411;color:#e7efe9;border-bottom:1px solid #26302a}
+.rd .bar b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rd .bar small{color:#9fb3a6}
+.rd .x{border:0;background:#26302a;color:#fff;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}
+.rd .zm{border:0;background:#26302a;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700}
+.rd .pages{flex:1;overflow:auto;padding:16px 8px 40px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pg{position:relative;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:100%}
+.pg canvas,.pg img{display:block;width:100%;height:auto;pointer-events:none}
+.pg .wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.16;color:#00552C;font:700 15px/1 Inter,sans-serif}
+.pg .wm span{position:absolute;white-space:nowrap;transform:rotate(-28deg)}
+.rd .lock{max-width:560px;width:100%;background:#fff;color:#16211b;border-radius:18px;padding:22px;text-align:center}
+.rd .lock p{color:#5e6b63}
+.rd.veil .pages{filter:blur(22px)}.rd.veil::after{content:attr(data-veil);position:fixed;inset:auto 0 45% 0;text-align:center;color:#fff;font-weight:700;font-size:18px}
+.load{color:#cfe1d6;padding:40px;text-align:center}
+@media print{body *{display:none!important}body::after{content:"এই বই প্রিন্ট করা যাবে না। Qurani Life Online Academy";display:block!important;padding:40px;font-size:20px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16211B;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="brand" href="./"><img src="logo.png" alt=""><span>QURANI LIFE<small>লাইব্রেরি</small></span></a>
+ <span class="sp"></span>
+ <div class="who" id="who" hidden></div>
+ <button class="btn l s" id="out" type="button" hidden>লগআউট</button>
+ <a class="btn l s" href="./">← ওয়েবসাইট</a>
+</div></header>
+<main>
+ <h1>আমাদের লাইব্রেরি</h1>
+ <p class="lead">দোয়া, কায়দা ও শিক্ষার অন্যান্য বই। ভর্তি হওয়া শিক্ষার্থীরা নিজের কোর্সের বই পুরোটা পড়তে পারবেন। অন্যরা প্রথম কয়েকটি পাতা দেখতে পারবেন, আর পুরোটা পড়ার অনুমতি চাইতে পারবেন।</p>
+ <section class="auth" id="auth" hidden>
+  <div>
+   <div class="tabs" role="tablist"><button type="button" class="on" data-t="mlogin">সদস্য লগইন</button><button type="button" data-t="msign">নতুন সদস্য হোন</button><button type="button" data-t="slogin">শিক্ষার্থী লগইন</button></div>
+   <form id="fm" data-mode="mlogin" novalidate>
+    <label class="nm" hidden><span>আপনার নাম</span><input name="name" autocomplete="name"></label>
+    <label class="lg"><span>মোবাইল নম্বর বা ইমেইল</span><input name="login" autocomplete="username"></label>
+    <label class="sid" hidden><span>Student ID (যেমন QL-0012)</span><input name="sid" autocomplete="username"></label>
+    <label><span>পাসওয়ার্ড</span><input name="password" type="password" autocomplete="current-password"></label>
+    <p class="err" aria-live="polite"></p>
+    <button class="btn" type="submit">প্রবেশ করুন</button>
+   </form>
+  </div>
+  <div><h3>কে কী দেখতে পাবেন</h3><p>• <b>ভর্তি হওয়া শিক্ষার্থী</b>: একাডেমি থেকে পাওয়া Student ID ও পাসওয়ার্ড দিয়ে ঢুকলে নিজের কোর্সের বই পুরোটা পড়তে পারবেন।<br>• <b>সদস্য</b>: বিনামূল্যে সদস্য হয়ে প্রথম কয়েকটি পাতা দেখতে পারবেন এবং পুরো বই পড়ার অনুমতি চাইতে পারবেন। একাডেমি অনুমোদন দিলে পুরোটা পড়া যাবে।<br>• বই শুধু এই ওয়েবসাইটের ভেতরেই পড়া যাবে। ডাউনলোড বা প্রিন্টের ব্যবস্থা নেই।</p></div>
+ </section>
+ <div class="cats" id="cats"></div>
+ <div class="grid" id="grid"><div class="empty">লোড হচ্ছে...</div></div>
+</main>
+<div class="rd" id="rd" hidden data-veil="পড়া চালিয়ে যেতে এখানে ফিরে আসুন"><div class="bar"><button class="x" type="button" id="rdx" aria-label="বন্ধ">×</button><b id="rdt"></b><button class="zm" type="button" id="zo">−</button><button class="zm" type="button" id="zi">+</button><small id="rdp"></small></div><div class="pages" id="pages"></div></div>
+<script src="config.js"></script>
+<script>
+const API=(window.QL_CONFIG||{}).API_URL||'';
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bnN=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const st={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const img=(id,w)=>/^https?:/.test(id)?id:'https://lh3.googleusercontent.com/d/'+id+'=w'+(w||1200);
+const post=o=>fetch(API,{method:'POST',body:new URLSearchParams(o)}).then(r=>r.json());
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
+let TOK='',ROLE='',ME=null,ITEMS=[],CAT='';
+function pickTok(){const s=st.get('qlStuTok'),m=st.get('qlMemTok');if(s){TOK=s;ROLE='student'}else if(m){TOK=m;ROLE='member'}else{TOK='';ROLE=''}}
+const STATE={full:['পড়ার অনুমতি আছে',''],preview:['প্রিভিউ',''],pending:['অনুমতির অপেক্ষায়','p'],closed:['অনুমতি দেওয়া হয়নি','c']};
+function card(b){const s=b.state||'preview',pv=(b.preview||[])[0];
+ return `<article class="bk"><div class="cov">${pv?`<img src="${esc(img(pv,500))}" alt="" loading="lazy" draggable="false">`:`<div class="ph">﷽<br><small style="font-size:18px">${esc(b.title)}</small></div>`}${TOK?`<span class="st ${STATE[s][1]}">${STATE[s][0]}</span>`:''}</div>
+ <div class="bd"><h3>${esc(b.title)}</h3>${b.cat?`<span class="m">${esc(b.cat)}</span>`:''}${b.desc?`<span class="m">${esc(b.desc)}</span>`:''}${b.pages?`<span class="m">${bnN(b.pages)} পৃষ্ঠা</span>`:''}
+ <div class="acts">${s==='full'?`<button class="btn s" data-read="${esc(b.id)}">📖 পড়ুন</button>`:`${(b.preview||[]).length?`<button class="btn l s" data-pv="${esc(b.id)}">প্রিভিউ দেখুন</button>`:''}${!TOK?`<button class="btn s gold" data-login>পুরোটা পড়তে লগইন</button>`:s==='preview'||s==='closed'?`<button class="btn s" data-req="${esc(b.id)}">পুরোটা পড়ার অনুমতি চান</button>`:''}`}</div></div></article>`}
+function draw(){const cats=[...new Set(ITEMS.map(b=>b.cat).filter(Boolean))];
+ $('#cats').innerHTML=cats.length>1?['',...cats].map(c=>`<button type="button" data-cat="${esc(c)}" class="${c===CAT?'on':''}">${c?esc(c):'সব বই'}</button>`).join(''):'';
+ const list=ITEMS.filter(b=>!CAT||b.cat===CAT);
+ $('#grid').innerHTML=list.map(card).join('')||`<div class="empty" style="grid-column:1/-1">${TOK&&ROLE==='student'?'আপনার কোর্সের জন্য এখনো কোনো বই যুক্ত হয়নি।':'এখনো কোনো বই যুক্ত হয়নি।'}</div>`}
+async function boot(){pickTok();$('#auth').hidden=!!TOK;$('#out').hidden=!TOK;
+ if(!API){$('#grid').innerHTML='<div class="empty">এই মুহূর্তে লাইব্রেরি খোলা যাচ্ছে না।</div>';return}
+ try{
+  if(TOK){const r=await post({action:'libList',token:TOK});
+   if(!r.ok){st.set(ROLE==='student'?'qlStuTok':'qlMemTok',null);return boot()}
+   ME={name:r.name,id:r.id};ITEMS=r.items;$('#who').hidden=false;$('#who').innerHTML=`<b>${esc(r.name)}</b>${esc(r.id)} · ${ROLE==='student'?'শিক্ষার্থী':'সদস্য'}`;
+  }else{const d=await fetch(API).then(r=>r.json());ITEMS=(d.library||[]).map(b=>({...b,state:'preview'}));$('#who').hidden=true}
+  draw();const q=new URLSearchParams(location.search).get('book');if(q){const b=ITEMS.find(x=>x.id===q);if(b)b.state==='full'?read(b.id):preview(b.id)}
+ }catch(e){$('#grid').innerHTML='<div class="empty">সংযোগে সমস্যা, পেজটি আবার খুলুন।</div>'}}
+/* auth form */
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));const f=$('#fm');f.dataset.mode=b.dataset.t;
+ f.querySelector('.nm').hidden=b.dataset.t!=='msign';f.querySelector('.lg').hidden=b.dataset.t==='slogin';f.querySelector('.sid').hidden=b.dataset.t!=='slogin';f.querySelector('button').textContent=b.dataset.t==='msign'?'সদস্য হোন':'প্রবেশ করুন';f.querySelector('.err').textContent=''});
+$('#fm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=f.dataset.mode,err=f.querySelector('.err'),btn=f.querySelector('button');
+ const v=k=>(f[k].value||'').trim();
+ if(m==='msign'&&(v('name').length<2||v('login').length<5||f.password.value.length<6)){err.textContent='নাম, মোবাইল বা ইমেইল আর কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।';return}
+ if(m==='mlogin'&&(!v('login')||!f.password.value)){err.textContent='মোবাইল/ইমেইল আর পাসওয়ার্ড দিন।';return}
+ if(m==='slogin'&&(!v('sid')||!f.password.value)){err.textContent='Student ID আর পাসওয়ার্ড দিন।';return}
+ btn.disabled=true;err.textContent='অপেক্ষা করুন...';
+ try{const r=m==='slogin'?await post({action:'studentLogin',id:v('sid'),password:f.password.value}):await post({action:m==='msign'?'memberSignup':'memberLogin',name:v('name'),login:v('login'),password:f.password.value});
+  btn.disabled=false;
+  if(!r.ok){err.textContent={'wrong login':'লগইন তথ্য মিলছে না।','locked':'অনেকবার চেষ্টা হয়েছে, ১৫ মিনিট পর চেষ্টা করুন।','login taken':'এই মোবাইল/ইমেইল দিয়ে আগেই সদস্য হওয়া আছে। "সদস্য লগইন" দিয়ে ঢুকুন।'}[r.error]||'কিছু একটা ঠিক হয়নি, আবার চেষ্টা করুন।';return}
+  st.set(m==='slogin'?'qlStuTok':'qlMemTok',r.token);if(m==='msign')toast('স্বাগতম! আপনার সদস্য আইডি '+r.id);err.textContent='';boot()
+ }catch(x){btn.disabled=false;err.textContent='সংযোগে সমস্যা, আবার চেষ্টা করুন।'}});
+$('#out').onclick=()=>{post({action:'logout',token:TOK}).catch(()=>{});st.set('qlStuTok',null);st.set('qlMemTok',null);location.href='library.html'};
+document.addEventListener('click',async e=>{let b;
+ if((b=e.target.closest('[data-cat]'))){CAT=b.dataset.cat;draw();return}
+ if(e.target.closest('[data-login]')){$('#auth').scrollIntoView({behavior:'smooth'});return}
+ if((b=e.target.closest('[data-read]')))return read(b.dataset.read);
+ if((b=e.target.closest('[data-pv]')))return preview(b.dataset.pv);
+ if((b=e.target.closest('[data-req]'))){b.disabled=true;const r=await post({action:'libRequest',token:TOK,id:b.dataset.req}).catch(()=>({}));
+  if(r.ok){const it=ITEMS.find(x=>x.id===b.dataset.req);if(it)it.state=r.state;draw();toast(r.state==='full'?'আপনি বইটি পড়তে পারবেন।':'অনুরোধ পাঠানো হয়েছে। একাডেমি অনুমোদন দিলেই পুরোটা পড়তে পারবেন।')}else{b.disabled=false;toast('অনুরোধ পাঠানো যায়নি, আবার চেষ্টা করুন।')}}});
+/* reader */
+let ZOOM=1,PDFDOC=null;
+const wmText=()=>ME?`${ME.name} · ${ME.id} · Qurani Life`:'Qurani Life Online Academy · প্রিভিউ';
+function wm(){let h='';for(let y=-10;y<120;y+=18)for(let x=-20;x<110;x+=45)h+=`<span style="left:${x}%;top:${y}%">${esc(wmText())}</span>`;return `<div class="wm">${h}</div>`}
+function openRd(t){$('#rdt').textContent=t;$('#pages').innerHTML='<div class="load">লোড হচ্ছে...</div>';$('#rd').hidden=false;document.body.style.overflow='hidden';ZOOM=1}
+function closeRd(){$('#rd').hidden=true;$('#pages').innerHTML='';document.body.style.overflow='';if(PDFDOC){PDFDOC.destroy();PDFDOC=null}}
+$('#rdx').onclick=closeRd;
+function preview(id){const b=ITEMS.find(x=>x.id===id);if(!b)return;openRd(b.title+' · প্রিভিউ');$('#rdp').textContent='';
+ $('#pages').innerHTML=(b.preview||[]).map(p=>`<div class="pg" style="width:min(820px,100%)"><img src="${esc(img(p,1200))}" alt="" draggable="false">${wm()}</div>`).join('')+
+ `<div class="lock"><h3>বাকি পাতাগুলো দেখতে</h3><p>${!TOK?'লগইন বা সদস্য হয়ে পুরো বই পড়ার অনুমতি চাইতে পারেন। ভর্তি হওয়া শিক্ষার্থীরা নিজের কোর্সের বই সরাসরি পড়তে পারেন।':b.state==='pending'?'আপনার অনুরোধ একাডেমির কাছে আছে। অনুমোদন দিলেই এখানে পুরোটা পড়তে পারবেন।':'পুরো বই পড়ার জন্য অনুমতি চান। অনুমোদন পেলে এখানেই পড়তে পারবেন।'}</p>${!TOK?'<button class="btn" type="button" onclick="closeRd();document.getElementById(\'auth\').scrollIntoView({behavior:\'smooth\'})">লগইন / সদস্য হোন</button>':b.state==='preview'||b.state==='closed'?`<button class="btn" type="button" data-req="${esc(b.id)}" onclick="closeRd()">পুরোটা পড়ার অনুমতি চান</button>`:''}</div>`}
+function loadPdfJs(){return window.pdfjsLib?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok()};s.onerror=no;document.head.appendChild(s)})}
+async function read(id){const b=ITEMS.find(x=>x.id===id);if(!b)return;openRd(b.title);
+ try{const [r]=await Promise.all([post({action:'libGet',token:TOK,id}),loadPdfJs()]);
+  if(!r.ok){$('#pages').innerHTML='<div class="load">এই বইটি পড়ার অনুমতি নেই।</div>';return}
+  const raw=atob(r.data),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+  PDFDOC=await pdfjsLib.getDocument({data:bytes}).promise;$('#rdp').textContent=bnN(PDFDOC.numPages)+' পৃষ্ঠা';renderPages()
+ }catch(e){$('#pages').innerHTML='<div class="load">বইটি খোলা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</div>'}}
+async function renderPages(){const host=$('#pages');host.innerHTML='';if(!PDFDOC)return;
+ const W=Math.min(860,host.clientWidth-16)*ZOOM;
+ for(let n=1;n<=PDFDOC.numPages;n++){const box=document.createElement('div');box.className='pg';box.style.width=W+'px';box.innerHTML=wm();host.appendChild(box);
+  const io=new IntersectionObserver(async ents=>{if(!ents[0].isIntersecting)return;io.disconnect();const pg=await PDFDOC.getPage(n);const v1=pg.getViewport({scale:1});const sc=W/v1.width*Math.min(2,window.devicePixelRatio||1);const vp=pg.getViewport({scale:sc});
+   const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;box.style.height='';box.prepend(c);await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise},{rootMargin:'600px'});
+  box.style.height=(W*1.414)+'px';io.observe(box)}}
+$('#zi').onclick=()=>{ZOOM=Math.min(2.2,ZOOM+.2);renderPages()};$('#zo').onclick=()=>{ZOOM=Math.max(.6,ZOOM-.2);renderPages()};
+/* protection: no copying, saving, printing; hide pages when the window loses focus */
+['contextmenu','dragstart','selectstart','copy','cut'].forEach(ev=>document.addEventListener(ev,e=>{if(!$('#rd').hidden||e.target.closest('.cov'))e.preventDefault()}));
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['s','p','c','u','a'].includes(k)){e.preventDefault();toast('এই বই কপি, সেভ বা প্রিন্ট করা যাবে না।')}
+ if(k==='printscreen'||(e.metaKey&&e.shiftKey)){veil(true);try{navigator.clipboard.writeText('')}catch(x){}setTimeout(()=>veil(false),2500)}
+ if(e.key==='Escape'&&!$('#rd').hidden)closeRd()});
+document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'){try{navigator.clipboard.writeText('')}catch(x){}}});
+const veil=on=>$('#rd').classList.toggle('veil',on);
+document.addEventListener('visibilitychange',()=>veil(document.hidden));window.addEventListener('blur',()=>veil(true));window.addEventListener('focus',()=>veil(false));
+boot();
+</script>
+</body>
+</html>
