@@ -152,6 +152,47 @@ td .nm{font-weight:700}td .sm{color:var(--muted);font-size:12px}
 .bt-bar{display:flex;gap:8px;margin-top:6px}
 #rvMediaBox .cur{display:flex;gap:10px;align-items:center}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.kpis .card small{display:block;color:var(--muted);font-weight:600}.kpis .card b{font-size:22px}
+
+/* ===== v10: softer, livelier look + night mode ===== */
+:root{--r:16px;--sh:0 1px 2px rgba(16,40,28,.05),0 12px 30px -20px rgba(16,60,36,.4)}
+.btn{border-radius:999px;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s;box-shadow:0 8px 18px -12px rgba(0,112,58,.9)}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost,.btn.red{box-shadow:none}.btn.gold{box-shadow:0 8px 18px -12px rgba(180,140,0,.9)}.btn.wa{box-shadow:0 8px 18px -12px rgba(37,211,102,.9)}
+.card{border-radius:20px;transition:box-shadow .25s,transform .25s,border-color .25s}
+.card[style*="cursor:pointer"]:hover,.card[data-batch]:hover,.card[data-tstu]:hover{transform:translateY(-2px);box-shadow:0 22px 44px -26px rgba(16,60,36,.55);border-color:color-mix(in srgb,var(--g) 35%,var(--line))}
+.tw{border-radius:20px}tbody tr{transition:background .15s}tbody tr:hover{background:color-mix(in srgb,var(--g) 5%,transparent)}
+input,select,textarea{border-radius:12px}
+.nav a{border-radius:12px;transition:background .15s,color .15s,transform .15s}.nav a:hover{transform:translateX(2px)}
+.chipb{transition:all .15s}.chipb:hover{border-color:var(--g)}
+.top h2{display:flex;align-items:center;gap:8px}.top h2::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgb(34 197 94/.6);animation:livep 2.2s infinite}
+@keyframes livep{70%{box-shadow:0 0 0 8px rgb(34 197 94/0)}100%{box-shadow:0 0 0 0 rgb(34 197 94/0)}}
+#refresh.spin{animation:rpulse .9s ease-in-out infinite}@keyframes rpulse{50%{opacity:.45}}
+.modal,.drawer{border-radius:22px 0 0 22px}.modal{border-radius:22px}
+/* progress: subject + stages + whole path */
+.pathv{display:grid;gap:12px}.pv-sub{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.pv-sub b{font-size:16px;color:var(--g)}.pv-sub span{font-size:12.5px;color:var(--muted);font-weight:700}
+.pv-all{border-top:1px dashed var(--line);padding-top:10px}.pv-all small{display:block;color:var(--muted);font-weight:700;margin-bottom:6px}
+.pv-all div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pv-all span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.pv-all span.d{background:#E7F4EC;color:#00703A;border-color:#BFE3CD}.pv-all span.c{background:#FFF4CC;color:#7A5B00;border-color:#F2D36B}.pv-all em{font-style:normal;color:var(--muted);font-size:11px}
+.sugg{display:grid;gap:6px;margin-top:8px}.sg{display:grid;text-align:left;gap:2px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 12px;cursor:pointer}
+.sg.ok:hover,.sg.on{border-color:var(--g);background:#E7F4EC}.sg:disabled{opacity:.55;cursor:not-allowed}.sg small{color:var(--muted);font-size:12px}
+.selbox{background:linear-gradient(135deg,#E7F4EC,#FFFBEA);border:1px solid #CFE6D8;border-radius:18px;padding:14px 16px}
+/* library + syllabus */
+.bkc{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:start}.bkcov{width:86px;height:112px;border-radius:12px;overflow:hidden;background:linear-gradient(150deg,#00552C,#00703A);display:grid;place-items:center;color:#F2C832;font-weight:800}
+.bkcov img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sylg{display:grid;gap:12px;margin-top:14px}.sylh{display:grid;grid-template-columns:32px 1fr 1fr auto auto;gap:8px;align-items:center}
+.sylh .num{width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800}
+.sylst{margin:10px 0 8px;padding-left:44px;display:grid;gap:6px}.sylst li{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+@media(max-width:700px){.sylh{grid-template-columns:32px 1fr auto auto}.sylh [data-f=en]{grid-column:2/3}.sylst{padding-left:18px}.sylst li{grid-template-columns:1fr auto}.sylst li [data-t=en]{grid-column:1/2}}
+.chk1{display:flex;gap:6px;align-items:center;font-weight:600;margin:4px 0}.chk1 input{width:auto}
+/* night mode */
+html[data-ql=dark]{color-scheme:dark;--bg:#0B1510;--card:#13211A;--ink:#E6EFE9;--muted:#9DB0A4;--line:#26382D;--sh:0 1px 2px rgba(0,0,0,.3),0 14px 34px -20px rgba(0,0,0,.8)}
+html[data-ql=dark] .top{background:rgba(11,21,16,.85);border-color:var(--line)}
+html[data-ql=dark] .tw,html[data-ql=dark] .drawer,html[data-ql=dark] .modal,html[data-ql=dark] .chipb,html[data-ql=dark] .lbox,html[data-ql=dark] .sg{background:var(--card);color:var(--ink)}
+html[data-ql=dark] th{background:#17271F}html[data-ql=dark] input,html[data-ql=dark] select,html[data-ql=dark] textarea{background:#0F1B15;color:var(--ink);border-color:var(--line)}
+html[data-ql=dark] .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}html[data-ql=dark] .btn.red{background:transparent}
+html[data-ql=dark] .tag{background:#1D2E25;color:#CFE1D6}html[data-ql=dark] [style*="background:#fff"]{background:var(--card)!important}
+html[data-ql=dark] .selbox{background:linear-gradient(135deg,#132b1f,#2a2610);border-color:var(--line)}html[data-ql=dark] .pv-all span.d{background:#163a24;color:#7fe0a5;border-color:#21543a}html[data-ql=dark] .pv-all span.c{background:#3a3010;color:#F2C832;border-color:#5a4a12}
+html[data-ql=dark] .sg.ok:hover,html[data-ql=dark] .sg.on{background:#163a24}html[data-ql=dark] .cred{background:#0F1B15;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -207,6 +248,7 @@ td .nm{font-weight:700}td .sm{color:var(--muted);font-size:12px}
    <button class="btn ghost sm" id="langT" type="button" title="বাংলা / English">EN</button>
    <a class="btn ghost sm" id="sheetBtn" href="#" target="_blank" hidden>Google Sheet ↗</a>
    <a class="btn gold sm" id="editBtn" href="index.html#edit" target="_blank" hidden>✎ হোম পেজ এডিট</a>
+   <button class="btn ghost sm" id="themeT" type="button" title="দিনের / রাতের মোড">🌙</button>
    <button class="btn ghost sm" id="refresh" type="button">↻ রিফ্রেশ</button>
    <a class="btn ghost sm" href="index.html" target="_blank">ওয়েবসাইট ↗</a>
   </div>
@@ -703,7 +745,7 @@ function buildLeads(){
 }
 const notesFor=l=>(D.notes||[]).filter(n=>n.Lead===l._tab+':'+l._row).reverse();
 const stageName=i=>{const s=(D.stages||[])[i-1];return s?s.bn:('Stage '+i)};
-const stuOverall=s=>{const n=(D.stages||[]).length||1;const st=Math.max(1,+s.Stage||1);return Math.round(((st-1)+(+s['Stage progress']||0)/100)/n*100)};
+const stuOverall=s=>{const n=(D.stages||[]).length||1;const st=Math.max(1,+s.Stage||1);return Math.round(((st-1)+subjOverall(s)/100)/n*100)};
 
 /* ---------- charts (SVG) ---------- */
 function spark(vals,col){const w=110,h=36,mx=Math.max(1,...vals);const pts=vals.map((v,i)=>[(i/(vals.length-1||1))*w,h-3-(v/mx)*(h-8)]);
@@ -737,6 +779,8 @@ const PAGES=[
  {id:'followups',t:'Follow-ups',s:'আজ ও বাকি থাকা যোগাযোগ',i:'bell',p:'leads',sa:1},
  {id:'students',t:'শিক্ষার্থী',s:'প্রোফাইল, স্টেজ ও অগ্রগতি',i:'grad',p:'students',sec:'শিক্ষা'},
  {id:'batches',t:'ব্যাচ',s:'গ্রুপ ক্লাস ও সময়সূচি',i:'batch',p:'students'},
+ {id:'syllabus',t:'কোর্স ও স্টেজ',s:'প্রতিটি বিষয়ের ধাপ আর পুরো শেখার পথ',i:'chart',p:'students'},
+ {id:'library',t:'লাইব্রেরি ও অনুমতি',s:'PDF বই, পড়ার অনুরোধ আর ওয়েবসাইট সদস্য',i:'idcard',p:'students'},
  {id:'reports',t:'উপস্থিতি ও রিপোর্ট',s:'মাসিক উপস্থিতি ও শিক্ষকদের ক্লাসের হিসাব',i:'chart',p:'students'},
  {id:'ticker',t:'উপরের নোটিশ লাইন',s:'ওয়েবসাইটের উপরে চলমান হলুদ লাইন',i:'ticker',p:'notices',sec:'ওয়েবসাইট'},
  {id:'notices',t:'নোটিশ',s:'ওয়েবসাইটের আপডেট',i:'mega',p:'notices'},
@@ -752,7 +796,7 @@ const PAGES=[
 const allowed=p=>isT()?(p.tr||p.id==='settings'):(!p.tr&&(!p.p||can(p.p))&&(!p.sa||isSA()));
 function navHtml(){let h='',sec='';const due=LEADS.filter(l=>l._fu&&l._fu<=new Date(Date.now()+864e5)&&!['ভর্তি হয়েছে','বাতিল'].includes(l._status)).length,nw=LEADS.filter(l=>l._status==='নতুন').length;
  PAGES.filter(allowed).forEach(p=>{if(p.sec&&p.sec!==sec){sec=p.sec;h+=`<div class="sec">${p.sec}</div>`}
-  const ct=isT()?'':p.id==='leads'&&nw?nw:p.id==='followups'&&due?due:'';
+  const lp=(D&&D.requests||[]).filter(r=>r.Status==='Pending').length;const ct=isT()?'':p.id==='leads'&&nw?nw:p.id==='followups'&&due?due:p.id==='library'&&lp?lp:'';
   const subc=p.sub&&!isT()?LEADS.filter(l=>'l-'+l._tab===p.id&&l._status==='নতুন').length:0;
   h+=`<a href="#${p.id}" class="${p.id===PAGE?'on':''}" ${p.sub?'style="padding-left:30px;font-size:13px"':''}><svg><use href="#i-${p.i}"/></svg>${p.t}${ct?`<span class="ct">${ct}</span>`:subc?`<span class="ct" style="background:#2E4A3B;color:#fff">${subc}</span>`:''}</a>`});
  $('#nav').innerHTML=h}
@@ -761,7 +805,7 @@ function go(){let p=(location.hash||'#overview').slice(1);const pg=PAGES.find(x=
  if(PAGE.startsWith('l-')){LF.type=PAGE.slice(2);window._fromSub=1;return leads()}
  if(PAGE==='leads'&&window._fromSub)LF.type='';
  window._fromSub=0;
- ({classes,mystudents,overview,leads,pipeline,followups,students,batches,ticker,notices,content,accounts,team,activity,settings,reports,reviews:reviewsPage,tcards,hadiya})[PAGE]();}
+ ({classes,mystudents,overview,leads,pipeline,followups,students,batches,ticker,notices,content,accounts,team,activity,settings,reports,reviews:reviewsPage,tcards,hadiya,library,syllabus})[PAGE]();}
 addEventListener('hashchange',()=>D&&go());
 
 async function load(){const r=await api('dashboard');if(!r.ok){toast(em(r.error),1);return}
@@ -773,7 +817,7 @@ $('#loginForm').onsubmit=async e=>{e.preventDefault();const b=e.target.querySele
   if(!r.ok){$('#lerr').textContent=em(r.error)}else{TOKEN=r.token;try{localStorage.setItem('qlTok',TOKEN);sessionStorage.setItem('qlAdminTok',TOKEN)}catch(x){}start()}}
  catch(x){$('#lerr').textContent='সংযোগে সমস্যা, আবার চেষ্টা করুন।'}b.disabled=false};
 function start(){$('#loginView').hidden=true;$('#app').hidden=false;$('#view').innerHTML='<div class="empty">লোড হচ্ছে...</div>';load()}
-$('#logout').onclick=()=>logout();$('#langT').textContent=LG==='en'?'বাং':'EN';document.getElementById('langL').onclick=e=>{e.preventDefault();$('#langT').click()};$('#langT').onclick=()=>{try{localStorage.setItem('qlDashLang',LG==='en'?'bn':'en')}catch(e){}location.reload()};$('#refresh').onclick=()=>load();$('#burger').onclick=()=>$('#side').classList.toggle('on');
+$('#logout').onclick=()=>logout();$('#langT').textContent=LG==='en'?'বাং':'EN';document.getElementById('langL').onclick=e=>{e.preventDefault();$('#langT').click()};$('#langT').onclick=()=>{try{localStorage.setItem('qlDashLang',LG==='en'?'bn':'en')}catch(e){}location.reload()};$('#refresh').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.classList.add('spin');await load();b.disabled=false;b.classList.remove('spin');toast('সব তথ্য নতুন করে আনা হয়েছে')};$('#burger').onclick=()=>$('#side').classList.toggle('on');
 $('#gsearch').addEventListener('keydown',e=>{if(e.key==='Enter'){window._q=e.target.value;location.hash='#leads';if(PAGE==='leads')leads()}});
 
 /* ---------- drawer / modal ---------- */
@@ -887,7 +931,7 @@ function openLead(l){if(!l)return;DR=l;const team=(D.team||[]).filter(u=>u.Activ
  $('#laddn').onclick=async e=>{const t=$('#lnote').value.trim();if(!t)return;e.target.disabled=true;const r=await api('leadNote',{tab:l._tab,row:l._row,note:t});e.target.disabled=false;
   if(r.ok){(D.notes=D.notes||[]).push({Time:new Date().toISOString(),Lead:l._tab+':'+l._row,Note:t,By:USER.name});openLead(l)}else toast(em(r.error),1)};
  const ts=$('#toStu');if(ts)ts.onclick=()=>convertModal(l);
- bindLeadTrial(l);
+ bindLeadTrial(l);const tsb=$('#tsel');if(tsb)tsb.onclick=()=>teacherSelectModal(l);
  const dl=$('#delLead');if(dl)dl.onclick=async()=>{if(!confirm('এই আবেদনটি Sheet থেকে মুছে যাবে, ফেরত আসবে না। মুছবেন?'))return;const r=await api('leadDelete',{tab:l._tab,row:l._row});if(r.ok){toast('মুছে ফেলা হয়েছে');closeAll();load()}else toast(em(r.error),1)};
 }
 function rerender(){navHtml();if(PAGE==='leads')draw();else if(PAGE==='pipeline')pipeline();else if(PAGE==='followups')followups();else if(PAGE==='overview')overview()}
@@ -907,7 +951,7 @@ function stuForm(s={}){const ds=String(s['Class days']||'').split(',');return `<
  <label class="fld"><span>ক্লাসের ধরন</span><select name="Class type" id="sfct"><option value="One-to-one">One-to-one (একক)</option><option value="Batch" ${s['Class type']==='Batch'?'selected':''}>ব্যাচ (গ্রুপ)</option></select></label>
  <label class="fld" id="sfbw"><span>ব্যাচ</span><select name="Batch ID"><option value="">ব্যাচ বেছে নিন</option>${(D.batches||[]).map(b=>`<option value="${esc(b.ID)}" ${s['Batch ID']===b.ID?'selected':''}>${esc(b.Name)} (${esc(b.ID)})</option>`).join('')}</select></label>
  <div class="fld full" id="sfbn" style="display:none;margin-top:-6px"><small style="color:var(--muted)">ব্যাচে দিলে শিক্ষক আর ক্লাসের সময় ব্যাচ থেকে নিজে থেকে বসে যাবে।</small></div>
- <label class="fld full sf1"><span>শিক্ষক (Teacher অ্যাকাউন্ট)</span><select name="Teacher ID"><option value="">এখনো ঠিক হয়নি</option>${teachers().map(t=>`<option value="${esc(t.ID)}" ${s['Teacher ID']===t.ID?'selected':''}>${esc(t.Name)}</option>`).join('')}</select>${teachers().length?'':'<small style="color:var(--muted)">আগে "টিম ও অ্যাকাউন্ট" থেকে Teacher অ্যাকাউন্ট খুলুন।</small>'}</label>
+ <label class="fld full sf1"><span>শিক্ষক (Teacher অ্যাকাউন্ট)</span><select name="Teacher ID"><option value="">এখনো ঠিক হয়নি</option>${teachers().length?`<option value="AUTO" ${!s['Teacher ID']&&!s.ID&&(D.settings||{}).autoAssign!=='NO'?'selected':''}>⚡ নিজে থেকে সবচেয়ে উপযুক্ত শিক্ষক</option>`:''}${teachers().map(t=>`<option value="${esc(t.ID)}" ${s['Teacher ID']===t.ID?'selected':''}>${esc(t.Name)}</option>`).join('')}</select>${teachers().length?'<button type="button" class="btn ghost sm" data-suggest style="margin-top:6px">কে উপযুক্ত দেখুন</button><div class="sugg" hidden></div>':'<small style="color:var(--muted)">আগে "টিম ও অ্যাকাউন্ট" থেকে Teacher অ্যাকাউন্ট খুলুন, অথবা শিক্ষক আবেদন থেকে "নির্বাচন করুন" চাপুন।</small>'}</label>
  <div class="fld full sf1"><span>ক্লাসের দিন</span><div class="chk">${DAYS.map(d=>`<label><input type="checkbox" name="cd" value="${d[0]}" ${ds.includes(d[0])?'checked':''}> ${d[1]}</label>`).join('')}</div></div>
  <label class="fld sf1"><span>ক্লাস শুরুর সময় (বাংলাদেশ সময়)</span><input type="time" name="Class start" value="${esc(s['Class start'])}"></label>
  <label class="fld sf1"><span>ক্লাসের দৈর্ঘ্য</span><select name="Duration">${[20,30,40,45,60,90].map(m=>`<option value="${m}" ${String(s.Duration||30)==String(m)?'selected':''}>${m} মিনিট</option>`).join('')}</select></label>
@@ -952,24 +996,35 @@ function students(){const stg=D.stages||[];
   <span style="flex:1"></span><span class="sm" id="scount" style="color:var(--muted)"></span><button class="btn ghost sm" id="scsv" type="button">⬇ CSV</button><button class="btn gold sm" id="sadd" type="button">+ নতুন শিক্ষার্থী</button></div>
   <div class="tw"><table><thead><tr><th>ID</th><th>নাম</th>${isSA()?'<th>পাসওয়ার্ড</th>':''}<th>কোর্স</th><th>শিক্ষক</th><th>ক্লাস</th><th>বর্তমান স্টেজ</th><th>স্টেজের অগ্রগতি</th><th>পুরো পথ</th><th>অবস্থা</th><th>সর্বশেষ লগইন</th></tr></thead><tbody id="stb"></tbody></table></div>`;
  const f=()=>{const q=SF.q.toLowerCase();return (D.students||[]).filter(s=>(!SF.st||(s.Status||'Active')===SF.st)&&(!SF.stage||String(s.Stage||1)===SF.stage)&&(!SF.teacher||s.Teacher===SF.teacher)&&(!q||Object.values(s).join(' ').toLowerCase().includes(q))).slice().reverse()};
- const dr=()=>{const a=f();$('#scount').textContent=a.length+' জন';$('#stb').innerHTML=a.length?a.map(s=>{const st=+s.Stage||1,p=+s['Stage progress']||0;return `<tr data-stu="${esc(s.ID)}"><td><b>${esc(s.ID)}</b></td><td><div class="nm">${esc(s.Name)}</div><div class="sm">${s['Class type']==='Batch'?`<span class="tag" style="background:#FFF4CC;color:#7A5B00">ব্যাচ ${esc(s['Batch ID'])}</span> `:''}${esc(s.Country||'')}</div></td>${isSA()?`<td><code>${esc(s.Password||'—')}</code></td>`:''}<td>${esc(s.Course)}</td><td>${esc(s.Teacher||'—')}</td><td><span class="sm">${esc(schedText(s)||'—')}</span></td><td><div class="mini">${stg.map((x,i)=>`<i class="${i+1<st?'d':i+1===st?'c':''}" title="${esc(x.bn)}"></i>`).join('')}</div><div class="sm" style="margin-top:3px">${st}. ${esc(stageName(st))}</div></td><td><div class="bar"><i style="width:${p}%"></i></div><div class="sm">${p}%${s['Current lesson']?' · '+esc(s['Current lesson']):''}</div></td><td><b>${stuOverall(s)}%</b></td><td><span class="pill" style="color:${{Active:'#00703A',Paused:'#D97706',Completed:'#2563EB',Left:'#9CA3AF'}[s.Status||'Active']}">${SSTB[s.Status||'Active']}</span></td><td><span class="sm">${s['Last login']?ago(parseTs(s['Last login'])):'কখনো না'}</span></td></tr>`}).join(''):`<tr><td colspan="11" style="text-align:center;padding:30px;color:var(--muted)">কোনো শিক্ষার্থী নেই। লিড থেকে "শিক্ষার্থী বানান" বা "+ নতুন শিক্ষার্থী" দিয়ে যোগ করুন।</td></tr>`};
+ const dr=()=>{const a=f();$('#scount').textContent=a.length+' জন';$('#stb').innerHTML=a.length?a.map(s=>{const st=+s.Stage||1,p=+s['Stage progress']||0;return `<tr data-stu="${esc(s.ID)}"><td><b>${esc(s.ID)}</b>${s.Roll?`<div class="sm" style="color:var(--muted)">রোল ${esc(s.Roll)}</div>`:''}</td><td><div class="nm">${esc(s.Name)}</div><div class="sm">${s['Class type']==='Batch'?`<span class="tag" style="background:#FFF4CC;color:#7A5B00">ব্যাচ ${esc(s['Batch ID'])}</span> `:''}${esc(s.Country||'')}</div></td>${isSA()?`<td><code>${esc(s.Password||'—')}</code></td>`:''}<td>${esc(s.Course)}</td><td>${esc(s.Teacher||'—')}</td><td><span class="sm">${esc(schedText(s)||'—')}</span></td><td><div class="mini">${stg.map((x,i)=>`<i class="${i+1<st?'d':i+1===st?'c':''}" title="${esc(x.bn)}"></i>`).join('')}</div><div class="sm" style="margin-top:3px">${st}. ${esc(stageName(st))}${steps(st).length?` · ধাপ ${Math.max(1,+s['Subject stage']||1)}/${steps(st).length}`:''}</div></td><td><div class="bar"><i style="width:${p}%"></i></div><div class="sm">${p}%${s['Current lesson']?' · '+esc(s['Current lesson']):''}</div></td><td><b>${stuOverall(s)}%</b></td><td><span class="pill" style="color:${{Active:'#00703A',Paused:'#D97706',Completed:'#2563EB',Left:'#9CA3AF'}[s.Status||'Active']}">${SSTB[s.Status||'Active']}</span></td><td><span class="sm">${s['Last login']?ago(parseTs(s['Last login'])):'কখনো না'}</span></td></tr>`}).join(''):`<tr><td colspan="11" style="text-align:center;padding:30px;color:var(--muted)">কোনো শিক্ষার্থী নেই। লিড থেকে "শিক্ষার্থী বানান" বা "+ নতুন শিক্ষার্থী" দিয়ে যোগ করুন।</td></tr>`};
  [['#sq','q','input'],['#ss','st','change'],['#sg','stage','change'],['#stc','teacher','change']].forEach(([id,k,ev])=>$(id).addEventListener(ev,e=>{SF[k]=e.target.value;dr()}));
  $('#scsv').onclick=()=>{const rows=f();const keys=Object.keys(rows[0]||{}).filter(k=>!k.startsWith('_'));const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const s='﻿'+[keys.map(q).join(','),...rows.map(r=>keys.map(k=>r[k]).map(q).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='qurani-life-students.csv';a.click()};
  $('#sadd').onclick=()=>{openModal(`<h3>নতুন শিক্ষার্থী</h3><form id="naf">${stuForm()}<p class="err" id="naerr"></p><div style="display:flex;gap:8px"><button class="btn">তৈরি করুন</button><button class="btn ghost" type="button" data-close>বাতিল</button></div></form>`);
   $('#naf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.btn');b.disabled=true;const fo=stuObj(e.target);const r=await api('studentSave',{fields:fo});b.disabled=false;if(r.ok){$('#modal').innerHTML=`<h3>✅ শিক্ষার্থী যোগ হয়েছে</h3>${credBox(r.id,r.password,fo)}`;load()}else $('#naerr').textContent=em(r.error)}};
  dr()}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-stu]');if(r&&!isT())openStudent(r.dataset.stu)});
+const steps=i=>((D.stages||[])[i-1]||{}).steps||[];
+const subjOverall=s=>{const st=steps(+s.Stage||1),k=Math.max(1,+s['Subject stage']||1);return st.length?Math.round(((k-1)+(+s['Stage progress']||0)/100)/st.length*100):(+s['Stage progress']||0)};
+function pathView(s){const cur=Math.max(1,+s.Stage||1),k=Math.max(1,+s['Subject stage']||1),p=+s['Stage progress']||0,stp=steps(cur),sub=(D.stages||[])[cur-1]||{};
+ return `<div class="pathv"><div class="pv-sub"><b>${esc(sub.bn||stageName(cur))}</b><span>${stp.length?`ধাপ ${k}/${stp.length} · বিষয়ের ${subjOverall(s)}% সম্পন্ন`:p+'%'}</span></div>
+ ${stp.length?`<div class="stepper sm2">${stp.map((x,i)=>{const n=i+1,c=n<k?'d':n===k?'c':'';return `<div class="st ${c}"><i>${n<k?'✓':n}</i><span>${esc(x.bn)}</span><small>${n<k?'সম্পন্ন':n===k?p+'%':'সামনে'}</small></div>`}).join('')}</div>`:''}
+ <div class="pv-all"><small>পুরো শেখার পথ</small><div>${(D.stages||[]).map((x,i)=>{const n=i+1,c=n<cur?'d':n===cur?'c':'';return `<span class="${c}">${n<cur?'✓ ':n===cur?'● ':''}${esc(x.bn)}</span>`}).join('<em>→</em>')}</div>${cur<(D.stages||[]).length?`<p class="sm" style="margin:6px 0 0;color:var(--muted)">সামনে বাকি: ${(D.stages||[]).slice(cur).map(x=>esc(x.bn)).join(', ')}</p>`:''}</div></div>`}
+function progFields(s){const cur=Math.max(1,+s.Stage||1),k=Math.max(1,+s['Subject stage']||1);
+ return `<label class="fld"><span>বিষয় (শেখার পথে কোথায়)</span><select name="stage">${(D.stages||[]).map((x,i)=>`<option value="${i+1}" ${i+1===cur?'selected':''}>${i+1}. ${esc(x.bn)}</option>`).join('')}</select></label>
+ <label class="fld"><span>এই বিষয়ের ধাপ</span><select name="sstage">${stageOpts(cur,k)}</select></label>`}
+const stageOpts=(cur,k)=>{const st=steps(cur);return st.length?st.map((x,i)=>`<option value="${i+1}" ${i+1===k?'selected':''}>${i+1}. ${esc(x.bn)}</option>`).join(''):'<option value="1">ধাপ ঠিক করা নেই ("কোর্স ও স্টেজ" পাতায় যোগ করুন)</option>'};
+function bindProg(f){if(!f||!f.stage)return;f.stage.addEventListener('change',()=>{f.sstage.innerHTML=stageOpts(+f.stage.value,1);f.pct.value=0;const pv=$('#pv');if(pv)pv.textContent='0%'})}
 function stepper(st,p){return `<div class="stepper">${(D.stages||[]).map((s,i)=>{const n=i+1,c=n<st?'d':n===st?'c':'';return `<div class="st ${c}"><i>${n<st?'✓':n}</i><span>${esc(s.bn)}</span><small>${n<st?'সম্পন্ন':n===st?p+'%':'সামনে'}</small></div>`}).join('')}</div>`}
 function openStudent(id){const s=(D.students||[]).find(x=>x.ID===id);if(!s)return;const st=+s.Stage||1,p=+s['Stage progress']||0;
  const hist=(D.progress||[]).filter(x=>x['Student ID']===id).reverse();const d=digits(s.WhatsApp);
- openDrawer(`<div class="dh"><div><span class="tag">${esc(s.ID)}</span> <span class="sm" style="color:var(--muted)">যোগ দিয়েছে ${fmtD(parseTs(s.Joined))}</span><h3>${esc(s.Name)}</h3><div class="sm" style="color:var(--muted)">${esc(s.Course||'')} ${s.Teacher?'· শিক্ষক: '+esc(s.Teacher):''}</div></div><button class="x" data-close>×</button></div>
+ openDrawer(`<div class="dh"><div><span class="tag">${esc(s.ID)}</span>${s.Roll?` <span class="tag" style="background:#FFF4CC;color:#7A5B00">রোল ${esc(s.Roll)}</span>`:''} <span class="sm" style="color:var(--muted)">যোগ দিয়েছে ${fmtD(parseTs(s.Joined))}</span><h3>${esc(s.Name)}</h3><div class="sm" style="color:var(--muted)">${esc(s.Course||'')} ${s.Teacher?'· শিক্ষক: '+esc(s.Teacher):''}</div></div><button class="x" data-close>×</button></div>
  <div class="db">
   <div class="sect" style="display:flex;gap:8px;flex-wrap:wrap">${d?`<a class="btn wa sm" target="_blank" href="https://wa.me/${d}">WhatsApp</a>`:''}<button class="btn ghost sm" id="srp" type="button">🔑 নতুন পাসওয়ার্ড</button>${isSA()?'<button class="btn red sm" id="sdel" type="button">মুছুন</button>':''}</div>
   ${isSA()?`<div class="sect"><h4>লগইন তথ্য</h4><div class="cred" style="margin:0">লিংক: ${esc(SITE)}student.html<br>Student ID: <b>${esc(s.ID)}</b><br>পাসওয়ার্ড: <b>${esc(s.Password||'জানা নেই, নতুন পাসওয়ার্ড দিন')}</b></div>${s.Password?`<div style="margin-top:8px">${credBtns(s.ID,s.Password,s)}</div>`:''}</div>`:''}
-  <div class="sect card" style="box-shadow:none"><h4>শেখার পথ · মোট ${stuOverall(s)}%</h4>${stepper(st,p)}<div class="bar" style="margin-top:8px"><i style="width:${stuOverall(s)}%"></i></div></div>
+  <div class="sect card" style="box-shadow:none"><h4>শেখার পথ · মোট ${stuOverall(s)}%</h4>${pathView(s)}<div class="bar" style="margin-top:8px"><i style="width:${stuOverall(s)}%"></i></div></div>
   <div class="sect"><h4>অগ্রগতি আপডেট করুন</h4><form id="pf" class="f2">
-   <label class="fld"><span>স্টেজ</span><select name="stage">${(D.stages||[]).map((x,i)=>`<option value="${i+1}" ${i+1===st?'selected':''}>${i+1}. ${esc(x.bn)}</option>`).join('')}</select></label>
-   <label class="fld"><span>এই স্টেজে অগ্রগতি: <b id="pv">${p}%</b></span><input type="range" name="pct" min="0" max="100" step="5" value="${p}" style="padding:0;border:0;box-shadow:none"></label>
+   ${progFields(s)}
+   <label class="fld"><span>এই ধাপে অগ্রগতি: <b id="pv">${p}%</b></span><input type="range" name="pct" min="0" max="100" step="5" value="${p}" style="padding:0;border:0;box-shadow:none"></label>
    <label class="fld"><span>বর্তমান পাঠ</span><input name="lesson" value="${esc(s['Current lesson'])}" placeholder="যেমন: সবক ১২, পারা ৫, সূরা মুলক"></label>
    <label class="fld"><span>নোট (শিক্ষার্থী দেখতে পাবে)</span><input name="note" placeholder="যেমন: মাখরাজ ভালো হয়েছে"></label>
    <div class="full"><button class="btn">অগ্রগতি সেভ করুন</button></div></form></div>
@@ -977,9 +1032,9 @@ function openStudent(id){const s=(D.students||[]).find(x=>x.ID===id);if(!s)retur
   <div class="sect"><h4>অগ্রগতির ইতিহাস (${hist.length})</h4><div class="tl">${hist.slice(0,30).map(h=>`<div class="it"><b>${esc(stageName(+h.Stage))}</b> · ${esc(h['Stage progress'])}% ${h.Lesson?'· '+esc(h.Lesson):''}${h.Note?`<div>${esc(h.Note)}</div>`:''}<small>${esc(h.By)} · ${fmt(parseTs(h.Time))}</small></div>`).join('')||'<div class="sm" style="color:var(--muted)">এখনো কোনো আপডেট নেই</div>'}</div></div>
   <div class="sect"><h4>প্রোফাইল</h4><form id="ef">${stuForm(s)}<button class="btn ghost">প্রোফাইল সেভ করুন</button></form></div>
  </div>`);
- const pf=$('#pf');pf.pct.oninput=e=>$('#pv').textContent=e.target.value+'%';
+ const pf=$('#pf');pf.pct.oninput=e=>$('#pv').textContent=e.target.value+'%';bindProg(pf);
  pf.onsubmit=async e=>{e.preventDefault();const b=pf.querySelector('.btn');b.disabled=true;const f=formObj(pf);const r=await api('studentProgress',{id,...f});b.disabled=false;
-  if(r.ok){Object.assign(s,{Stage:f.stage,'Stage progress':f.pct,'Current lesson':f.lesson});(D.progress=D.progress||[]).push({Time:new Date().toISOString(),'Student ID':id,Stage:f.stage,'Stage progress':f.pct,Lesson:f.lesson,Note:f.note,By:USER.name});toast('অগ্রগতি সেভ হয়েছে');openStudent(id);if(PAGE==='students')students()}else toast(em(r.error),1)};
+  if(r.ok){Object.assign(s,{Stage:f.stage,'Subject stage':f.sstage,'Stage progress':f.pct,'Current lesson':f.lesson});(D.progress=D.progress||[]).push({Time:new Date().toISOString(),'Student ID':id,Stage:f.stage,'Subject stage':f.sstage,'Stage progress':f.pct,Lesson:f.lesson,Note:f.note,By:USER.name});toast('অগ্রগতি সেভ হয়েছে');openStudent(id);if(PAGE==='students')students()}else toast(em(r.error),1)};
  $('#ef').onsubmit=async e=>{e.preventDefault();const f=stuObj(e.target);const r=await api('studentSave',{id,fields:f,mail:'YES'});if(r.ok){Object.assign(s,f);s.Teacher=(teachers().find(t=>t.ID===f['Teacher ID'])||{}).Name||'';toast('প্রোফাইল সেভ হয়েছে');if(PAGE==='students')students();if(r.assigned)assignedModal(s,r.mailed)}else toast(em(r.error),1)};
  $('#srp').onclick=()=>passModal(s.Name,async np=>{const r=await api('studentResetPass',{id,newPass:np});if(r.ok){s.Password=r.password;openModal(`<h3>🔑 নতুন পাসওয়ার্ড</h3>${credBox(id,r.password,s)}`);if(PAGE==='students')students()}else toast(em(r.error),1)});
  const sd=$('#sdel');if(sd)sd.onclick=async()=>{if(!confirm(s.Name+'-এর অ্যাকাউন্ট মুছে যাবে, ফেরত আসবে না। মুছবেন?'))return;const r=await api('studentDelete',{id});if(r.ok){toast('মুছে ফেলা হয়েছে');closeAll();load()}else toast(em(r.error),1)};
@@ -1026,10 +1081,16 @@ function userModal(u){const P=String(u&&u.Permissions||'').split(',');
   <label class="fld"><span>ভূমিকা</span><select name="Role" id="urole"><option value="employee">Employee</option><option value="teacher" ${u&&u.Role==='teacher'?'selected':''}>Teacher</option><option value="superadmin" ${u&&u.Role==='superadmin'?'selected':''}>Super Admin</option></select></label>
   <label class="fld"><span>ফোন (শুধু অ্যাডমিন দেখবে)</span><input name="Phone" value="${esc(u&&u.Phone)}"></label>
   ${u?`<label class="fld"><span>অবস্থা</span><select name="Active"><option value="YES">চালু</option><option value="NO" ${u.Active==='NO'?'selected':''}>বন্ধ (লগইন করতে পারবে না)</option></select></label>`:`<label class="fld"><span>পাসওয়ার্ড (খালি রাখলে নিজে থেকে তৈরি হবে)</span><input name="Password" minlength="6"></label>`}</div>
+  <div class="f2 full" id="tchbox" style="grid-column:1/-1"><label class="fld"><span>ইমেইল (লগইন তথ্য ও আজকের ক্লাসের তালিকা যাবে)</span><input name="Email" type="email" value="${esc(u&&u.Email)}"></label>
+   <label class="fld"><span>কোন কোর্স পড়ান (কমা দিয়ে)</span><input name="Courses" value="${esc(u&&u.Courses)}" placeholder="যেমন: Noorani Qaida, Nazera, Hifz"></label>
+   <div class="fld" style="grid-column:1/-1"><span>কোন দিন ফ্রি (খালি = সব দিন)</span><div class="chk">${DAYS.map(d=>`<label><input type="checkbox" name="fday" value="${d[0]}" ${String(u&&u['Free days']||'').split(',').includes(d[0])?'checked':''}> ${d[1]}</label>`).join('')}</div></div>
+   <label class="fld"><span>ফ্রি সময় শুরু (বাংলাদেশ)</span><input type="time" name="Free from" value="${esc(String(u&&u['Free from']||'').slice(0,5))}"></label>
+   <label class="fld"><span>ফ্রি সময় শেষ</span><input type="time" name="Free to" value="${esc(String(u&&u['Free to']||'').slice(0,5))}"></label>
+   <label class="fld"><span>সর্বোচ্চ কতজন শিক্ষার্থী</span><input type="number" min="0" name="Max students" value="${esc(u&&u['Max students'])}" placeholder="খালি = সীমা নেই"></label></div>
   <div class="fld" id="permbox"><span style="font-size:12.5px;font-weight:600;color:var(--muted)">Employee কোন বিভাগ দেখতে পারবে</span><div class="chk">${Object.entries(PERMN).map(([k,v])=>`<label><input type="checkbox" name="perm" value="${k}" ${u?(P.includes(k)?'checked':''):(k==='leads'||k==='students'?'checked':'')}> ${v}</label>`).join('')}</div></div>
   <p class="err" id="umerr"></p><div style="display:flex;gap:8px"><button class="btn">সেভ করুন</button><button class="btn ghost" type="button" data-close>বাতিল</button></div></form>`);
- const pb=()=>$('#permbox').hidden=$('#urole').value!=='employee';$('#urole').onchange=pb;pb();
- $('#umf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const f=Object.fromEntries(fd);f.Permissions=fd.getAll('perm');delete f.perm;f.Username=f.Username.trim().toLowerCase();
+ const pb=()=>{$('#permbox').hidden=$('#urole').value!=='employee';$('#tchbox').hidden=$('#urole').value!=='teacher'};$('#urole').onchange=pb;pb();
+ $('#umf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const f=Object.fromEntries(fd);f.Permissions=fd.getAll('perm');delete f.perm;f['Free days']=fd.getAll('fday').join(',');delete f.fday;f.Username=f.Username.trim().toLowerCase();
   const r=await api('userSave',u?{id:u.ID,fields:f}:{fields:f});
   if(!r.ok){$('#umerr').textContent=em(r.error);return}
   if(r.password)$('#modal').innerHTML=`<h3>✅ অ্যাকাউন্ট তৈরি হয়েছে</h3><div class="cred">লগইন: ${esc(SITE)}admin.html<br>Username: <b>${esc(f.Username)}</b><br>পাসওয়ার্ড: <b>${esc(r.password)}</b></div><p class="sm" style="color:var(--muted)">"টিম ও অ্যাকাউন্ট" পেজে এই তথ্য সবসময় দেখা যাবে।</p><button class="btn ghost" data-close type="button">বন্ধ</button>`;
@@ -1171,10 +1232,10 @@ function openTStudent(id){const s=(D.students||[]).find(x=>x.ID===id);if(!s)retu
  const hist=(D.progress||[]).filter(x=>x['Student ID']===id).reverse();const lead=(D.myLeads||[]).find(l=>l._student===id);
  const lkv=lead?Object.keys(lead).filter(k=>!k.startsWith('_')&&!['Status','Assigned to','Follow-up','Sent via'].includes(k)&&String(lead[k]).trim()).map(k=>`<dt>${esc(k)}</dt><dd>${esc(lead[k])}</dd>`).join(''):'';
  openDrawer(`<div class="dh"><div><span class="tag">${esc(s.ID)}</span><h3>${esc(s.Name)}</h3><div class="sm" style="color:var(--muted)">${esc(s.Course||'')} ${s.Age?'· বয়স '+esc(s.Age):''} ${s.Country?'· '+esc(s.Country):''}</div><div class="sm" style="margin-top:4px">🗓 ${esc(schedText(s)||'ক্লাসের সময় ঠিক হয়নি')}</div></div><button class="x" data-close>×</button></div>
- <div class="db"><div class="sect card" style="box-shadow:none"><h4>শেখার পথ · মোট ${stuOverall(s)}%</h4>${stepper(st,p)}</div>
+ <div class="db"><div class="sect card" style="box-shadow:none"><h4>শেখার পথ · মোট ${stuOverall(s)}%</h4>${pathView(s)}</div>
   <div class="sect"><h4>অগ্রগতি আপডেট করুন</h4><form id="pf" class="f2">
-   <label class="fld"><span>স্টেজ</span><select name="stage">${(D.stages||[]).map((x,i)=>`<option value="${i+1}" ${i+1===st?'selected':''}>${i+1}. ${esc(x.bn)}</option>`).join('')}</select></label>
-   <label class="fld"><span>এই স্টেজে অগ্রগতি: <b id="pv">${p}%</b></span><input type="range" name="pct" min="0" max="100" step="5" value="${p}" style="padding:0;border:0;box-shadow:none"></label>
+   ${progFields(s)}
+   <label class="fld"><span>এই ধাপে অগ্রগতি: <b id="pv">${p}%</b></span><input type="range" name="pct" min="0" max="100" step="5" value="${p}" style="padding:0;border:0;box-shadow:none"></label>
    <label class="fld"><span>বর্তমান পাঠ</span><input name="lesson" value="${esc(s['Current lesson'])}" placeholder="যেমন: সবক ১২, সূরা মুলক"></label>
    <label class="fld"><span>নোট (শিক্ষার্থী দেখতে পাবে)</span><input name="note" placeholder="যেমন: মাখরাজ ভালো হয়েছে"></label>
    <div class="full"><button class="btn">অগ্রগতি সেভ করুন</button></div></form></div>
@@ -1182,9 +1243,9 @@ function openTStudent(id){const s=(D.students||[]).find(x=>x.ID===id);if(!s)retu
   <div class="sect"><h4>অগ্রগতির ইতিহাস</h4><div class="tl">${hist.slice(0,30).map(h=>`<div class="it"><b>${esc(stageName(+h.Stage))}</b> · ${esc(h['Stage progress'])}% ${h.Lesson?'· '+esc(h.Lesson):''}${h.Note?`<div>${esc(h.Note)}</div>`:''}<small>${esc(h.By)} · ${fmt(parseTs(h.Time))}</small></div>`).join('')||'<div class="sm" style="color:var(--muted)">এখনো কোনো আপডেট নেই</div>'}</div></div>
   ${lkv?`<div class="sect"><h4>ভর্তির সময়ের তথ্য</h4><dl class="kv">${lkv}</dl></div>`:''}
   <div class="sect">${academyBox()}</div></div>`);
- const pf=$('#pf');pf.pct.oninput=e=>$('#pv').textContent=e.target.value+'%';
+ const pf=$('#pf');pf.pct.oninput=e=>$('#pv').textContent=e.target.value+'%';bindProg(pf);
  pf.onsubmit=async e=>{e.preventDefault();const b=pf.querySelector('.btn');b.disabled=true;const f=formObj(pf);const r=await api('studentProgress',{id,...f});b.disabled=false;
-  if(r.ok){Object.assign(s,{Stage:f.stage,'Stage progress':f.pct,'Current lesson':f.lesson});(D.progress=D.progress||[]).push({Time:new Date().toISOString(),'Student ID':id,Stage:f.stage,'Stage progress':f.pct,Lesson:f.lesson,Note:f.note,By:USER.name});toast('অগ্রগতি সেভ হয়েছে');openTStudent(id);go()}else toast(em(r.error),1)}}
+  if(r.ok){Object.assign(s,{Stage:f.stage,'Subject stage':f.sstage,'Stage progress':f.pct,'Current lesson':f.lesson});(D.progress=D.progress||[]).push({Time:new Date().toISOString(),'Student ID':id,Stage:f.stage,'Subject stage':f.sstage,'Stage progress':f.pct,Lesson:f.lesson,Note:f.note,By:USER.name});toast('অগ্রগতি সেভ হয়েছে');openTStudent(id);go()}else toast(em(r.error),1)}}
 
 /* ---------- ACTIVITY ---------- */
 function activity(){const L=D.log||[];$('#view').innerHTML=`<div class="tw"><table><thead><tr><th>সময়</th><th>কে</th><th>কাজ</th><th>বিস্তারিত</th></tr></thead><tbody>${L.map(x=>`<tr style="cursor:default"><td><span class="sm">${fmt(parseTs(x.Time))}</span></td><td><b>${esc(x.User)}</b></td><td><span class="tag">${esc(x.Action)}</span></td><td style="white-space:normal">${esc(x.Details)}</td></tr>`).join('')||'<tr><td colspan=4 style="text-align:center;padding:30px">এখনো কিছু নেই</td></tr>'}</tbody></table></div>`}
@@ -1199,6 +1260,80 @@ function settings(){$('#view').innerHTML=`<div class="grid c11"><div class="card
  if(isSA())siteSettings();
  $('#cpf').onsubmit=async e=>{e.preventDefault();const f=formObj(e.target);if(f.newPass!==f.again){$('#cperr').textContent='দুটো পাসওয়ার্ড মেলেনি।';return}const r=await api('changePass',{oldPass:f.oldPass,newPass:f.newPass});if(r.ok){toast('পাসওয়ার্ড বদলানো হয়েছে');e.target.reset();$('#cperr').textContent=''}else $('#cperr').textContent=em(r.error)}}
 
+
+/* ---------- v10: automation, library, syllabus ---------- */
+function teacherSelectModal(l){const nm=pick(l,['name'])||l._name,subj=pick(l,['teaching subject','subject']);
+ openModal(`<h3>👳 শিক্ষক হিসেবে নির্বাচন</h3><p class="sm" style="color:var(--muted);margin-top:0">${esc(l._id)} · ${esc(nm)}</p><form id="tsf"><div class="f2">
+  <label class="fld"><span>নাম (যেভাবে দেখাবে)</span><input name="Name" value="${esc(nm)}"></label>
+  <label class="fld"><span>কোন কোর্স পড়াবেন (কমা দিয়ে)</span><input name="Courses" value="${esc(subj)}" placeholder="যেমন: Noorani Qaida, Nazera, Hifz"></label>
+  <div class="fld" style="grid-column:1/-1"><span>কোন দিন ফ্রি (খালি = সব দিন)</span><div class="chk">${DAYS.map(d=>`<label><input type="checkbox" name="fday" value="${d[0]}"> ${d[1]}</label>`).join('')}</div></div>
+  <label class="fld"><span>ফ্রি সময় শুরু (বাংলাদেশ)</span><input type="time" name="Free from"></label><label class="fld"><span>ফ্রি সময় শেষ</span><input type="time" name="Free to"></label>
+  <label class="fld"><span>সর্বোচ্চ কতজন শিক্ষার্থী</span><input type="number" min="0" name="Max students" placeholder="খালি = সীমা নেই"></label></div>
+  <p class="sm" style="color:var(--muted)">এই তথ্য দেখে সিস্টেম নতুন শিক্ষার্থীর জন্য উপযুক্ত শিক্ষক বাছাই করবে। পরে "টিম ও অ্যাকাউন্ট" থেকে বদলানো যাবে।</p>
+  <p class="err" id="tserr"></p><div style="display:flex;gap:8px"><button class="btn">নির্বাচন করে অ্যাকাউন্ট খুলুন</button><button class="btn ghost" type="button" data-close>বাতিল</button></div></form>`);
+ $('#tsf').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('.btn');b.disabled=true;const fd=new FormData(e.target);const f=Object.fromEntries(fd);f['Free days']=fd.getAll('fday').join(',');delete f.fday;
+  const r=await api('teacherSelect',{row:l._row,fields:f});b.disabled=false;if(!r.ok){$('#tserr').textContent=r.error==='already selected'?'এই আবেদনকারী আগেই নির্বাচিত হয়েছেন (Username: '+(r.username||'')+')।':em(r.error);return}
+  const d=digits(r.phone),msg=`আসসালামু আলাইকুম।\nআলহামদুলিল্লাহ, Qurani Life Online Academy-তে আপনি শিক্ষক হিসেবে নির্বাচিত হয়েছেন।\n\nলগইন: ${SITE}admin.html\nUsername: ${r.username}\nপাসওয়ার্ড: ${r.password}\n\nলগইন করে আপনার ক্লাস ও শিক্ষার্থী দেখতে পারবেন। প্রতিটি ক্লাস শেষে "ক্লাস শেষ, রিপোর্ট দিন" চাপবেন। প্রথমবার লগইনের পর পাসওয়ার্ড বদলে নিন।`;window._tm=msg;
+  $('#modal').innerHTML=`<h3>✅ ${esc(r.name)} এখন শিক্ষক</h3>${r.mailed?'<p class="okline">✉️ শিক্ষকের ইমেইলে লগইন তথ্য পাঠানো হয়েছে।</p>':''}<div class="cred">লগইন: ${esc(SITE)}admin.html<br>Username: <b>${esc(r.username)}</b><br>পাসওয়ার্ড: <b>${esc(r.password)}</b></div><div style="display:flex;gap:8px;flex-wrap:wrap">${d?`<a class="btn wa sm" target="_blank" href="https://wa.me/${d}?text=${encodeURIComponent(msg)}">WhatsApp-এ লগইন তথ্য পাঠান</a>`:''}<button class="btn ghost sm" type="button" onclick="navigator.clipboard.writeText(window._tm).then(()=>toast('কপি হয়েছে'))">কপি করুন</button><button class="btn ghost sm" data-close type="button">বন্ধ</button></div>`;load()}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-suggest]');if(!b)return;const form=b.closest('form');const box=form.querySelector('.sugg');const f=stuObj(form);f['Teacher ID']='';
+ b.disabled=true;box.hidden=false;box.innerHTML='<span class="sm">খোঁজা হচ্ছে...</span>';const sid=(form.closest('.drawer')||document).querySelector('.dh .tag');
+ const r=await api('suggestTeacher',{fields:f,id:sid?sid.textContent.trim():''});b.disabled=false;
+ if(!r.ok){box.innerHTML=`<span class="sm">${esc(em(r.error))}</span>`;return}
+ box.innerHTML=r.list.map((t,i)=>`<button type="button" class="sg ${t.ok?'ok':''}" data-pickt="${esc(t.id)}" ${t.ok?'':'disabled'}><b>${t.ok&&i===0?'⭐ ':''}${esc(t.name)}</b><small>${esc(t.why)}</small></button>`).join('')||'<span class="sm">কোনো শিক্ষক নেই</span>'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pickt]');if(!b)return;const sel=b.closest('form').querySelector('select[name="Teacher ID"]');sel.value=b.dataset.pickt;b.closest('.sugg').querySelectorAll('.sg').forEach(x=>x.classList.toggle('on',x===b));toast('শিক্ষক বেছে নেওয়া হয়েছে, এবার সেভ করুন')});
+
+/* library: PDFs with a 2-page public preview; requests to read */
+const pdfjsReady=()=>window.pdfjsLib?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';ok()};s.onerror=no;document.head.appendChild(s)});
+const b64=buf=>{let s='';const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};
+async function pdfPreview(buf,n){await pdfjsReady();const doc=await pdfjsLib.getDocument({data:new Uint8Array(buf.slice(0))}).promise;const out=[];
+ for(let i=1;i<=Math.min(n,doc.numPages);i++){const pg=await doc.getPage(i);const v=pg.getViewport({scale:1});const vp=pg.getViewport({scale:1100/v.width});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;out.push(c.toDataURL('image/jpeg',.8).split(',')[1])}
+ return {pages:doc.numPages,imgs:out}}
+function library(){const L=(D.library||[]).slice().reverse(),R=D.requests||[],M=D.members||[];const tab=window._lt||'books';const pend=R.filter(r=>r.Status==='Pending');
+ const subj=b=>b.Access==='All'?'সব শিক্ষার্থী':String(b.Courses||'').split('|').filter(Boolean).map(n=>stageName(+n)).join(', ')||'কেউ না';
+ $('#view').innerHTML=`<div class="card hero2"><div style="flex:1;min-width:240px"><h3 style="margin:0">লাইব্রেরি (PDF)</h3><p class="sm" style="color:var(--muted);margin:4px 0 0">ভর্তি হওয়া শিক্ষার্থীরা নিজের বিষয়ের বই পুরোটা পড়তে পারে। বাকিরা প্রথম ২ পাতা দেখে অনুমতি চাইতে পারে; আপনি এখানে ✓ দিলে পড়তে পারবে। ডাউনলোড, প্রিন্ট বা কপি করা যায় না।</p></div><button class="btn gold" id="lbAdd" type="button">+ নতুন PDF যোগ করুন</button></div>
+ <div class="chips" style="margin:14px 0">${[['books','বই',L.length],['req','অনুমতির অনুরোধ',pend.length],['mem','ওয়েবসাইট সদস্য',M.length]].map(([k,t,n])=>`<button class="chipb ${tab===k?'on':''}" data-lt="${k}" type="button">${t} <b>${n}</b></button>`).join('')}</div>
+ ${tab==='books'?`<div class="grid c3">${L.map(b=>`<div class="card bkc"><div class="bkcov">${String(b.Preview||'').split('|')[0]?`<img src="https://lh3.googleusercontent.com/d/${esc(String(b.Preview).split('|')[0])}=w400" alt="">`:'<span>PDF</span>'}</div><div><b>${esc(b.Title)}</b><div class="sm" style="color:var(--muted)">${esc(b.Category||'')}${b.Pages?' · '+esc(b.Pages)+' পৃষ্ঠা':''}${b.Size?' · '+esc(b.Size):''}</div><div class="sm" style="margin-top:4px">পুরোটা পড়তে পারবে: <b>${esc(subj(b))}</b></div>${String(b.Show).toUpperCase()==='NO'?'<span class="pill" style="color:#9CA3AF">লুকানো</span>':''}<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn ghost sm" data-lbe="${esc(b.ID)}" type="button">এডিট</button><a class="btn ghost sm" href="${esc(SITE)}library.html?book=${esc(b.ID)}" target="_blank">দেখুন</a>${isSA()?`<button class="btn red sm" data-lbd="${esc(b.ID)}" type="button">মুছুন</button>`:''}</div></div></div>`).join('')||'<div class="empty">এখনো কোনো PDF যোগ করা হয়নি। "+ নতুন PDF যোগ করুন" চাপুন।</div>'}</div>`:''}
+ ${tab==='req'?`<div class="tw"><table><thead><tr><th>সময়</th><th>নাম</th><th>ধরন</th><th>বই</th><th>অবস্থা</th><th></th></tr></thead><tbody>${R.map(r=>`<tr style="cursor:default"><td><span class="sm">${fmt(parseTs(r.Time))}</span></td><td><b>${esc(r.Name)}</b><div class="sm" style="color:var(--muted)">${esc(r.Who)}</div></td><td>${esc(r.Kind)}</td><td>${esc(r.Title)}</td><td><span class="pill" style="color:${{Pending:'#D97706',Approved:'#00703A',Closed:'#9CA3AF'}[r.Status]||'#666'}">${{Pending:'অপেক্ষমাণ',Approved:'অনুমোদিত',Closed:'বন্ধ'}[r.Status]||esc(r.Status)}</span></td><td style="white-space:nowrap">${r.Status!=='Approved'?`<button class="btn sm" data-rq="${esc(r.ID)}|Approved" type="button">✓ অনুমতি দিন</button> `:''}${r.Status!=='Closed'?`<button class="btn ghost sm" data-rq="${esc(r.ID)}|Closed" type="button">✕ বন্ধ করুন</button>`:''}</td></tr>`).join('')||'<tr><td colspan=6 style="text-align:center;padding:30px">এখনো কোনো অনুরোধ নেই</td></tr>'}</tbody></table></div>`:''}
+ ${tab==='mem'?`<p class="sm" style="color:var(--muted)">ওয়েবসাইটে যারা বিনামূল্যে সদস্য হয়েছেন (এরা শিক্ষার্থী নন)। শিক্ষার্থী হলে তাদের আলাদা Student ID দেওয়া হয়।</p><div class="tw"><table><thead><tr><th>সদস্য আইডি</th><th>নাম</th><th>মোবাইল / ইমেইল</th><th>যোগ দিয়েছেন</th><th>সর্বশেষ লগইন</th></tr></thead><tbody>${M.map(m=>`<tr style="cursor:default"><td><b>${esc(m.ID)}</b></td><td>${esc(m.Name)}</td><td>${esc(m.Login)}</td><td><span class="sm">${fmt(parseTs(m.Created))}</span></td><td><span class="sm">${fmt(parseTs(m['Last login']))}</span></td></tr>`).join('')||'<tr><td colspan=5 style="text-align:center;padding:30px">এখনো কেউ সদস্য হননি</td></tr>'}</tbody></table></div>`:''}`;
+ $('#lbAdd').onclick=()=>bookModal()}
+document.addEventListener('click',async e=>{let b=e.target.closest('[data-lt]');if(b){window._lt=b.dataset.lt;library();return}
+ b=e.target.closest('[data-lbe]');if(b){bookModal((D.library||[]).find(x=>x.ID===b.dataset.lbe));return}
+ b=e.target.closest('[data-lbd]');if(b){if(!confirm('এই PDF লাইব্রেরি থেকে মুছে যাবে। মুছবেন?'))return;const r=await api('libDelete',{id:b.dataset.lbd});if(r.ok){toast('মুছে ফেলা হয়েছে');load()}else toast(em(r.error),1);return}
+ b=e.target.closest('[data-rq]');if(b){const [id,st]=b.dataset.rq.split('|');b.disabled=true;const r=await api('reqDecide',{id,status:st});if(r.ok){const x=(D.requests||[]).find(q=>q.ID===id);if(x)x.Status=st;toast(st==='Approved'?'অনুমতি দেওয়া হয়েছে':'বন্ধ করা হয়েছে');library();navHtml()}else{b.disabled=false;toast(em(r.error),1)}}});
+function bookModal(b){const ch=String(b&&b.Courses||'').split('|');const all=!b||b.Access==='All';
+ openModal(`<h3>${b?'বই এডিট':'নতুন PDF যোগ করুন'}</h3><form id="bkf"><div class="f2">
+  <label class="fld"><span>বইয়ের নাম *</span><input name="Title" required value="${esc(b&&b.Title)}" placeholder="যেমন: নূরানী কায়দা"></label>
+  <label class="fld"><span>ধরন</span><input name="Category" value="${esc(b&&b.Category)}" placeholder="যেমন: কায়দা, দোয়া, তাজবিদ" list="bkcats"><datalist id="bkcats">${[...new Set((D.library||[]).map(x=>x.Category).filter(Boolean))].map(c=>`<option>${esc(c)}</option>`).join('')}</datalist></label>
+  <label class="fld full" style="grid-column:1/-1"><span>ছোট বিবরণ (ঐচ্ছিক)</span><input name="Description" value="${esc(b&&b.Description)}"></label>
+  <label class="fld full" style="grid-column:1/-1"><span>${b?'নতুন PDF দিলে আগেরটার জায়গায় বসবে (ঐচ্ছিক)':'PDF ফাইল * (সর্বোচ্চ ২০ MB)'}</span><input type="file" name="pdf" accept="application/pdf" ${b?'':'required'}></label>
+  <div class="fld" style="grid-column:1/-1"><span>কারা পুরোটা পড়তে পারবে (ভর্তি হওয়া শিক্ষার্থী)</span><label class="chk1"><input type="radio" name="acc" value="All" ${all?'checked':''}> সব শিক্ষার্থী</label><label class="chk1"><input type="radio" name="acc" value="Courses" ${all?'':'checked'}> শুধু এই বিষয়ের শিক্ষার্থী:</label>
+   <div class="chk" id="bksub">${(D.stages||[]).map((x,i)=>`<label><input type="checkbox" name="sub" value="${i+1}" ${ch.includes(String(i+1))?'checked':''}> ${esc(x.bn)}</label>`).join('')}</div></div>
+  <label class="fld"><span>ওয়েবসাইটে দেখাবে?</span><select name="Show"><option value="YES">হ্যাঁ</option><option value="NO" ${b&&String(b.Show).toUpperCase()==='NO'?'selected':''}>না, লুকিয়ে রাখুন</option></select></label></div>
+  <p class="sm" style="color:var(--muted)">প্রথম ২ পাতা নিজে থেকে প্রিভিউ হিসেবে সবার জন্য দেখাবে। বাকিরা অনুমতি চাইলে "অনুমতির অনুরোধ" ট্যাবে আসবে।</p>
+  <p class="err" id="bkerr"></p><div style="display:flex;gap:8px"><button class="btn">সেভ করুন</button><button class="btn ghost" type="button" data-close>বাতিল</button></div></form>`);
+ $('#bkf').onsubmit=async e=>{e.preventDefault();const fm=e.target,bt=fm.querySelector('.btn'),er=$('#bkerr');const fd=new FormData(fm);
+  const f={Title:fd.get('Title').trim(),Category:fd.get('Category').trim(),Description:fd.get('Description').trim(),Access:fd.get('acc'),Courses:fd.getAll('sub'),Show:fd.get('Show')};
+  if(!f.Title){er.textContent='বইয়ের নাম দিন';return}if(f.Access==='Courses'&&!f.Courses.length){er.textContent='অন্তত একটি বিষয় বেছে নিন, অথবা "সব শিক্ষার্থী" দিন';return}
+  const file=fm.pdf.files[0];const pl={fields:f};if(b)pl.id=b.ID;bt.disabled=true;
+  try{if(file){if(file.size>20*1024*1024){er.textContent='ফাইলটি ২০ MB-এর বেশি বড়।';bt.disabled=false;return}
+    er.textContent='প্রিভিউ তৈরি হচ্ছে...';const buf=await file.arrayBuffer();const pv=await pdfPreview(buf,2);f.Pages=pv.pages;f.Preview=[];
+    for(const im of pv.imgs){er.textContent='প্রিভিউ ছবি আপলোড হচ্ছে...';const u=await api('upload',{mime:'image/jpeg',name:f.Title+' preview.jpg',data:im});if(u.ok)f.Preview.push(u.id)}
+    er.textContent='PDF আপলোড হচ্ছে (বড় ফাইলে একটু সময় লাগবে)...';pl.data=b64(buf)}
+   const r=await api('libSave',pl);bt.disabled=false;if(r.ok){closeAll();toast('সেভ হয়েছে');load()}else er.textContent=em(r.error)}
+  catch(x){bt.disabled=false;er.textContent='PDF পড়া যায়নি। ফাইলটি ঠিক আছে কিনা দেখুন।'}}}
+
+/* syllabus: subjects in order, and the stages of each subject */
+function syllabus(){let S=JSON.parse(JSON.stringify(D.stages||[])).map(x=>({en:x.en,bn:x.bn,den:x.den,dbn:x.dbn,steps:(x.steps||[]).map(t=>({en:t.en,bn:t.bn}))}));
+ const draw=()=>{$('#view').innerHTML=`<div class="card hero2"><div style="flex:1;min-width:240px"><h3 style="margin:0">কোর্স ও স্টেজ</h3><p class="sm" style="color:var(--muted);margin:4px 0 0">উপরে থেকে নিচে শেখার পুরো পথ (যেমন কায়দা → আমপারা → নাজেরা...)। প্রতিটি বিষয়ের ভেতরে আলাদা ধাপ। শিক্ষার্থীর পাতায় আর অভিভাবক পোর্টালে এভাবেই দেখাবে।</p></div><button class="btn gold" id="sySave" type="button">সব সেভ করুন</button></div>
+  <div class="sylg">${S.map((x,i)=>`<div class="card syl" data-si="${i}"><div class="sylh"><span class="num">${i+1}</span><input data-f="bn" value="${esc(x.bn)}" placeholder="বিষয়ের নাম (বাংলা)"><input data-f="en" value="${esc(x.en)}" placeholder="English name"><button type="button" class="btn ghost sm" data-sup="${i}" title="উপরে">↑</button><button type="button" class="btn red sm" data-sdel="${i}">মুছুন</button></div>
+   <ol class="sylst">${x.steps.map((t,k)=>`<li data-k="${k}"><input data-t="bn" value="${esc(t.bn)}" placeholder="ধাপের নাম"><input data-t="en" value="${esc(t.en)}" placeholder="English"><button type="button" class="btn ghost sm" data-tdel="${i}|${k}">✕</button></li>`).join('')}</ol>
+   <button type="button" class="btn ghost sm" data-tadd="${i}">+ ধাপ যোগ করুন</button></div>`).join('')}</div>
+  <button type="button" class="btn ghost" id="syAdd" style="margin-top:12px">+ নতুন বিষয় যোগ করুন</button>`;
+  $('#sySave').onclick=save;$('#syAdd').onclick=()=>{grab();S.push({en:'',bn:'',steps:[]});draw()}};
+ const grab=()=>{$$('.syl').forEach(c=>{const x=S[+c.dataset.si];x.bn=c.querySelector('[data-f=bn]').value;x.en=c.querySelector('[data-f=en]').value;x.steps=[...c.querySelectorAll('.sylst li')].map(li=>({bn:li.querySelector('[data-t=bn]').value,en:li.querySelector('[data-t=en]').value}))})};
+ const save=async()=>{grab();const b=$('#sySave');b.disabled=true;const r=await api('syllabusSave',{subjects:S});b.disabled=false;if(r.ok){toast('সেভ হয়েছে');load()}else toast(em(r.error),1)};
+ $('#view').onclick=e=>{const t=e.target;if(t.dataset.tadd!==undefined){grab();S[+t.dataset.tadd].steps.push({en:'',bn:''});draw()}else if(t.dataset.tdel){grab();const [i,k]=t.dataset.tdel.split('|').map(Number);S[i].steps.splice(k,1);draw()}else if(t.dataset.sdel!==undefined){if(!confirm('এই বিষয় আর এর সব ধাপ মুছে যাবে। নিশ্চিত?'))return;grab();S.splice(+t.dataset.sdel,1);draw()}else if(t.dataset.sup!==undefined){grab();const i=+t.dataset.sup;if(i>0){[S[i-1],S[i]]=[S[i],S[i-1]]}draw()}};
+ draw()}
 /* ---------- v9: class reports, reviews, website teachers, hadiya, reports, trial ---------- */
 const ATT={Present:['উপস্থিত','#00703A'],Late:['দেরিতে','#D97706'],Absent:['অনুপস্থিত','#C0392B'],Leave:['ছুটি','#6B7280']};
 const logsFor=id=>(D.classlog||[]).filter(x=>x['Student ID']===id).slice().reverse();
@@ -1229,7 +1364,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-done]');if
 function assignedModal(s,mailed){const pw=s.Password||'';openModal(`<h3>👳 শিক্ষক নির্ধারিত হয়েছে</h3><p>${esc(s.Name)}-এর শিক্ষক এখন <b>${esc(s.Teacher||'')}</b>।</p>${mailed?'<p class="okline">✉️ অভিভাবকের ইমেইলে কনফার্মেশন পাঠানো হয়েছে।</p>':(s.Email?'':'<p class="sm" style="color:var(--muted)">এই শিক্ষার্থীর ইমেইল দেওয়া নেই, তাই শুধু WhatsApp-এ পাঠান।</p>')}
  <p class="sm" style="color:var(--muted)">নিচের বাটনে চাপ দিলে শিক্ষকের নাম, ক্লাসের সময় ও পোর্টালের লগইনসহ কনফার্মেশন অভিভাবকের WhatsApp-এ যাবে (শিক্ষকের নম্বর যাবে না)।</p>${credBtns(s.ID,pw||'(একাডেমি থেকে জেনে নিন)',s)}<div style="margin-top:10px"><button class="btn ghost sm" data-close type="button">বন্ধ</button></div>`)}
 
-function leadTrialSect(l){if(l._tab==='teacher')return `<div class="sect"><h4>দ্রুত WhatsApp মেসেজ</h4><div style="display:flex;gap:8px;flex-wrap:wrap">${waTpl(l,'recv')}${waTpl(l,'interview')}</div></div>`;
+function leadTrialSect(l){if(l._tab==='teacher')return `${isSA()?`<div class="sect selbox"><h4>👳 শিক্ষক হিসেবে নির্বাচন</h4>${l._status==='ভর্তি হয়েছে'?'<p class="sm" style="margin:0">এই আবেদনকারী নির্বাচিত হয়েছেন। অ্যাকাউন্ট "টিম ও অ্যাকাউন্ট" পাতায় আছে।</p>':'<p class="sm" style="margin:0 0 10px;color:var(--muted)">যাচাই শেষে পছন্দ হলে নিচের বাটন চাপুন। শিক্ষকের লগইন অ্যাকাউন্ট নিজে থেকে তৈরি হবে আর ইমেইল থাকলে লগইন তথ্য চলে যাবে।</p><button class="btn" type="button" id="tsel">✅ শিক্ষক হিসেবে নির্বাচন করুন</button>'}</div>`:''}<div class="sect"><h4>দ্রুত WhatsApp মেসেজ</h4><div style="display:flex;gap:8px;flex-wrap:wrap">${waTpl(l,'recv')}${waTpl(l,'interview')}</div></div>`;
  const tt=teachers();return `<div class="sect"><h4>🎯 ফ্রি ট্রায়াল ক্লাস ঠিক করুন</h4><div class="f2">
  <label class="fld"><span>তারিখ</span><input type="date" id="trd" value="${esc(String(l['Trial date']||'').slice(0,10))}"></label>
  <label class="fld"><span>সময় (বাংলাদেশ সময়)</span><input type="time" id="trt" value="${esc(l['Trial time']||'')}"></label>
@@ -1360,9 +1495,22 @@ function reports(){const m=window._rm||monthBD();const L=(D.classlog||[]).filter
 function siteSettings(){const st=D.settings||{};const host=$('#view .grid.c11');if(!host)return;const c=document.createElement('div');c.className='card';c.style.gridColumn='1/-1';
  const row=(k,t,d)=>`<div class="setrow"><div><b>${t}</b><div class="sm" style="color:var(--muted)">${d}</div></div><label class="switch"><input type="checkbox" data-set="${k}" ${st[k]==='YES'?'checked':''}><span></span></label></div>`;
  c.innerHTML=`<h3>ওয়েবসাইট ও অটো-মেসেজ সেটিংস</h3>${row('emailApplicant','আবেদনকারীকে কনফার্মেশন ইমেইল','কেউ ফর্মে ইমেইল দিলে আবেদন নম্বরসহ "আবেদন গ্রহণ করা হয়েছে" ইমেইল অটোমেটিক যাবে।')}${row('emailStudent','শিক্ষক যুক্ত হলে অভিভাবককে ইমেইল','শিক্ষক নির্ধারণ বা ভর্তি নিশ্চিত হলে শিক্ষক, ক্লাসের সময় ও পোর্টাল লগইনসহ ইমেইল অটোমেটিক যাবে।')}${row('reviewAuto','ওয়েবসাইটের মতামত সরাসরি প্রকাশ','বন্ধ থাকলে নতুন মতামত আগে "রিভিউ" পাতায় অপেক্ষমাণ থাকবে (প্রস্তাবিত)।')}
+ <h3 style="margin-top:18px">অটোমেশন</h3>
+ ${row('autoAssign','নিজে থেকে শিক্ষক বাছাই','নতুন শিক্ষার্থীর জন্য কোর্স, ফ্রি সময় আর শিক্ষার্থীর সংখ্যা দেখে সবচেয়ে উপযুক্ত শিক্ষক আগে থেকে বেছে রাখা হবে। আপনি চাইলে বদলাতে পারবেন।')}
+ ${row('batchAutoJoin','ব্যাচে নিজে থেকে ভর্তি','ওয়েবসাইটে "ব্যাচে যোগ দিন" ফর্ম জমা হলে আসন খালি থাকলে শিক্ষার্থী সরাসরি ব্যাচে যুক্ত হবে, লগইন তথ্য ইমেইলে যাবে। আসন ভরে গেলে ব্যাচ "পূর্ণ" দেখাবে। হাদিয়া ট্র্যাকারে তাকে বাকি হিসেবে দেখাবে।')}
+ ${row('dailySummary','রোজ সকাল ৭টায় সারসংক্ষেপ ইমেইল','নতুন আবেদন, আজকের ফলো-আপ, ট্রায়াল, রিপোর্ট না দেওয়া শিক্ষক, পরপর ৩ দিন অনুপস্থিত আর বাকি হাদিয়া এক ইমেইলে।')}
+ ${row('trialReminder','ট্রায়ালের আগের দিন রিমাইন্ডার','অভিভাবক আর শিক্ষক দুজনকেই ইমেইলে মনে করিয়ে দেওয়া হবে।')}
+ ${row('teacherDaily','শিক্ষককে সকালে আজকের ক্লাসের তালিকা','শিক্ষকের ইমেইল দেওয়া থাকলে প্রতিদিন সকালে তাঁর আজকের ক্লাসগুলো যাবে।')}
+ ${row('hadiyaRemind','বাকি হাদিয়ার রিমাইন্ডার','মাসের নির্দিষ্ট তারিখে যাদের হাদিয়া এখনো আসেনি, তাদের অভিভাবকের ইমেইলে ভদ্র রিমাইন্ডার যাবে।')}
+ <div class="setrow"><div><b>হাদিয়া রিমাইন্ডারের তারিখ</b><div class="sm" style="color:var(--muted)">মাসের কত তারিখে রিমাইন্ডার যাবে (১ থেকে ২৮)</div></div><input type="number" min="1" max="28" id="hday" value="${esc(st.hadiyaDay||5)}" style="width:80px"></div>
+ ${row('monthlyReport','মাস শেষে রিপোর্ট কার্ড ইমেইল','প্রতি মাসের ১ তারিখে আগের মাসের উপস্থিতি, সবক ও রেটিংসহ রিপোর্ট অভিভাবকের ইমেইলে যাবে।')}
+ <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" type="button" id="runDaily">আজকের সারসংক্ষেপ এখনই ইমেইলে পাঠান</button></div>
  <p class="sm" style="color:var(--muted);margin:10px 0 0">আজ আর ${D.mailQuota>=0?D.mailQuota:'?'}টি অটো-ইমেইল পাঠানো যাবে (Google-এর দৈনিক সীমা)। নতুন আবেদনের খবর একাডেমির Gmail-এ যায়।</p>`;
- host.appendChild(c);c.addEventListener('change',async e=>{const k=e.target.dataset.set;if(!k)return;const v=e.target.checked?'YES':'NO';const r=await api('settingsSave',{fields:{[k]:v}});if(r.ok){D.settings[k]=v;toast('সেভ হয়েছে')}else{toast(em(r.error),1);e.target.checked=!e.target.checked}})}
+ host.appendChild(c);$('#runDaily').onclick=async e=>{e.target.disabled=true;const r=await api('runDaily');e.target.disabled=false;toast(r.ok?(r.result&&r.result.summary?'সারসংক্ষেপ আপনার ইমেইলে পাঠানো হয়েছে':'পাঠানো যায়নি (ইমেইলের অনুমতি বা দৈনিক সীমা দেখুন)'):em(r.error),!r.ok)};
+ $('#hday').onchange=async e=>{const r=await api('settingsSave',{fields:{hadiyaDay:e.target.value}});if(r.ok){D.settings.hadiyaDay=e.target.value;toast('সেভ হয়েছে')}else toast(em(r.error),1)};
+ c.addEventListener('change',async e=>{const k=e.target.dataset.set;if(!k)return;const v=e.target.checked?'YES':'NO';const r=await api('settingsSave',{fields:{[k]:v}});if(r.ok){D.settings[k]=v;toast('সেভ হয়েছে')}else{toast(em(r.error),1);e.target.checked=!e.target.checked}})}
 
+const syncTh=()=>{const t=$('#themeT');if(t&&window.QL_THEME)t.textContent=QL_THEME.get()==='dark'?'☀️':'🌙'};$('#themeT').onclick=()=>{if(window.QL_THEME)QL_THEME.toggle();syncTh()};document.addEventListener('qltheme',syncTh);syncTh();
 if(TOKEN)start();
 </script>
 </body>
