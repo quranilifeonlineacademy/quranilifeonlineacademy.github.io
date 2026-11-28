@@ -673,11 +673,14 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
 .tm .smp{z-index:2}
 .tm{transition:transform .25s,box-shadow .25s}.tm:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(0,80,40,.55)}
 /* prayer times */
-.ptchip{display:none;gap:7px;align-items:center;padding:0 12px;width:auto!important;border-radius:999px!important;font-size:13px;white-space:nowrap;text-decoration:none}
+.ticker{display:flex;align-items:stretch}.ticker .tkw{flex:1;min-width:0;overflow:hidden}
+.ptchip{display:none;flex:0 0 auto;gap:7px;align-items:center;padding:0 14px 0 12px;font:inherit;font-size:13px;white-space:nowrap;text-decoration:none;background:var(--deep2);color:#fff;position:relative;z-index:2;box-shadow:6px 0 12px -6px rgba(0,0,0,.35)}
+.ptchip:hover{filter:brightness(1.12)}.ptchip .pdot{width:7px;height:7px;border-radius:50%;background:#7CFFB0;box-shadow:0 0 0 3px rgba(124,255,176,.25)}
 .ptchip small{opacity:.75;font-weight:600}.ptchip b{font-weight:800}
 .pdot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgb(34 197 94/.6);animation:pdot 2s infinite}
 @keyframes pdot{70%{box-shadow:0 0 0 7px rgb(34 197 94/0)}100%{box-shadow:0 0 0 0 rgb(34 197 94/0)}}
-@media(min-width:1280px){.ptchip:not(:empty){display:inline-flex}}
+.ptchip:not(:empty){display:inline-flex}
+@media(max-width:560px){.ptchip small{display:none}.ptchip{padding:0 10px;font-size:12px}}
 .pt{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:20px;align-items:start}
 @media(max-width:860px){.pt{grid-template-columns:1fr}}
 .pt-side{background:linear-gradient(160deg,var(--deep),#00552C 60%,#0b6b3d);color:#fff;border-radius:24px;padding:20px;display:grid;gap:16px;box-shadow:0 24px 50px -30px rgba(0,60,30,.8);position:relative;overflow:hidden}
@@ -908,14 +911,13 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
   <nav class="nav" id="nav">
    <a href="#home" data-bn="হোম">Home</a><a href="#courses" data-bn="কোর্স">Courses</a><a href="#services" data-bn="সেবা">Services</a><a href="#admission" data-bn="ভর্তি">Admission</a><a href="#about" data-bn="আমাদের সম্পর্কে">About</a><a href="#principal" data-bn="পরিচালক">Principal</a><a href="#hadiya" data-bn="হাদিয়া">Hadiya</a><a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a><a href="#contact" data-bn="যোগাযোগ">Contact</a>
   <a href="#salat" class="navstu" data-bn="নামাজের সময়সূচি">Prayer times</a><a href="library.html" class="navstu" data-bn="লাইব্রেরি (দোয়া, কায়দা PDF)">Library (PDF books)</a><a href="#member" class="navstu" data-bn="সদস্য হোন / সদস্য লগইন">Become a member / member login</a><a href="#login" class="navstu" data-bn="লগইন (অভিভাবক / শিক্ষক / অ্যাডমিন)">Login (parent / teacher / admin)</a><a href="#track" class="navstu" data-bn="আবেদনের অবস্থা দেখুন">Track application</a><a href="#" class="navstu navtheme" id="navTheme" data-bn="ডার্ক / লাইট মোড">Dark / light mode</a></nav>
-  <a class="tool ptchip" id="ptChip" href="#salat" aria-label="Prayer times" title="Prayer times"></a>
   <button class="tool lang" id="langBtn" type="button" aria-label="Switch language: English / বাংলা" title="English / বাংলা"><svg class="i"><use href="#languages"/></svg><span class="lgo" data-l="en">EN</span><span class="lgsep"></span><span class="lgo" data-l="bn">বাং</span></button>
   <a class="tool login" href="#login" title="Login" aria-label="Login"><svg class="i"><use href="#log-in"/></svg><span data-bn="লগইন">Login</span></a>
   <button class="tool" id="themeBtn" type="button" aria-label="Dark mode"><svg class="i"><use href="#moon"/></svg></button>
   <a class="btn b-gold b-sm happly" href="#admission" data-bn="ভর্তি হোন">Apply now</a>
   <button class="tool menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
  </div></div>
- <div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
+ <div class="ticker"><a class="ptchip" id="ptChip" href="#salat" aria-label="Prayer times" title="Prayer times"></a><div class="tkw" aria-hidden="true"><div class="track" id="ticker"></div></div></div>
 </header>
 
 <section class="hero band" id="home">
@@ -937,6 +939,11 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
  </div>
 </section>
 <div style="padding:0 max(5vw,16px)"><div class="wrap"><div class="benefits" id="benefits"></div></div></div>
+
+<section class="band" id="salat"><div class="wrap">
+ <div class="sh"><h2 data-bn="আজকের নামাজের সময়সূচি">Today's prayer times</h2><div class="rule"><svg><use href="#star8"/></svg></div><p data-bn="আপনার এলাকা বেছে নিন: ওয়াক্তের শুরু ও শেষ, সাহরি-ইফতার, ইশরাক-চাশত আর আজকের ইংরেজি, বাংলা ও হিজরি তারিখ।">Choose your location for each prayer's start and end, sehri and iftar, ishraq and chasht, and today's English, Bangla and Hijri dates.</p></div>
+ <div class="pt" id="salatBox"><p class="note">Loading...</p></div>
+</div></section>
 
 <section class="band" id="family"><div class="wrap fam">
  <div class="phonev"><video src="reel.mp4" poster="reel.jpg" controls playsinline preload="metadata"></video></div>
@@ -1179,10 +1186,6 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
  <div class="revacts"><button class="btn b-deep" type="button" id="writeRev"><svg class="i"><use href="#pen-line"/></svg><span data-bn="আপনার মতামত লিখুন">Write a review</span></button><a class="btn b-line" href="https://wa.me/8801889012156?text=Assalamu%20Alaikum%2C%20I%20would%20like%20to%20share%20my%20feedback%20about%20Qurani%20Life." data-bn="ভয়েস / ভিডিও মতামত WhatsApp-এ পাঠান"><svg class="i"><use href="#mic"/></svg>Send a voice / video review on WhatsApp</a></div>
 </div></section>
 
-<section class="band" id="salat"><div class="wrap">
- <div class="sh"><h2 data-bn="আজকের নামাজের সময়সূচি">Today's prayer times</h2><div class="rule"><svg><use href="#star8"/></svg></div><p data-bn="আপনার এলাকা বেছে নিন: ওয়াক্তের শুরু ও শেষ, সাহরি-ইফতার, ইশরাক-চাশত আর আজকের ইংরেজি, বাংলা ও হিজরি তারিখ।">Choose your location for each prayer's start and end, sehri and iftar, ishraq and chasht, and today's English, Bangla and Hijri dates.</p></div>
- <div class="pt" id="salatBox"><p class="note">Loading...</p></div>
-</div></section>
 
 <section class="band alt" id="library" hidden><div class="wrap">
  <div class="sh"><h2 data-bn="আমাদের লাইব্রেরি">Our library</h2><div class="rule"><svg><use href="#star8"/></svg></div><p data-bn="দোয়া, কায়দা ও শিক্ষার বই। ভর্তি হওয়া শিক্ষার্থীরা নিজের কোর্সের বই পুরোটা পড়তে পারবেন, অন্যরা প্রিভিউ দেখতে পারবেন।">Duas, Qaida and study books. Enrolled students read their course books in full; everyone else can see a preview.</p></div>
