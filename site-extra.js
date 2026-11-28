@@ -4,7 +4,7 @@
   var WA_NO = '8801889012156';
   var curLang = function () { return document.documentElement.lang === 'bn' ? 'bn' : 'en'; };
   var bn = function () { return curLang() === 'bn'; };
-  var SKIP = 'form, select, option, script, style, #langBtn, .modal, #cmodal, #courseGrid, #board, #teamGrid, #revGrid, #benefits, #slides, #dots, #clocks, .ql-edbar';
+  var SKIP = 'form, select, option, script, style, #langBtn, .modal, #cmodal, #courseGrid, #board, #teamGrid, #revGrid, #benefits, #slides, #dots, #clocks, .ql-edbar, #salatBox, #libGrid, #newsAdmin, .ticker, #ptChip, .ql-tkov';
 
   /* ---------- stable keys for every static text ---------- */
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return 'k' + (h >>> 0).toString(36); }
@@ -79,6 +79,12 @@
     'html.ql-editing [data-k]:hover{background:rgba(224,180,21,.12)}html.ql-editing [data-k]:focus{outline:2px solid #00703A!important;background:#fff;color:#111}',
     'html.ql-editing [data-k].dirty{outline-color:#00703A!important}',
     '.ql-edbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9998;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:#0d1712;color:#fff;padding:10px 12px;border-radius:16px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6);border:1px solid rgba(224,180,21,.6);font:600 14px "Hind Siliguri",Manrope,sans-serif;max-width:96vw}',
+    '.ql-edbar .tk{background:#E0B415;color:#1d1600}.ql-tkedit{cursor:pointer;outline:2px dashed #E0B415;outline-offset:-3px}',
+    '.ql-tkov{position:fixed;inset:0;z-index:9999;background:rgba(5,20,12,.6);display:grid;place-items:center;padding:14px;font-family:"Hind Siliguri",Manrope,sans-serif}',
+    '.ql-tkbox{background:#fff;color:#16211b;width:min(720px,100%);max-height:88vh;overflow:auto;border-radius:20px;padding:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}.ql-tkbox h3{margin:0 0 4px}.ql-tkbox p{margin:0 0 12px;color:#5e6b63;font-size:14px}',
+    '.ql-tkrow{display:grid;grid-template-columns:24px 1fr 1fr 34px 34px;gap:6px;align-items:center;margin-bottom:6px}.ql-tkrow span{font-weight:800;color:#00703A}.ql-tkrow input{padding:9px 10px;border:1.5px solid #e2e9e3;border-radius:10px;font:inherit;min-width:0}.ql-tkrow button{border:0;border-radius:10px;height:36px;cursor:pointer;background:#f1f5f2;font-weight:800}',
+    '@media(max-width:560px){.ql-tkrow{grid-template-columns:22px 1fr 34px 34px}.ql-tkrow input[data-f=en]{grid-column:2/3;grid-row:2}}',
+    '.ql-tkacts{display:flex;gap:8px;margin-top:12px}.ql-tkacts button{border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;background:#f1f5f2}.ql-tkacts .ok{background:#00703A;color:#fff}.ql-tkacts .add{background:#FFF6D6;color:#8a6a00}',
     '.ql-edbar button{border:0;border-radius:10px;padding:8px 14px;font:700 14px "Hind Siliguri",Manrope,sans-serif;cursor:pointer}',
     '.ql-edbar .sv{background:#E0B415;color:#1b1400}.ql-edbar .lg{background:#1f3a2c;color:#fff}.ql-edbar .ex{background:transparent;color:#ccc;border:1px solid #555}',
     '.ql-edbar .ct{color:#F2C832}',
@@ -149,12 +155,46 @@
     document.body.appendChild(bar);
     bar.querySelector('.lg').onclick = function () { capture(); document.getElementById('langBtn').click(); };
     bar.querySelector('.sv').onclick = save;
+    var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'tk'; tb.textContent = 'উপরের হলুদ লাইন এডিট';
+    bar.insertBefore(tb, bar.querySelector('.sv')); tb.onclick = tickerEditor;
+    var strip = document.querySelector('.ticker'); if (strip) { strip.classList.add('ql-tkedit'); strip.title = 'ক্লিক করে লাইনগুলো বদলান'; strip.addEventListener('click', tickerEditor); }
     bar.querySelector('.ex').onclick = function () {
       capture();
       if (Object.keys(dirty).length && !confirm('সেভ না করা বদলগুলো হারিয়ে যাবে। বের হবেন?')) return;
       location.hash = ''; location.reload();
     };
     toast('এডিট মোড চালু। লেখায় ক্লিক করে বদলান, তারপর "সেভ করুন" চাপুন।');
+  }
+  /* edit the moving yellow notice lines at the top */
+  function tickerEditor() {
+    var old = document.getElementById('qlTkEd'); if (old) old.remove();
+    var rows = ((typeof TICK !== 'undefined' && TICK) || []).map(function (t) { return { en: t.en || '', bn: t.bn || '', show: 'YES' }; });
+    if (!rows.length) rows.push({ en: '', bn: '', show: 'YES' });
+    var ov = document.createElement('div'); ov.id = 'qlTkEd'; ov.className = 'ql-tkov';
+    var esc = function (v) { return String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+    var draw = function () {
+      ov.innerHTML = '<div class="ql-tkbox"><h3>উপরের হলুদ লাইনের লেখা</h3><p>প্রতিটি লাইন একটার পর একটা চলতে থাকবে। ইংরেজি ঘর খালি রাখলে বাংলাটাই দুই ভাষায় দেখাবে।</p>' +
+        rows.map(function (r, i) { return '<div class="ql-tkrow" data-i="' + i + '"><span>' + (i + 1) + '</span><input data-f="bn" placeholder="বাংলা লেখা" value="' + esc(r.bn) + '"><input data-f="en" placeholder="English text" value="' + esc(r.en) + '"><button type="button" data-up="' + i + '" title="উপরে">↑</button><button type="button" data-del="' + i + '" title="মুছুন">✕</button></div>'; }).join('') +
+        '<div class="ql-tkacts"><button type="button" class="add">+ নতুন লাইন</button><span style="flex:1"></span><button type="button" class="cn">বাতিল</button><button type="button" class="ok">সেভ করুন</button></div></div>';
+    };
+    var grab = function () { ov.querySelectorAll('.ql-tkrow').forEach(function (r) { var i = Number(r.dataset.i); rows[i].bn = r.querySelector('[data-f=bn]').value; rows[i].en = r.querySelector('[data-f=en]').value; }); };
+    draw(); document.body.appendChild(ov);
+    ov.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t === ov || t.classList.contains('cn')) { ov.remove(); return; }
+      if (t.classList.contains('add')) { grab(); rows.push({ en: '', bn: '', show: 'YES' }); draw(); return; }
+      if (t.dataset.del !== undefined) { grab(); rows.splice(Number(t.dataset.del), 1); draw(); return; }
+      if (t.dataset.up !== undefined) { grab(); var i = Number(t.dataset.up); if (i > 0) { var x = rows[i]; rows[i] = rows[i - 1]; rows[i - 1] = x; } draw(); return; }
+      if (t.classList.contains('ok')) {
+        grab();
+        var items = rows.filter(function (r) { return (r.bn || r.en).trim(); }).map(function (r) { return { bn: r.bn.trim() || r.en.trim(), en: r.en.trim() || r.bn.trim(), show: 'YES' }; });
+        t.disabled = true; t.textContent = 'সেভ হচ্ছে...';
+        post({ action: 'tickerSave', token: getTok(), items: JSON.stringify(items) }).then(function (r) {
+          if (r.ok) { toast('সেভ হয়েছে! উপরের লাইন আপডেট হয়ে গেছে।'); ov.remove(); try { window.TICK = items; if (typeof window.renderTicker === 'function') window.renderTicker(); } catch (x) {} setTimeout(function () { location.reload(); }, 900); }
+          else { t.disabled = false; t.textContent = 'সেভ করুন'; toast('সেভ হয়নি: ' + (r.error === 'login required' ? 'আবার লগইন করুন' : r.error === 'not allowed' ? 'এই কাজের অনুমতি নেই' : r.error), false); }
+        }).catch(function () { t.disabled = false; t.textContent = 'সেভ করুন'; toast('ইন্টারনেট সমস্যা, আবার চেষ্টা করুন।', false); });
+      }
+    });
   }
   function onInput(e) { e.currentTarget.classList.add('dirty'); dirty[e.currentTarget.dataset.k] = e.currentTarget; count(); }
   function save() {
