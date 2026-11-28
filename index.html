@@ -265,8 +265,8 @@ footer a:hover{color:var(--gold)}
 .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:28px;padding-top:16px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:800px){footer .wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){footer .wrap{grid-template-columns:1fr}}
-.wa{position:fixed;right:16px;bottom:78px;z-index:45;width:54px;height:54px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.45)}
-.wa svg{width:28px;height:28px}
+.wa{position:fixed;right:16px;bottom:78px;z-index:45;width:46px;height:46px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.45)}
+.wa svg{width:23px;height:23px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:44;background:var(--deep);color:#fff;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 46px 10px 12px;box-shadow:0 -10px 30px -12px rgba(0,0,0,.4)}
 .sticky[hidden]{display:none}
 @media(min-width:821px){.sticky{display:none}.wa{bottom:16px!important}}
@@ -659,6 +659,74 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
  .nosticky{--wab:16px}
  [data-tip]::before{display:none}
 }
+
+/* ===== v10 ===== */
+.lrole.r4 .li{background:linear-gradient(140deg,#7C3AED,#a978ff)}.lrole.r5 .li{background:linear-gradient(140deg,#0D9488,#2dd4bf)}
+.wa{box-shadow:0 8px 18px -8px rgb(37 211 102/.7)}
+/* teacher cards with an Islamic photo band */
+.tm{position:relative;overflow:hidden;padding-top:0}
+.tm .ban{height:112px;margin:0 -22px 0;overflow:hidden;position:relative}
+.tm .ban img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) brightness(.92);transition:transform .6s}
+.tm:hover .ban img{transform:scale(1.06)}
+.tm .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--deep) 55%,transparent))}
+.tm .av{margin-top:-48px;position:relative;z-index:1;outline:4px solid var(--paper)}
+.tm .smp{z-index:2}
+.tm{transition:transform .25s,box-shadow .25s}.tm:hover{transform:translateY(-4px);box-shadow:0 24px 44px -26px rgba(0,80,40,.55)}
+/* prayer times */
+.ptchip{display:none;gap:7px;align-items:center;padding:0 12px;width:auto!important;border-radius:999px!important;font-size:13px;white-space:nowrap;text-decoration:none}
+.ptchip small{opacity:.75;font-weight:600}.ptchip b{font-weight:800}
+.pdot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgb(34 197 94/.6);animation:pdot 2s infinite}
+@keyframes pdot{70%{box-shadow:0 0 0 7px rgb(34 197 94/0)}100%{box-shadow:0 0 0 0 rgb(34 197 94/0)}}
+@media(min-width:1280px){.ptchip:not(:empty){display:inline-flex}}
+.pt{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:20px;align-items:start}
+@media(max-width:860px){.pt{grid-template-columns:1fr}}
+.pt-side{background:linear-gradient(160deg,var(--deep),#00552C 60%,#0b6b3d);color:#fff;border-radius:24px;padding:20px;display:grid;gap:16px;box-shadow:0 24px 50px -30px rgba(0,60,30,.8);position:relative;overflow:hidden}
+.pt-side::before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:30px solid rgba(242,200,50,.08)}
+.pt-loc{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;width:max-content;max-width:100%}
+.pt-loc svg{width:16px;height:16px;color:#F2C832}.pt-loc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt-loc em{font-style:normal;font-size:12px;color:#F2C832;margin-left:2px}
+.pt-dates{display:grid;gap:3px}.pt-dates b{font-size:16px}.pt-dates span{color:#cfe8d9;font-size:14px}
+.pt-next{display:flex;gap:14px;align-items:center}.pt-next p{margin:0;font-size:14px;color:#e3f2e9}
+.pt-ring{--p:0;flex:0 0 112px;width:112px;height:112px;border-radius:50%;background:conic-gradient(#F2C832 calc(var(--p)*1%),rgba(255,255,255,.13) 0);display:grid;place-items:center}
+.pt-ring>div{width:92px;height:92px;border-radius:50%;background:#00552C;display:grid;place-items:center;text-align:center;align-content:center;gap:0}
+.pt-ring small{font-size:11px;color:#bfe0cc}.pt-ring b{font-size:19px;color:#F2C832;line-height:1.2}.pt-ring span{font-size:10.5px;color:#cfe8d9}
+.pt-fast{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pt-fast div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 12px}
+.pt-fast small{display:block;color:#cfe8d9;font-size:12.5px}.pt-fast b{font-size:18px;color:#fff}
+.pt-main{display:grid;gap:14px}
+.pt-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:1000px){.pt-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.pt-grid{grid-template-columns:repeat(2,1fr)}}
+.pt-w{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:2px;box-shadow:var(--sh);transition:transform .2s}
+.pt-w:hover{transform:translateY(-2px)}
+.pt-n{font-weight:800;color:var(--green);display:flex;gap:6px;align-items:center;justify-content:space-between}.pt-n em{font-style:normal;font-size:10.5px;background:#16a34a;color:#fff;padding:1px 7px;border-radius:999px}
+.pt-w b{font-size:21px;letter-spacing:-.01em}.pt-w small{color:var(--muted);font-size:12.5px}
+.pt-w.on{border-color:#16a34a;background:light-dark(#ecfdf3,rgba(22,163,74,.12));box-shadow:0 0 0 3px rgb(22 163 74/.15)}
+.pt-w.nx{border-color:var(--gold);box-shadow:0 0 0 3px rgb(224 180 21/.18)}
+.pt-extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pt-extra div{border:1px dashed var(--line);border-radius:14px;padding:9px 12px;background:color-mix(in srgb,var(--paper) 70%,transparent)}.pt-extra small{display:block;color:var(--muted);font-size:12.5px}.pt-extra b{font-size:15px}
+.pt-forb{border-radius:16px;padding:12px 14px;background:light-dark(#FFF7ED,rgba(194,65,12,.12));border:1px solid light-dark(#FED7AA,rgba(194,65,12,.35))}
+.pt-forb b{color:light-dark(#9A3412,#fdba74);font-size:14px}.pt-forb div{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:4px;font-size:13.5px}
+.pt-note{font-size:12.5px;color:var(--muted);margin:0}.pt-set{border:0;background:none;color:var(--green);font-weight:800;cursor:pointer;text-decoration:underline;padding:0}
+.pt-modal{position:fixed;inset:0;z-index:120;background:rgba(5,20,12,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.pt-mbox{background:var(--paper);color:var(--ink);width:min(520px,100%);max-height:88vh;overflow:auto;border-radius:22px;padding:20px;position:relative;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.pt-mbox h3{margin:0 0 12px}.pt-x{position:absolute;right:12px;top:10px;border:0;background:var(--mint);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;color:var(--ink)}
+.pt-gps{display:flex;gap:8px;align-items:center;width:100%;justify-content:center;border:0;border-radius:999px;padding:11px;background:var(--green);color:#fff;font-weight:800;cursor:pointer}.pt-gps svg{width:16px;height:16px}
+.pt-gerr{font-size:13px;color:var(--muted);min-height:18px;margin:6px 0}
+.pt-q{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink)}
+.pt-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;margin:10px 0;max-height:300px;overflow:auto}
+.pt-list button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 10px;text-align:left;cursor:pointer}.pt-list button.on,.pt-list button:hover{border-color:var(--green);background:var(--mint)}
+.pt-list b{display:block;font-size:14px}.pt-list small{color:var(--muted);font-size:11.5px}
+.pt-adv summary{cursor:pointer;font-weight:700;color:var(--green)}.pt-adv label{display:grid;gap:4px;margin-top:8px;font-size:13px;font-weight:600;color:var(--muted)}.pt-adv select{padding:9px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+/* library preview on the home page */
+.libg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.libc{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.libc:hover{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(0,80,40,.55)}
+.lcov{aspect-ratio:4/3;background:linear-gradient(150deg,#00552C,#00703A);display:grid;place-items:center;overflow:hidden}.lcov img{width:100%;height:100%;object-fit:cover;object-position:top;user-select:none;-webkit-user-drag:none}.lcov span{color:#F2C832;font-size:40px}
+.lbd{padding:12px 14px;display:grid;gap:2px}.lbd small{color:var(--muted)}.lbd em{font-style:normal;color:var(--green);font-weight:700;font-size:13.5px;margin-top:4px}
+/* news admin */
+.nadm{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:16px;border:1.5px dashed var(--gold);background:light-dark(#FFFBEA,rgba(224,180,21,.08));font-weight:700;font-size:14px}
+.nadm span{display:flex;gap:6px;align-items:center}.nadm svg{width:16px;height:16px}
+#board article{position:relative}.nbtn{position:absolute;top:10px;right:10px;z-index:3;display:flex;gap:4px}
+.nbtn button{border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.95);color:#16211b;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.nbtn button[data-ndel]{color:#b91c1c}
+.mtabs{display:flex;gap:4px;background:var(--mint);padding:4px;border-radius:999px;margin:4px 0 12px;width:max-content}.mtabs button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;color:var(--muted)}.mtabs button.on{background:var(--paper);color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 </style>
 </head>
 <body>
@@ -830,8 +898,7 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
 <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 <symbol id="pen-line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.4 18.6a2 2 0 0 1-.9.5l-2.9.8.8-2.9a2 2 0 0 1 .5-.8z"/></symbol>
 <symbol id="ellipsis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="12" r="1.6"/></symbol>
-<symbol id="log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol>
-</svg>
+<symbol id="log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol></svg>
 <script>document.documentElement.classList.add('js')</script>
 <script src="config.js"></script>
 
@@ -840,7 +907,8 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
   <a class="brand" href="#home"><img src="logo.png" alt="Qurani Life Online Academy logo"><span>QURANI LIFE<br><small class="bsub">ONLINE ACADEMY</small></span></a>
   <nav class="nav" id="nav">
    <a href="#home" data-bn="হোম">Home</a><a href="#courses" data-bn="কোর্স">Courses</a><a href="#services" data-bn="সেবা">Services</a><a href="#admission" data-bn="ভর্তি">Admission</a><a href="#about" data-bn="আমাদের সম্পর্কে">About</a><a href="#principal" data-bn="পরিচালক">Principal</a><a href="#hadiya" data-bn="হাদিয়া">Hadiya</a><a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a><a href="#contact" data-bn="যোগাযোগ">Contact</a>
-  <a href="#login" class="navstu" data-bn="লগইন (অভিভাবক / শিক্ষক / অ্যাডমিন)">Login (parent / teacher / admin)</a><a href="#track" class="navstu" data-bn="আবেদনের অবস্থা দেখুন">Track application</a><a href="#" class="navstu navtheme" id="navTheme" data-bn="ডার্ক / লাইট মোড">Dark / light mode</a></nav>
+  <a href="#salat" class="navstu" data-bn="নামাজের সময়সূচি">Prayer times</a><a href="library.html" class="navstu" data-bn="লাইব্রেরি (দোয়া, কায়দা PDF)">Library (PDF books)</a><a href="#member" class="navstu" data-bn="সদস্য হোন / সদস্য লগইন">Become a member / member login</a><a href="#login" class="navstu" data-bn="লগইন (অভিভাবক / শিক্ষক / অ্যাডমিন)">Login (parent / teacher / admin)</a><a href="#track" class="navstu" data-bn="আবেদনের অবস্থা দেখুন">Track application</a><a href="#" class="navstu navtheme" id="navTheme" data-bn="ডার্ক / লাইট মোড">Dark / light mode</a></nav>
+  <a class="tool ptchip" id="ptChip" href="#salat" aria-label="Prayer times" title="Prayer times"></a>
   <button class="tool lang" id="langBtn" type="button" aria-label="Switch language: English / বাংলা" title="English / বাংলা"><svg class="i"><use href="#languages"/></svg><span class="lgo" data-l="en">EN</span><span class="lgsep"></span><span class="lgo" data-l="bn">বাং</span></button>
   <a class="tool login" href="#login" title="Login" aria-label="Login"><svg class="i"><use href="#log-in"/></svg><span data-bn="লগইন">Login</span></a>
   <button class="tool" id="themeBtn" type="button" aria-label="Dark mode"><svg class="i"><use href="#moon"/></svg></button>
@@ -1098,9 +1166,10 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
  </div>
 </div></section>
 
-<section class="band" id="team" hidden><div class="wrap">
+<section class="band" id="team"><div class="wrap">
  <div class="sh"><h2 data-bn="যাঁদের হাতে আপনার সন্তানের কুরআন শিক্ষা">The hands that guide your child to the Qur'an</h2><div class="rule"><svg><use href="#star8"/></svg></div><p data-bn="অভিজ্ঞ ও আন্তরিক শিক্ষক-শিক্ষিকাদের তত্ত্বাবধানে পাঠদান।">Classes are led by experienced and sincere teachers.</p></div>
  <div class="team" id="teamGrid"></div>
+ <p class="note" id="teamNote" data-bn="নমুনা কার্ড: শিক্ষকদের আসল নাম, ছবি ও পরিচয় শীঘ্রই বসানো হবে।">Sample cards: our teachers' real names, photos and details will be added soon.</p>
 </div></section>
 
 <section class="band alt" id="reviews"><div class="wrap">
@@ -1110,8 +1179,20 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
  <div class="revacts"><button class="btn b-deep" type="button" id="writeRev"><svg class="i"><use href="#pen-line"/></svg><span data-bn="আপনার মতামত লিখুন">Write a review</span></button><a class="btn b-line" href="https://wa.me/8801889012156?text=Assalamu%20Alaikum%2C%20I%20would%20like%20to%20share%20my%20feedback%20about%20Qurani%20Life." data-bn="ভয়েস / ভিডিও মতামত WhatsApp-এ পাঠান"><svg class="i"><use href="#mic"/></svg>Send a voice / video review on WhatsApp</a></div>
 </div></section>
 
+<section class="band" id="salat"><div class="wrap">
+ <div class="sh"><h2 data-bn="আজকের নামাজের সময়সূচি">Today's prayer times</h2><div class="rule"><svg><use href="#star8"/></svg></div><p data-bn="আপনার এলাকা বেছে নিন: ওয়াক্তের শুরু ও শেষ, সাহরি-ইফতার, ইশরাক-চাশত আর আজকের ইংরেজি, বাংলা ও হিজরি তারিখ।">Choose your location for each prayer's start and end, sehri and iftar, ishraq and chasht, and today's English, Bangla and Hijri dates.</p></div>
+ <div class="pt" id="salatBox"><p class="note">Loading...</p></div>
+</div></section>
+
+<section class="band alt" id="library" hidden><div class="wrap">
+ <div class="sh"><h2 data-bn="আমাদের লাইব্রেরি">Our library</h2><div class="rule"><svg><use href="#star8"/></svg></div><p data-bn="দোয়া, কায়দা ও শিক্ষার বই। ভর্তি হওয়া শিক্ষার্থীরা নিজের কোর্সের বই পুরোটা পড়তে পারবেন, অন্যরা প্রিভিউ দেখতে পারবেন।">Duas, Qaida and study books. Enrolled students read their course books in full; everyone else can see a preview.</p></div>
+ <div class="libg" id="libGrid"></div>
+ <div class="cta" style="justify-content:center;margin-top:20px"><a class="btn b-deep" href="library.html"><svg class="i"><use href="#book-open"/></svg><span data-bn="পুরো লাইব্রেরি দেখুন">Open the library</span></a></div>
+</div></section>
+
 <section class="band" id="updates"><div class="wrap">
  <div class="sh"><h2 data-bn="আমাদের আঙিনার খবর">News from our courtyard</h2><div class="rule"><svg><use href="#star8"/></svg></div></div>
+ <div class="nadm" id="newsAdmin" hidden></div>
  <div class="grid4" id="board"></div>
 </div></section>
 
@@ -1141,7 +1222,7 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
 
 <footer><div class="wrap">
  <div><a class="brand" href="#home" style="color:#fff"><img src="logo.png" alt="Qurani Life Online Academy logo"><span>QURANI LIFE<br><small class="bsub">ONLINE ACADEMY</small></span></a><p style="margin-top:12px;max-width:36ch">Qur'an at Home, Imaan in Heart.<br>শুদ্ধ কোরআন, সুন্দর আদব, আলোকিত জীবন।</p></div>
- <div><h4 data-bn="দ্রুত লিংক">Quick links</h4><a href="#courses" data-bn="কোর্স">Courses</a><a href="#services" data-bn="সেবা">Services</a><a href="#admission" data-bn="ভর্তি">Admission</a><a href="#about" data-bn="আমাদের সম্পর্কে">About</a><a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a></div>
+ <div><h4 data-bn="দ্রুত লিংক">Quick links</h4><a href="#courses" data-bn="কোর্স">Courses</a><a href="#services" data-bn="সেবা">Services</a><a href="#admission" data-bn="ভর্তি">Admission</a><a href="#about" data-bn="আমাদের সম্পর্কে">About</a><a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a><a href="#salat" data-bn="নামাজের সময়সূচি">Prayer times</a><a href="library.html" data-bn="লাইব্রেরি">Library</a><a href="#member" data-bn="সদস্য হোন">Become a member</a></div>
  <div><h4 data-bn="যোগাযোগ">Contact</h4><a href="https://wa.me/8801889012156">WhatsApp: +880 1889-012156</a><a href="https://wa.me/8801568065523" data-bn="পরিচালক: +880 1568-065523">Principal: +880 1568-065523</a><a href="#hadiya" data-bn="হাদিয়া প্রদান">Hadiya payment</a><a href="#teacher" data-bn="শিক্ষক নিয়োগ">Teach with us</a><a href="#track" data-bn="আবেদনের অবস্থা দেখুন">Track application</a><a href="#login" data-bn="লগইন: অভিভাবক / শিক্ষক / স্টাফ">Login: parent / teacher / staff</a></div>
  <div><h4 data-bn="আমাদের সাথে থাকুন">Stay connected</h4><a href="https://www.facebook.com/quranilifeofficial">Facebook Page</a><a href="https://www.facebook.com/groups/2049154968444967">Facebook Group</a><a href="https://www.youtube.com/@quranilifeonlineacademy">YouTube</a><a href="https://www.youtube.com/@quranilifeonlineacademy/playlists" data-bn="ফ্রি ক্লাস প্লেলিস্ট">Free class playlists</a><a href="https://chat.whatsapp.com/FameXhW9YQdKW6o01FqUKS">WhatsApp Group</a></div>
 </div><div class="wrap copy"><span>© 2026 Qurani Life Online Academy</span><a href="#home" class="totop"><svg class="i"><use href="#arrow-up"/></svg><span data-bn="উপরে যান">Back to top</span></a></div></footer>
@@ -1207,6 +1288,7 @@ const STEPS=[['file-pen-line',{en:'Apply for admission',bn:'ভর্তি আ�
 const RULES=[{en:'Fill in the online form',bn:'অনলাইন ফরম পূরণ করুন'},{en:'Our team contacts you on WhatsApp',bn:'আমাদের টিম WhatsApp-এ যোগাযোগ করবে'},{en:'A free trial class is arranged',bn:'একটি ফ্রি ট্রায়াল ক্লাস নির্ধারণ করা হবে'},{en:'The right course, teacher and time are chosen',bn:'উপযুক্ত কোর্স, শিক্ষক ও সময় ঠিক করা হবে'},{en:'Pay the hadiya and send a screenshot',bn:'হাদিয়া প্রদান করে স্ক্রিনশট পাঠান'},{en:'Regular online Qur\'an classes start',bn:'নিয়মিত অনলাইন কুরআন ক্লাস শুরু'}];
 const GUIDE=[{en:'Please try to attend classes on time.',bn:'নির্ধারিত সময়ে ক্লাসে উপস্থিত থাকার চেষ্টা করলে ভালো হয়।'},{en:'Sincerity and regular practice will benefit you.',bn:'কুরআন শিক্ষার প্রতি আন্তরিকতা ও নিয়মিত অনুশীলন আপনার জন্যই কল্যাণকর।'},{en:'Discipline and good manners in class bring barakah.',bn:'ক্লাস চলাকালীন শৃঙ্খলা ও ভদ্রতা রক্ষা করলে বারাকাহ আসে।'},{en:'Parental support is expected for students under 10.',bn:'১০ বছরের কম বয়সী শিক্ষার্থীদের ক্ষেত্রে অভিভাবকের সহযোগিতা কাম্য।'},{en:'Keep a stable internet connection and device ready.',bn:'ইন্টারনেট সংযোগ ও প্রয়োজনীয় ডিভাইস প্রস্তুত রাখুন।'},{en:'Inform us at least one day before any absence.',bn:'অনুপস্থিতির প্রয়োজন হলে ন্যূনতম একদিন আগে জানান।'}];
 const ABOUT=[['target',{en:'Our goal',bn:'আমাদের লক্ষ্য'},{en:'Not only to teach the Qur\'an, but to help students build beautiful character in its light.',bn:'শুধু কুরআন পড়ানো নয়, কুরআনের আলোকে সুন্দর চরিত্র ও জীবন গঠনে সহায়তা করা।'}],['compass',{en:'Our purpose',bn:'আমাদের উদ্দেশ্য'},{en:'Authentic Qur\'an education with Tajweed and correct recitation, from the comfort of home.',bn:'ঘরে বসেই সহীহ কুরআন শিক্ষা, তাজওয়িদ ও শুদ্ধ তিলাওয়াত।'}],['star',{en:'Our specialty',bn:'আমাদের বিশেষত্ব'},{en:'One-to-one live classes, separate teachers for boys and girls, and classes matched to any time zone.',bn:'One-to-one লাইভ ক্লাস, ছেলে ও মেয়েদের পৃথক শিক্ষক, আর যেকোনো দেশের সময়ের সাথে মিলিয়ে ক্লাস।'}]];
+const TBAN=['https://images.unsplash.com/photo-1587617425953-9075d28b8c46?w=640&q=70&auto=format&fit=crop','https://images.unsplash.com/photo-1596125160970-6f02eeba00d3?w=640&q=70&auto=format&fit=crop','https://images.unsplash.com/photo-1616422840391-fa670d4b2ae7?w=640&q=70&auto=format&fit=crop','https://images.unsplash.com/photo-1665306376180-3349308d5a38?w=640&q=70&auto=format&fit=crop'];
 const TEAM=[
  {i:{en:'AM',bn:'আ'},n:{en:'Hafez Mawlana Abdullah Al Mamun',bn:'হাফেজ মাওলানা আবদুল্লাহ আল মামুন'},r:{en:'Noorani Qaida & Nazera',bn:'নূরানী কায়দা ও নাজেরা'},g:{en:'For boys',bn:'ছেলেদের জন্য'}},
  {i:{en:'MH',bn:'মা'},n:{en:'Hafez Qari Mahmudul Hasan',bn:'হাফেজ ক্বারী মাহমুদুল হাসান'},r:{en:'Hifz & Tajweed',bn:'হিফজ ও তাজওয়িদ'},g:{en:'Hifz department',bn:'হিফজ বিভাগ'}},
@@ -1218,7 +1300,14 @@ const REVIEWS=[
  {i:'K',n:{en:'Adult Tajweed student',bn:'তাজওয়িদ শিক্ষার্থী'},p:{en:'Chattogram',bn:'চট্টগ্রাম'},t:{en:'I had wanted to correct my recitation for years. One-to-one classes made it easy, and I learn at a pace that suits my work.',bn:'বহুদিন ধরে নিজের তিলাওয়াত শুদ্ধ করতে চাইছিলাম। One-to-one ক্লাসে খুব সহজ হয়েছে, কাজের ফাঁকে নিজের মতো করে শিখতে পারছি।'}}];
 const BANK=[[{en:'Bank name',bn:'ব্যাংকের নাম'},'Islami Bank Bangladesh PLC.'],[{en:'Account name',bn:'অ্যাকাউন্টের নাম'},'Md Asadul Islam'],[{en:'Account number',bn:'অ্যাকাউন্ট নম্বর'},'20503450202363014',1],[{en:'Branch',bn:'শাখা'},'Trishal Branch, Mymensingh-2220'],[{en:'Routing number',bn:'রাউটিং নম্বর'},'125612357',1],[{en:'District',bn:'জেলা'},'Mymensingh'],[{en:'SWIFT/BIC (from abroad)',bn:'SWIFT/BIC (বিদেশ থেকে)'},'IBBLBDDH',1]];
 let UPDATES=[{d:{en:'Sample',bn:'নমুনা'},t:{en:'Free trial class bookings are open',bn:'ফ্রি ট্রায়াল ক্লাস বুকিং চলছে'},p:{en:'Book a free trial class today.',bn:'আজই একটি ফ্রি ট্রায়াল ক্লাস বুক করুন।'},img:'update1.jpg'},{d:{en:'Sample',bn:'নমুনা'},t:{en:'Weekly Adab & Akhlaq class and seminar',bn:'সাপ্তাহিক আদব-আখলাক ক্লাস ও সেমিনার'},p:{en:'Once a week, for all students.',bn:'সপ্তাহে একদিন, সব শিক্ষার্থীর জন্য।'},img:'update2.jpg'},{d:{en:'Sample',bn:'নমুনা'},t:{en:'Admissions open for Tafsirul Qur\'an',bn:'তাফসীরুল কুরআন ক্লাসে ভর্তি চলছে'},p:{en:'Easy translation, Tafsir and life guidance.',bn:'সহজ তরজমা, তাফসীর ও জীবন নির্দেশনা।'},img:'update3.jpg'}];
-let FAQ=[[{en:'Can we take classes from abroad?',bn:'বিদেশ থেকে কি ক্লাস করা যাবে?'},{en:'Yes. Students join from any country; class time is matched to Bangladesh time.',bn:'হ্যাঁ। যেকোনো দেশ থেকে ক্লাস করা যায়, সময় বাংলাদেশ সময়ের সাথে মিলিয়ে নেওয়া হয়।'}],[{en:'How can I pay the hadiya from abroad?',bn:'বিদেশ থেকে হাদিয়া কীভাবে দেব?'},{en:'By bank transfer using SWIFT code IBBLBDDH, or through someone in Bangladesh by bKash, Nagad or Rocket. Then send a screenshot on WhatsApp.',bn:'SWIFT কোড IBBLBDDH দিয়ে ব্যাংক ট্রান্সফার করে, অথবা বাংলাদেশে থাকা কারো মাধ্যমে বিকাশ, নগদ বা রকেটে। তারপর WhatsApp-এ স্ক্রিনশট পাঠান।'}],[{en:'Is there a female teacher for girls?',bn:'মেয়েদের জন্য কি শিক্ষিকা আছেন?'},{en:'Yes. Boys and girls have separate teachers.',bn:'হ্যাঁ। ছেলে ও মেয়েদের জন্য পৃথক শিক্ষক রয়েছেন।'}],[{en:'Are the classes in groups?',bn:'ক্লাস কি দলে হয়, নাকি একা?'},{en:'Both are available. In a one-to-one class one student learns with one teacher; in a batch, a small group of students at the same level learns together on a fixed schedule. Choose whichever suits you.',bn:'দুটোই আছে। One-to-one ক্লাসে একজন শিক্ষার্থী একজন শিক্ষকের সাথে পড়ে, আর ব্যাচে একই স্তরের কয়েকজন শিক্ষার্থী নির্দিষ্ট সময়ে একসাথে পড়ে। আপনার সুবিধামতো বেছে নিন।'}],[{en:'Can adults enroll?',bn:'বড়রা কি ভর্তি হতে পারবেন?'},{en:'Of course. Age is never a barrier to learning the Qur\'an.',bn:'অবশ্যই। কোরআন শেখার জন্য বয়স কোনো বাধা নয়।'}],[{en:'Are there any free lessons I can watch?',bn:'বিনামূল্যে দেখার মতো কোনো ক্লাস আছে কি?'},{en:'Yes. Our YouTube channel has step-by-step lessons, especially for adult learners and mothers and sisters.',bn:'হ্যাঁ। আমাদের YouTube চ্যানেলে ধাপে ধাপে ক্লাস আছে, বিশেষ করে বড়দের এবং মা-বোনদের জন্য।'}],[{en:'What is the fee?',bn:'ফি কত?'},{en:'Message us on WhatsApp for the fee details.',bn:'ফি জানতে WhatsApp করুন।'}]];
+let FAQ=[[{en:'Can we take classes from abroad?',bn:'বিদেশ থেকে কি ক্লাস করা যাবে?'},{en:'Yes. Students join from any country; class time is matched to Bangladesh time.',bn:'হ্যাঁ। যেকোনো দেশ থেকে ক্লাস করা যায়, সময় বাংলাদেশ সময়ের সাথে মিলিয়ে নেওয়া হয়।'}],[{en:'How can I pay the hadiya from abroad?',bn:'বিদেশ থেকে হাদিয়া কীভাবে দেব?'},{en:'By bank transfer using SWIFT code IBBLBDDH, or through someone in Bangladesh by bKash, Nagad or Rocket. Then send a screenshot on WhatsApp.',bn:'SWIFT কোড IBBLBDDH দিয়ে ব্যাংক ট্রান্সফার করে, অথবা বাংলাদেশে থাকা কারো মাধ্যমে বিকাশ, নগদ বা রকেটে। তারপর WhatsApp-এ স্ক্রিনশট পাঠান।'}],[{en:'Is there a female teacher for girls?',bn:'মেয়েদের জন্য কি শিক্ষিকা আছেন?'},{en:'Yes. Boys and girls have separate teachers.',bn:'হ্যাঁ। ছেলে ও মেয়েদের জন্য পৃথক শিক্ষক রয়েছেন।'}],[{en:'Are the classes in groups?',bn:'ক্লাস কি দলে হয়, নাকি একা?'},{en:'Both are available. In a one-to-one class one student learns with one teacher; in a batch, a small group of students at the same level learns together on a fixed schedule. Choose whichever suits you.',bn:'দুটোই আছে। One-to-one ক্লাসে একজন শিক্ষার্থী একজন শিক্ষকের সাথে পড়ে, আর ব্যাচে একই স্তরের কয়েকজন শিক্ষার্থী নির্দিষ্ট সময়ে একসাথে পড়ে। আপনার সুবিধামতো বেছে নিন।'}],[{en:'Can adults enroll?',bn:'বড়রা কি ভর্তি হতে পারবেন?'},{en:'Of course. Age is never a barrier to learning the Qur\'an.',bn:'অবশ্যই। কোরআন শেখার জন্য বয়স কোনো বাধা নয়।'}],[{en:'Are there any free lessons I can watch?',bn:'বিনামূল্যে দেখার মতো কোনো ক্লাস আছে কি?'},{en:'Yes. Our YouTube channel has step-by-step lessons, especially for adult learners and mothers and sisters.',bn:'হ্যাঁ। আমাদের YouTube চ্যানেলে ধাপে ধাপে ক্লাস আছে, বিশেষ করে বড়দের এবং মা-বোনদের জন্য।'}],[{en:'What is the fee?',bn:'ফি কত?'},{en:'Message us on WhatsApp for the fee details.',bn:'ফি জানতে WhatsApp করুন।'}],
+ [{en:'How does the free trial class work?',bn:'ফ্রি ট্রায়াল ক্লাস কীভাবে হয়?'},{en:'Fill in the free trial form. Our representative will contact you on WhatsApp, fix a time that suits you and send the class link. The trial class is free.',bn:'ফ্রি ট্রায়াল ফর্মটি পূরণ করুন। আমাদের প্রতিনিধি WhatsApp-এ যোগাযোগ করে আপনার সুবিধামতো সময় ঠিক করবেন এবং ক্লাসের লিংক পাঠাবেন। ট্রায়াল ক্লাস সম্পূর্ণ ফ্রি।'}],
+ [{en:'What do I need for the online class?',bn:'অনলাইন ক্লাসের জন্য কী লাগবে?'},{en:'A smartphone, tablet or computer with a stable internet connection. A quiet place and headphones help the student concentrate.',bn:'ইন্টারনেট সংযোগসহ একটি স্মার্টফোন, ট্যাব বা কম্পিউটার। শান্ত পরিবেশ আর হেডফোন থাকলে শিক্ষার্থী ভালোভাবে মনোযোগ দিতে পারে।'}],
+ [{en:'How do I join a batch?',bn:'ব্যাচে কীভাবে ভর্তি হব?'},{en:'Open the batch list, choose a batch with free seats and submit the short form. Your seat is confirmed once the hadiya is paid; message us on WhatsApp for that.',bn:'ব্যাচের তালিকা খুলে খালি আসন আছে এমন ব্যাচ বেছে ছোট ফর্মটি জমা দিন। হাদিয়া পরিশোধ করলে আসন নিশ্চিত হয়; এর জন্য WhatsApp-এ মেসেজ দিন।'}],
+ [{en:'How can I check my application?',bn:'আমার আবেদনের অবস্থা কীভাবে দেখব?'},{en:'After applying you get an application number (for example T-0012). Tap "Track application" and enter it with your WhatsApp number to see each step.',bn:'আবেদনের পর একটি আবেদন নম্বর পাবেন (যেমন T-0012)। "আবেদনের অবস্থা দেখুন"-এ সেই নম্বর আর WhatsApp নম্বর দিলে প্রতিটি ধাপ দেখতে পাবেন।'}],
+ [{en:'How will I follow my child\'s progress?',bn:'সন্তানের অগ্রগতি কীভাবে জানব?'},{en:'After admission you receive a login for the parent portal. It shows every class report (sabaq, sabqi, manzil, homework), attendance, the learning path and a printable monthly report card.',bn:'ভর্তির পর অভিভাবক পোর্টালের লগইন পাবেন। সেখানে প্রতিটি ক্লাসের রিপোর্ট (সবক, সবকি, মানযিল, হোমওয়ার্ক), উপস্থিতি, শেখার ধাপ আর প্রিন্ট করার মতো মাসিক রিপোর্ট কার্ড দেখা যায়।'}],
+ [{en:'Will we talk to the teacher directly?',bn:'শিক্ষকের সাথে কি সরাসরি যোগাযোগ হবে?'},{en:'For everyone\'s safety and privacy, all communication goes through the academy\'s official WhatsApp number, +880 1889-012156.',bn:'সবার নিরাপত্তা ও গোপনীয়তার জন্য সব যোগাযোগ একাডেমির অফিসিয়াল WhatsApp নম্বর +880 1889-012156-এর মাধ্যমে হয়।'}],
+ [{en:'Are there books or PDFs for students?',bn:'শিক্ষার্থীদের জন্য কি বই বা PDF আছে?'},{en:'Yes. Enrolled students can read the Dua, Qaida and other books of their course in our website library. They can be read inside the website only.',bn:'হ্যাঁ। ভর্তি হওয়া শিক্ষার্থীরা আমাদের ওয়েবসাইটের লাইব্রেরিতে নিজের কোর্সের দোয়া, কায়দা ও অন্যান্য বই পড়তে পারেন। বইগুলো শুধু ওয়েবসাইটের ভেতরেই পড়া যায়।'}]];
 const COUNTRIES=[['Bangladesh','বাংলাদেশ','+880','Asia/Dhaka','BD'],['Saudi Arabia','সৌদি আরব','+966','Asia/Riyadh','SA'],['United Arab Emirates','সংযুক্ত আরব আমিরাত','+971','Asia/Dubai','AE'],['Qatar','কাতার','+974','Asia/Qatar','QA'],['Kuwait','কুয়েত','+965','Asia/Kuwait','KW'],['Oman','ওমান','+968','Asia/Muscat','OM'],['Bahrain','বাহরাইন','+973','Asia/Bahrain','BH'],['Malaysia','মালয়েশিয়া','+60','Asia/Kuala_Lumpur','MY'],['Singapore','সিঙ্গাপুর','+65','Asia/Singapore','SG'],['Maldives','মালদ্বীপ','+960','Indian/Maldives','MV'],['Jordan','জর্ডান','+962','Asia/Amman','JO'],['Japan','জাপান','+81','Asia/Tokyo','JP'],['South Korea','দক্ষিণ কোরিয়া','+82','Asia/Seoul','KR'],['United Kingdom','যুক্তরাজ্য','+44','Europe/London','GB'],['Ireland','আয়ারল্যান্ড','+353','Europe/Dublin','IE'],['Italy','ইতালি','+39','Europe/Rome','IT'],['France','ফ্রান্স','+33','Europe/Paris','FR'],['Spain','স্পেন','+34','Europe/Madrid','ES'],['Portugal','পর্তুগাল','+351','Europe/Lisbon','PT'],['Germany','জার্মানি','+49','Europe/Berlin','DE'],['Greece','গ্রিস','+30','Europe/Athens','GR'],['Sweden','সুইডেন','+46','Europe/Stockholm','SE'],['United States (East)','যুক্তরাষ্ট্র (পূর্ব)','+1','America/New_York','US'],['United States (West)','যুক্তরাষ্ট্র (পশ্চিম)','+1','America/Los_Angeles','US'],['Canada (Toronto)','কানাডা (টরন্টো)','+1','America/Toronto','CA'],['Australia (Sydney)','অস্ট্রেলিয়া (সিডনি)','+61','Australia/Sydney','AU'],['New Zealand','নিউজিল্যান্ড','+64','Pacific/Auckland','NZ'],['South Africa','দক্ষিণ আফ্রিকা','+27','Africa/Johannesburg','ZA'],['Other','অন্য দেশ','+','','']];
 const cByName=n=>COUNTRIES.find(c=>c[0]===n);
 let detected='Asia/Dhaka';try{detected=Intl.DateTimeFormat().resolvedOptions().timeZone||detected}catch(e){}
@@ -1236,7 +1325,8 @@ const updTime=f=>{const t=f.querySelector('.ltime'),z=f.querySelector('.ftz'),o=
 const renderClocks=()=>{const zones=['Asia/Dhaka',...(detected!=='Asia/Dhaka'?[detected]:[]),...clockList.filter(z=>z!=='Asia/Dhaka'&&z!==detected)];const now=new Date(),bdOff=360;
  $('#clocks').innerHTML=zones.map(z=>{let t='--:--',day='';try{t=now.toLocaleTimeString('en-US',{timeZone:z,hour:'numeric',minute:'2-digit'});day=now.toLocaleDateString(LANG==='bn'?'bn-BD':'en-GB',{timeZone:z,weekday:'long'})}catch(e){}const diff=(offMin(z)-bdOff)/60;const rel=z==='Asia/Dhaka'?(LANG==='bn'?'বাংলাদেশের সময়':'Bangladesh time'):diff===0?(LANG==='bn'?'বাংলাদেশের সমান':'Same as Bangladesh'):(LANG==='bn'?`বাংলাদেশের চেয়ে ${Math.abs(diff)} ঘণ্টা ${diff<0?'পিছিয়ে':'এগিয়ে'}`:`${Math.abs(diff)} h ${diff<0?'behind':'ahead of'} Bangladesh`);const rm=clockList.includes(z)?`<button class="rm" data-rm="${esc(z)}" aria-label="Remove">${ic('x')}</button>`:'';return `<div class="clk${z==='Asia/Dhaka'?' bd':''}">${rm}<small>${esc(tzLabel(z))}${z===detected&&z!=='Asia/Dhaka'?(LANG==='bn'?' · আপনি':' · you'):''}</small><b>${esc(t)}</b><em>${esc(day)} · ${esc(rel)}</em></div>`}).join('')};
 
-let TEACHERS=[],REVS=[],REVAUTO=false;
+let TEACHERS=[],REVS=[],REVAUTO=false,LIB=[],NEWSADM=false;try{NEWSADM=!!localStorage.getItem('qlTok')}catch(e){}
+const newsImg=v=>{v=String(v||'').trim();return v&&!/\./.test(v)&&v.length>20?mediaUrl(v,'image',900):imgSrc(v)};
 const FORL={boys:{en:'For boys',bn:'ছেলেদের জন্য'},girls:{en:'For girls & women',bn:'মেয়ে ও মহিলাদের জন্য'},adults:{en:'For adults',bn:'বড়দের জন্য'},all:{en:'For everyone',bn:'সবার জন্য'}};
 const GLYPH={'Noorani Qaida':'أ ب ت','Ampara':'عَمَّ','Nazera Quran':'اقْرَأْ','Tajweed':'تَجْوِيد','Hifzul Quran':'حِفْظ','Quran Recitation Correction':'تِلَاوَة','Tafsirul Quran Class':'تَفْسِير','Quran for Children':'نُور','Quran for Adults (Mothers & Sisters)':'عِلْم','Online Quran for Expatriates':'قُرْآن',_:'قُرْآن'};
 const bnNum=n=>LANG==='bn'?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
@@ -1269,10 +1359,13 @@ const render=()=>{
  $('#rules').innerHTML=RULES.map(r=>`<li>${esc(L(r))}</li>`).join('');
  $$('.guideList').forEach(u=>u.innerHTML=GUIDE.map(g=>u.classList.contains('checks')?`<li>${ic('check')}<span>${esc(L(g))}</span></li>`:`<li>${esc(L(g))}</li>`).join(''));
  $('#a3').innerHTML=ABOUT.map(([i,h,p])=>`<div><h3><span class="ic">${ic(i)}</span>${esc(L(h))}</h3><p>${esc(L(p))}</p></div>`).join('');
- $('#team').hidden=!TEACHERS.length;$('#teamGrid').innerHTML=TEACHERS.map(m=>{const nm=bn?m.bn:m.en,sb=bn?m.sbn:m.sen;const ini=String(nm||'').replace(/^(hafez|hafiz|mawlana|maulana|qari|mufti|ustaz|ustazah|হাফেজ|মাওলানা|ক্বারী|মুফতি|উস্তায|উস্তাযা)\.?\s+/ig,'').trim().slice(0,1);return `<div class="tm rv">${m.photo?`<div class="av ph"><img src="${esc(mediaUrl(m.photo,'image',400))}" alt="" loading="lazy"></div>`:`<div class="av"><span class="ini">${esc(ini)}</span></div>`}<h3>${esc(nm)}</h3>${sb?`<p>${esc(sb)}</p>`:''}${m.for?`<span class="tg">${esc(FORL[m.for]?L(FORL[m.for]):m.for)}</span>`:''}</div>`}).join('');
+ const tlist=TEACHERS.length?TEACHERS:TEAM.map(m=>({en:m.n.en,bn:m.n.bn,sen:m.r.en,sbn:m.r.bn,tag:m.g,sample:1}));$('#teamNote').hidden=!!TEACHERS.length;
+ $('#teamGrid').innerHTML=tlist.map((m,k)=>{const nm=bn?m.bn:m.en,sb=bn?m.sbn:m.sen;const ini=String(nm||'').replace(/^(hafez|hafiz|mawlana|maulana|qari|mufti|ustaz|ustazah|হাফেজ|মাওলানা|ক্বারী|মুফতি|উস্তায|উস্তাযা)\.?\s+/ig,'').replace(/^(hafez|hafiz|mawlana|maulana|qari|mufti|ustaz|ustazah|হাফেজ|মাওলানা|ক্বারী|মুফতি|উস্তায|উস্তাযা)\.?\s+/ig,'').trim().slice(0,1);const tg=m.tag?L(m.tag):m.for?(FORL[m.for]?L(FORL[m.for]):m.for):'';return `<div class="tm rv"><div class="ban"><img src="${TBAN[k%TBAN.length]}" alt="" loading="lazy"></div>${m.sample?`<span class="smp">${bn?'নমুনা':'Sample'}</span>`:''}${m.photo?`<div class="av ph"><img src="${esc(mediaUrl(m.photo,'image',400))}" alt="" loading="lazy"></div>`:`<div class="av"><span class="ini">${esc(ini)}</span></div>`}<h3>${esc(nm)}</h3>${sb?`<p>${esc(sb)}</p>`:''}${tg?`<span class="tg">${esc(tg)}</span>`:''}</div>`}).join('');
  $('#revGrid').innerHTML=REVS.map(revCard).join('');$('#revGrid').hidden=!REVS.length;
  $('#bankRows').innerHTML=BANK.map(([k,v,c])=>`<tr><td>${esc(L(k))}</td><td>${esc(v)}</td><td>${c?`<button class="cp" type="button" data-copy="${esc(v)}">${bn?'কপি':'Copy'}</button>`:''}</td></tr>`).join('');
- $('#board').innerHTML=UPDATES.map(u=>`<article class="course"><div class="ph"><img src="${esc(imgSrc(u.img))}" alt="" loading="lazy"></div><span style="font-size:13px;font-weight:800;color:var(--goldD)">${esc(L(u.d))}</span><h3>${esc(L(u.t))}</h3><p>${esc(L(u.p))}</p></article>`).join('');
+ $('#board').innerHTML=UPDATES.map((u,k)=>`<article class="course">${NEWSADM&&u.row?`<div class="nbtn"><button type="button" data-nedit="${k}">${bn?'এডিট':'Edit'}</button><button type="button" data-nhide="${k}">${bn?'লুকান':'Hide'}</button><button type="button" data-ndel="${k}">${bn?'মুছুন':'Delete'}</button></div>`:''}<div class="ph"><img src="${esc(newsImg(u.img))}" alt="" loading="lazy"></div><span style="font-size:13px;font-weight:800;color:var(--goldD)">${esc(L(u.d))}</span><h3>${esc(L(u.t))}</h3><p>${esc(L(u.p))}</p></article>`).join('');
+ $('#library').hidden=!LIB.length;$('#libGrid').innerHTML=LIB.slice(0,4).map(b=>`<a class="libc" href="library.html?book=${encodeURIComponent(b.id)}"><div class="lcov">${(b.preview||[])[0]?`<img src="${esc(mediaUrl(b.preview[0],'image',500))}" alt="" loading="lazy" draggable="false">`:`<span>﷽</span>`}</div><div class="lbd"><b>${esc(b.title)}</b>${b.cat?`<small>${esc(b.cat)}</small>`:''}<em>${bn?'প্রিভিউ দেখুন':'See preview'} →</em></div></a>`).join('');
+ const na=$('#newsAdmin');na.hidden=!NEWSADM;if(NEWSADM)na.innerHTML=`<span>${ic('lock')}${bn?'আপনি অ্যাডমিন হিসেবে লগইন আছেন':'You are signed in as staff'}</span><button class="btn b-deep b-sm" type="button" id="newsAdd">${ic('pen-line')}${bn?'নতুন খবর যোগ করুন':'Add news'}</button>`;
  $('#faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(L(q))}</summary><p>${esc(L(a))}</p></details>`).join('');
  $$('.courseRadios').forEach(r=>{const cur=(r.querySelector('input:checked')||{}).value;r.innerHTML=COURSES.map((c,k)=>`<label><input type="radio" name="Course" value="${esc(c.val)}"${k?'':' required'}${cur===c.val?' checked':''}><span>${esc(L(c.t))}</span></label>`).join('')});
  $$('.admCourse').forEach(r=>{const cur=(r.querySelector('input:checked')||{}).value;r.innerHTML=ADM_COURSES.map((c,k)=>`<label><input type="radio" name="Course" value="${esc(c.val)}"${k?'':' required'}${cur===c.val?' checked':''}><span>${esc(bn?c.bn:c.en)}</span></label>`).join('')});
@@ -1285,8 +1378,9 @@ const render=()=>{
 
 const setLang=l=>{LANG=l;document.documentElement.lang=l;$$('[data-bn]').forEach(el=>{if(el.dataset.en===undefined)el.dataset.en=el.innerHTML;el.innerHTML=l==='bn'?el.dataset.bn:el.dataset.en});$$('#langBtn .lgo').forEach(o=>o.classList.toggle('on',o.dataset.l===l));store.set('ql-lang',l);render();io()};
 $('#langBtn').addEventListener('click',()=>setLang(LANG==='en'?'bn':'en'));
-const setTheme=t=>{document.documentElement.dataset.ql=t;document.documentElement.dataset.theme=t;$('#themeBtn').innerHTML=ic(t==='dark'?'sun':'moon');store.set('ql-theme',t)};
-$('#themeBtn').addEventListener('click',()=>setTheme((document.documentElement.dataset.ql||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'?'light':'dark'));
+const syncThemeIcon=()=>{if(window.QL_THEME)$('#themeBtn').innerHTML=ic(QL_THEME.get()==='dark'?'sun':'moon')};
+const setTheme=t=>{if(window.QL_THEME)QL_THEME.set(t);syncThemeIcon()};
+$('#themeBtn').addEventListener('click',()=>{if(window.QL_THEME)QL_THEME.toggle();syncThemeIcon()});document.addEventListener('qltheme',syncThemeIcon);
 
 /* carousel */
 const sl=$('#slides');let cur=0,auto;
@@ -1406,6 +1500,8 @@ function openLogin(){const bn=LANG==='bn';const st=!!store.get('qlStuTok'),sf=!!
  ${R('student.html','r1','users-round',bn?'অভিভাবক / শিক্ষার্থী':'Parent / student',bn?'প্রতিদিনের পড়া, উপস্থিতি, অগ্রগতি ও হাদিয়া দেখুন':'Daily lessons, attendance, progress and hadiya',st)}
  ${R('admin.html','r2','book-open-check',bn?'শিক্ষক':'Teacher',bn?'আপনার ক্লাস ও শিক্ষার্থী, পড়ার আপডেট দিন':'Your classes and students, add lesson updates',sf)}
  ${R('admin.html','r3','shield-check',bn?'অ্যাডমিন / স্টাফ':'Admin / staff',bn?'একাডেমি পরিচালনার ড্যাশবোর্ড':'The dashboard to run the academy',sf)}
+ ${R('library.html','r4','book-open',bn?'লাইব্রেরি (দোয়া, কায়দা PDF)':'Library (Dua, Qaida PDFs)',bn?'ভর্তি হওয়া শিক্ষার্থীরা নিজের কোর্সের বই পড়ুন, অন্যরা প্রিভিউ দেখুন':'Students read their course books; others see a preview',false)}
+ ${R('#member','r5','users-round',bn?'সাধারণ সদস্য':'Member',bn?'বিনামূল্যে সদস্য হোন, সদস্য আইডি পান':'Join free and get a member ID',!!memTok())}
  </div><a class="ltrack" href="#track">${ic('search')}<span>${bn?'শুধু আবেদনের অবস্থা দেখতে চান? এখানে চাপুন':'Only want to check an application? Tap here'}</span></a><p class="lfoot">${bn?'লগইন আইডি ও পাসওয়ার্ড একাডেমি থেকে দেওয়া হয়। ভুলে গেলে WhatsApp করুন: ':'Your login ID and password come from the academy. Forgot them? WhatsApp '}<a href="https://wa.me/8801889012156">+880 1889-012156</a></p>`,'lbox')}
 function trackView(j,r){const bn=LANG==='bn';const S=j.status;const lvl={'নতুন':1,'যোগাযোগ করা হয়েছে':2,'ক্লাস নির্ধারিত':3,'ভর্তি হয়েছে':4}[S]||1;
  const td=j.trialDate?` · ${bDate(j.trialDate)}${j.trialTime?', '+bTime({start:j.trialTime},'Asia/Dhaka')+(bn?' (বাংলাদেশ সময়)':' (Bangladesh time)'):''}`:'';
@@ -1444,9 +1540,60 @@ function openReview(){const bn=LANG==='bn';
    $('#gmBody').innerHTML=`<div class="bdone"><div class="ok">${ic('check')}</div><h3>${bn?'জাযাকাল্লাহু খাইরান!':'Jazakallahu khairan!'}</h3><p>${j.published?(bn?'আপনার মতামত ওয়েবসাইটে প্রকাশিত হয়েছে।':'Your review is now on the website.'):(bn?'আপনার মতামত পেয়েছি। যাচাইয়ের পর ওয়েবসাইটে প্রকাশ করা হবে, ইনশাআল্লাহ।':'We received your review. It will appear on the website after a quick check, in shaa Allah.')}</p></div>`;
    if(j.published)fetch(API).then(r=>r.json()).then(fromSheet).catch(()=>{})}
   catch(x){btn.disabled=false;err.textContent=bn?'পাঠানো যায়নি, আবার চেষ্টা করুন বা WhatsApp-এ পাঠান।':'Could not send. Please try again or send it on WhatsApp.'}})}
+/* news: add, edit, hide and delete right on the website (staff only) */
+const staffTok=()=>{try{return localStorage.getItem('qlTok')||''}catch(e){return ''}};
+const staffPost=async o=>{const r=await fetch(API,{method:'POST',body:new URLSearchParams({...o,token:staffTok()})}).then(x=>x.json());if(!r.ok&&r.error==='login required'){alert(LANG==='bn'?'আপনার লগইনের মেয়াদ শেষ। ড্যাশবোর্ডে আবার লগইন করে এই পাতায় ফিরে আসুন।':'Your login has expired. Please sign in on the dashboard again.');}return r};
+const reloadSheet=()=>fetch(API+'?t='+Date.now()).then(r=>r.json()).then(fromSheet).catch(()=>{});
+async function shrinkPic(file){try{const bm=await createImageBitmap(file);const k=Math.min(1,1400/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.86).split(',')[1]}catch(e){return null}}
+function newsForm(u){const bn=LANG==='bn',r=(u&&u.raw)||{};const today=new Date().toISOString().slice(0,10);
+ openG(`<span class="mkick">${ic('pen-line')}${bn?'আঙিনার খবর':'News'}</span><h3>${u?(bn?'খবর এডিট করুন':'Edit news'):(bn?'নতুন খবর যোগ করুন':'Add news')}</h3>
+ <form class="bform" id="nwF" novalidate><div class="row"><label><span>${bn?'তারিখ':'Date'}</span><input type="date" name="date" value="${esc(String(r.Date||today).slice(0,10))}"></label><label><span>${bn?'ছবি (ঐচ্ছিক)':'Picture (optional)'}</span><input type="file" name="pic" accept="image/*"></label></div>
+ <label><span>${bn?'শিরোনাম (বাংলা)':'Title (Bangla)'}</span> <span class="req">*</span><input name="titleBn" value="${esc(r['Title (Bangla)']||'')}" required></label>
+ <label><span>${bn?'শিরোনাম (ইংরেজি)':'Title (English)'}</span><input name="titleEn" value="${esc(r['Title (English)']||'')}"></label>
+ <label><span>${bn?'বিস্তারিত (বাংলা)':'Details (Bangla)'}</span><textarea name="textBn" rows="3">${esc(r['Text (Bangla)']||'')}</textarea></label>
+ <label><span>${bn?'বিস্তারিত (ইংরেজি)':'Details (English)'}</span><textarea name="textEn" rows="3">${esc(r['Text (English)']||'')}</textarea></label>
+ <p class="err" aria-live="polite"></p><button class="btn b-deep" type="submit">${ic('check')}${bn?'সেভ করে ওয়েবসাইটে দেখান':'Save and publish'}</button><p class="sm">${bn?'ইংরেজি ঘর খালি রাখলে বাংলা লেখাই দুই ভাষায় দেখাবে।':'If English is empty, the Bangla text is shown in both languages.'}</p></form>`,'nbox');
+ const f=$('#nwF');f.addEventListener('submit',async e=>{e.preventDefault();const err=f.querySelector('.err'),btn=f.querySelector('button[type=submit]');if(!f.titleBn.value.trim()){err.textContent=bn?'বাংলা শিরোনাম লিখুন।':'Please write the Bangla title.';return}
+  btn.disabled=true;err.textContent=bn?'সেভ হচ্ছে...':'Saving...';let image=r.Image||'';
+  const file=f.pic.files[0];if(file){const data=await shrinkPic(file);if(data){const up=await staffPost({action:'upload',mime:'image/jpeg',name:file.name,data});if(up.ok)image=up.id;else{btn.disabled=false;err.textContent=bn?'ছবি আপলোড হয়নি।':'Picture upload failed.';return}}}
+  const tb=f.titleBn.value.trim(),te=f.titleEn.value.trim()||tb,xb=f.textBn.value.trim(),xe=f.textEn.value.trim()||xb;
+  const res=await staffPost({action:u?'editUpdate':'addUpdate',row:u?u.row:'',show:'YES',date:f.date.value,titleBn:tb,titleEn:te,textBn:xb,textEn:xe,image});btn.disabled=false;
+  if(!res.ok){err.textContent=bn?'সেভ হয়নি, আবার চেষ্টা করুন।':'Could not save. Please try again.';return}
+  closeG();reloadSheet()})}
+async function newsAct(k,act){const u=UPDATES[k],bn=LANG==='bn';if(!u||!u.row)return;const r=u.raw||{};
+ if(act==='del'&&!confirm(bn?'এই খবরটি মুছে ফেলবেন? ফেরত আনা যাবে না।':'Delete this news item? This cannot be undone.'))return;
+ const res=await staffPost(act==='del'?{action:'deleteUpdate',row:u.row}:{action:'editUpdate',row:u.row,show:'NO',date:String(r.Date||'').slice(0,10),titleEn:r['Title (English)']||'',titleBn:r['Title (Bangla)']||'',textEn:r['Text (English)']||'',textBn:r['Text (Bangla)']||'',image:r.Image||''});
+ if(res.ok)reloadSheet()}
+/* members: a free account for any visitor, kept apart from students */
+const memTok=()=>{try{return localStorage.getItem('qlMemTok')||''}catch(e){return ''}};
+function openMember(mode){const bn=LANG==='bn';let m=mode||'sign';
+ const body=()=>`<span class="mkick">${ic('users-round')}${bn?'বিনামূল্যে সদস্য':'Free membership'}</span><h3>${m==='sign'?(bn?'সদস্য হোন':'Become a member'):(bn?'সদস্য লগইন':'Member login')}</h3><p class="ld">${bn?'সদস্য হলে আপনি একটি সদস্য আইডি পাবেন, লাইব্রেরির বইয়ের প্রিভিউ দেখতে পারবেন এবং পুরো বই পড়ার অনুমতি চাইতে পারবেন। ভর্তি হলে আলাদা শিক্ষার্থী আইডি ও পাসওয়ার্ড দেওয়া হয়।':'As a member you get a member ID, can preview library books and ask to read them in full. Enrolled students get a separate student ID and password.'}</p>
+ <div class="mtabs"><button type="button" data-mm="sign" class="${m==='sign'?'on':''}">${bn?'নতুন সদস্য':'Sign up'}</button><button type="button" data-mm="login" class="${m==='login'?'on':''}">${bn?'লগইন':'Log in'}</button></div>
+ <form class="bform" id="mbF" novalidate>${m==='sign'?`<label><span>${bn?'আপনার নাম':'Your name'}</span><input name="name" autocomplete="name" required></label>`:''}
+ <label><span>${bn?'মোবাইল নম্বর বা ইমেইল':'Mobile number or email'}</span><input name="login" autocomplete="username" required></label>
+ <label><span>${bn?'পাসওয়ার্ড':'Password'}</span><input name="password" type="password" autocomplete="${m==='sign'?'new-password':'current-password'}" minlength="6" required></label>
+ <p class="err" aria-live="polite"></p><button class="btn b-deep" type="submit">${m==='sign'?(bn?'সদস্য হোন':'Join'):(bn?'প্রবেশ করুন':'Log in')}</button></form>`;
+ openG(body(),'mbox');
+ const bind=()=>{$$('#gmBody [data-mm]').forEach(b=>b.onclick=()=>{m=b.dataset.mm;$('#gmBody').innerHTML=body();bind()});
+  const f=$('#mbF');f.addEventListener('submit',async e=>{e.preventDefault();const err=f.querySelector('.err'),btn=f.querySelector('button');const v=k=>(f[k]?f[k].value:'').trim();
+   if((m==='sign'&&v('name').length<2)||v('login').length<5||f.password.value.length<6){err.textContent=bn?'সব ঘর পূরণ করুন (পাসওয়ার্ড কমপক্ষে ৬ অক্ষর)।':'Please fill in every field (password at least 6 characters).';return}
+   if(!API){err.textContent=bn?'এই মুহূর্তে সম্ভব হচ্ছে না।':'Not available right now.';return}
+   btn.disabled=true;err.textContent=bn?'অপেক্ষা করুন...':'Please wait...';
+   try{const r=await fetch(API,{method:'POST',body:new URLSearchParams({action:m==='sign'?'memberSignup':'memberLogin',name:v('name'),login:v('login'),password:f.password.value})}).then(x=>x.json());btn.disabled=false;
+    if(!r.ok){err.textContent=({'login taken':bn?'এই মোবাইল/ইমেইল দিয়ে আগেই সদস্য হওয়া আছে, "লগইন" চাপুন।':'You are already a member with this login; tap "Log in".','wrong login':bn?'তথ্য মিলছে না।':'Those details do not match.','locked':bn?'অনেকবার চেষ্টা হয়েছে, ১৫ মিনিট পর আবার চেষ্টা করুন।':'Too many tries; please wait 15 minutes.'})[r.error]||(bn?'কিছু একটা ঠিক হয়নি, আবার চেষ্টা করুন।':'Something went wrong, please try again.');return}
+    try{localStorage.setItem('qlMemTok',r.token);localStorage.setItem('ql-mem',JSON.stringify({id:r.id,name:r.name}))}catch(x){}
+    $('#gmBody').innerHTML=`<div class="bdone"><div class="ok">${ic('check')}</div><h3>${bn?'আসসালামু আলাইকুম, ':'Assalamu Alaikum, '}${esc(r.name)}</h3><div class="refbox"><small>${bn?'আপনার সদস্য আইডি':'Your member ID'}</small><b>${esc(r.id)}</b></div><p>${bn?'এখন লাইব্রেরির বইয়ের প্রিভিউ দেখতে আর পুরো বই পড়ার অনুমতি চাইতে পারবেন।':'You can now preview library books and ask to read them in full.'}</p><div class="dacts"><a class="btn b-deep" href="library.html">${ic('book-open')}${bn?'লাইব্রেরিতে যান':'Go to the library'}</a><a class="btn b-line" href="#admission">${bn?'ভর্তি হতে চাই':'I want to enrol'}</a></div></div>`}
+   catch(x){btn.disabled=false;err.textContent=bn?'সংযোগে সমস্যা, আবার চেষ্টা করুন।':'Connection problem, please try again.'}})};bind()}
+// gently invite first-time visitors to become members (once a week at most, never over another window)
+setTimeout(()=>{let last=0;try{last=Number(localStorage.getItem('ql-mem-ask')||0)}catch(e){}
+ if(memTok()||store.get('qlStuTok')||staffTok()||Date.now()-last<7*864e5)return;
+ const tryAsk=()=>{if(document.body.classList.contains('mopen')||!$('#gmodal').hidden||$$('.modal:not([hidden])').length){setTimeout(tryAsk,8000);return}try{localStorage.setItem('ql-mem-ask',String(Date.now()))}catch(e){}openMember('sign')};tryAsk()},25000);
 document.addEventListener('click',e=>{
  if(e.target.closest('#navTheme')){e.preventDefault();$('#themeBtn').click();return}
  if(e.target.closest('a[href="#login"]')){e.preventDefault();openLogin();return}
+ if(e.target.closest('a[href="#member"]')){e.preventDefault();openMember(memTok()?'login':'sign');return}
+ if(e.target.closest('#newsAdd')){newsForm();return}
+ {const nb=e.target.closest('[data-nedit],[data-nhide],[data-ndel]');if(nb){const k=Number(nb.dataset.nedit??nb.dataset.nhide??nb.dataset.ndel);if(nb.dataset.nedit!==undefined)newsForm(UPDATES[k]);else newsAct(k,nb.dataset.nhide!==undefined?'hide':'del');return}}
  if(e.target.closest('a[href="#track"]')){e.preventDefault();openTrack({auto:1});return}
  const z=e.target.closest('[data-zoom]');if(z){openG(`<img class="zimg" src="${esc(z.dataset.zoom)}" alt="">`,'zbox');return}
  const v=e.target.closest('.rvid');if(v){const u=v.dataset.embed;v.outerHTML=`<div class="rframe${/youtube/.test(u)?' wide':''}"><iframe src="${esc(u)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;return}
@@ -1492,7 +1639,8 @@ const fromSheet=d=>{const two=(o,k)=>({en:o[k+' (English)']||'',bn:o[k+' (Bangla
  if(d.batches)BATCHES=d.batches;fillBatchSel();
  if(d.reviews)REVS=d.reviews;if(d.teachers)TEACHERS=d.teachers;REVAUTO=!!d.reviewAuto;
  if(d.ticker&&d.ticker.length)TICK=d.ticker.map(t=>({en:t.en||t.bn,bn:t.bn||t.en}));
- if(d.updates&&d.updates.length)UPDATES=d.updates.map(o=>({d:{en:o.Date||'',bn:o.Date||''},t:two(o,'Title'),p:two(o,'Text'),img:o.Image}));
+ if(d.updates&&d.updates.length)UPDATES=d.updates.map(o=>({d:{en:String(o.Date||'').slice(0,10),bn:String(o.Date||'').slice(0,10)},t:two(o,'Title'),p:two(o,'Text'),img:o.Image,row:o.row,raw:o}));
+ if(d.library)LIB=d.library;
  if(d.faq&&d.faq.length)FAQ=d.faq.map(o=>[two(o,'Question'),two(o,'Answer')]);render();io()};
 if(API)fetch(API).then(r=>r.json()).then(fromSheet).catch(()=>{});
 
@@ -1504,7 +1652,7 @@ const modal=$('#modal');const closeM=()=>{modal.hidden=true;store.set('ql-countr
 $('#modalX').addEventListener('click',closeM);modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
 $('#modalOk').addEventListener('click',()=>{const n=$('#modalSel').value;if(n){store.set('ql-country',n);const c=cByName(n);if(c&&c[3]&&c[3]!==detected&&c[3]!=='Asia/Dhaka'&&!clockList.includes(c[3])){clockList.unshift(c[3]);store.set('ql-clocks',clockList.join('|'))}$$('form[data-form] .countrySel').forEach(s=>{s.value=n;applyCountry(s.form,n)});renderClocks()}modal.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeM()});
-let obs=null;const SKIP='header,nav,footer,form,.modal,#cmodal,.ticker,.fstack,.wa,#sticky,.hero';
+let obs=null;const SKIP='header,nav,footer,form,.modal,#cmodal,.ticker,.fstack,.wa,#sticky,.hero,#salatBox,#newsAdmin,.pt-modal';
 const LNQ='h3,h4,p,li,small,.ctag,.cn,.bic,.ic,.acts,.row,.btn,.pacts,.pnum,b,time,.tl>div,.badge';
 const lines=(c,d)=>{let k=0;c.querySelectorAll(LNQ).forEach(el=>{if(el.closest('.ln')||el.closest('form,.modal'))return;if(el.offsetHeight<4)return;el.classList.add('ln');el.style.setProperty('--ld',(d+.12+Math.min(k++,12)*.06).toFixed(2)+'s')})};
 const splitB=()=>{const h=document.querySelector('.hero');if(!h)return;const hb=h.getBoundingClientRect().bottom;const bt=$('#benefits').getBoundingClientRect().top;$$('#benefits .bcard').forEach(c=>{const top=bt+c.offsetTop;c.style.setProperty('--split',Math.max(0,Math.min(c.offsetHeight+10,hb-top+5)).toFixed(1)+'px')})};
@@ -1518,12 +1666,13 @@ const io=()=>{autoTag();if(!('IntersectionObserver' in window)){$$('.rv').forEac
 const rvCheck=()=>{const h=innerHeight;document.querySelectorAll('.rv:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<h*.96&&r.bottom>0)e.classList.add('in')})};addEventListener('scroll',rvCheck,{passive:true});addEventListener('resize',rvCheck);setInterval(rvCheck,1200);
 
 setLang('en');
-const th=store.get('ql-theme');if(th)setTheme(th);
+syncThemeIcon();
 const savedC=store.get('ql-country');
 if(!savedC)setTimeout(()=>{modal.hidden=false},1200);else if(savedC!=='skip')$$('form[data-form] .countrySel').forEach(s=>{s.value=savedC;applyCountry(s.form,savedC)});
 setInterval(renderClocks,30000);startAuto();route();
 }
 </script>
+<script src="prayer.js"></script>
 <script src="site-extra.js"></script>
 </body>
 </html>
