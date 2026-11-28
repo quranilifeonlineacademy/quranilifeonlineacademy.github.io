@@ -193,6 +193,7 @@ html[data-ql=dark] .btn.ghost{background:transparent;color:var(--ink);border-col
 html[data-ql=dark] .tag{background:#1D2E25;color:#CFE1D6}html[data-ql=dark] [style*="background:#fff"]{background:var(--card)!important}
 html[data-ql=dark] .selbox{background:linear-gradient(135deg,#132b1f,#2a2610);border-color:var(--line)}html[data-ql=dark] .pv-all span.d{background:#163a24;color:#7fe0a5;border-color:#21543a}html[data-ql=dark] .pv-all span.c{background:#3a3010;color:#F2C832;border-color:#5a4a12}
 html[data-ql=dark] .sg.ok:hover,html[data-ql=dark] .sg.on{background:#163a24}html[data-ql=dark] .cred{background:#0F1B15;color:var(--ink)}
+.waq{gap:10px;align-items:center}.waq.sent{opacity:.55}.waq.sent b{text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -781,6 +782,7 @@ const PAGES=[
  {id:'batches',t:'ব্যাচ',s:'গ্রুপ ক্লাস ও সময়সূচি',i:'batch',p:'students'},
  {id:'syllabus',t:'কোর্স ও স্টেজ',s:'প্রতিটি বিষয়ের ধাপ আর পুরো শেখার পথ',i:'chart',p:'students'},
  {id:'library',t:'লাইব্রেরি ও অনুমতি',s:'PDF বই, পড়ার অনুরোধ আর ওয়েবসাইট সদস্য',i:'idcard',p:'students'},
+ {id:'waq',t:'WhatsApp তালিকা',s:'রিমাইন্ডার, রিপোর্ট কার্ড ও ক্লাস-তালিকা এক ক্লিকে WhatsApp-এ',i:'bell',p:'students'},
  {id:'reports',t:'উপস্থিতি ও রিপোর্ট',s:'মাসিক উপস্থিতি ও শিক্ষকদের ক্লাসের হিসাব',i:'chart',p:'students'},
  {id:'ticker',t:'উপরের নোটিশ লাইন',s:'ওয়েবসাইটের উপরে চলমান হলুদ লাইন',i:'ticker',p:'notices',sec:'ওয়েবসাইট'},
  {id:'notices',t:'নোটিশ',s:'ওয়েবসাইটের আপডেট',i:'mega',p:'notices'},
@@ -805,7 +807,7 @@ function go(){let p=(location.hash||'#overview').slice(1);const pg=PAGES.find(x=
  if(PAGE.startsWith('l-')){LF.type=PAGE.slice(2);window._fromSub=1;return leads()}
  if(PAGE==='leads'&&window._fromSub)LF.type='';
  window._fromSub=0;
- ({classes,mystudents,overview,leads,pipeline,followups,students,batches,ticker,notices,content,accounts,team,activity,settings,reports,reviews:reviewsPage,tcards,hadiya,library,syllabus})[PAGE]();}
+ ({classes,mystudents,overview,leads,pipeline,followups,students,batches,ticker,notices,content,accounts,team,activity,settings,reports,reviews:reviewsPage,tcards,hadiya,library,syllabus,waq})[PAGE]();}
 addEventListener('hashchange',()=>D&&go());
 
 async function load(){const r=await api('dashboard');if(!r.ok){toast(em(r.error),1);return}
@@ -1491,11 +1493,51 @@ function reports(){const m=window._rm||monthBD();const L=(D.classlog||[]).filter
  <div class="card"><h3>শিক্ষার্থীর উপস্থিতি</h3><div class="tw" style="box-shadow:none"><table><thead><tr><th>শিক্ষার্থী</th><th>উপস্থিতি</th><th>উপ / দেরি / অনু / ছুটি</th></tr></thead><tbody>${stRows.sort((a,b)=>(a.a.pct??101)-(b.a.pct??101)).map(({s,a})=>`<tr data-stu="${esc(s.ID)}"><td><b>${esc(s.Name)}</b><div class="sm" style="color:var(--muted)">${esc(s.Teacher||'')}</div></td><td>${a.tot?`<b style="color:${a.pct>=80?'#00703A':a.pct>=60?'#D97706':'#C2410C'}">${a.pct}%</b>`:'<span class="sm">-</span>'}</td><td class="sm">${a.Present} / ${a.Late} / ${a.Absent} / ${a.Leave}</td></tr>`).join('')}</tbody></table></div></div></div>`;
  $('#rmn').onchange=e=>{window._rm=e.target.value;reports()}}
 
+/* WhatsApp queue: messages the admin sends by hand, one click each */
+function waq(){const BDn=new Date(Date.now()+BD),today=BDn.toISOString().slice(0,10),tom=new Date(Date.now()+BD+864e5).toISOString().slice(0,10);
+ const dc=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][BDn.getUTCDay()];const m=monthBD();const dom=BDn.getUTCDate();
+ const lm=new Date(Date.UTC(BDn.getUTCFullYear(),BDn.getUTCMonth()-1,15)).toISOString().slice(0,7);
+ const mName=x=>new Date(x+'-15').toLocaleDateString('bn-BD',{month:'long',year:'numeric'});
+ const h12=v=>{const r=/^(\d{1,2}):(\d{2})/.exec(String(v||''));if(!r)return v||'';let h=+r[1];const ap=h<12?'AM':'PM';h=h%12||12;return h+':'+r[2]+' '+ap};
+ const sk=k=>'qlwa:'+k;const sent=k=>{try{return localStorage.getItem(sk(k))}catch(e){return null}};
+ const act=(D.students||[]).filter(s=>(s.Status||'Active')==='Active');const done=['ভর্তি হয়েছে','বাতিল'];
+ const item=(key,who,sub,phone,msg)=>{const d=digits(phone),s=sent(key);return `<div class="row waq ${s?'sent':''}"><div style="flex:1;min-width:0"><b>${esc(who)}</b><div class="sm" style="color:var(--muted)">${sub}</div></div>${d?`<a class="btn wa sm" target="_blank" data-wak="${esc(key)}" href="https://wa.me/${d}?text=${encodeURIComponent(msg)}">${s?'✓ আবার পাঠান':'WhatsApp-এ পাঠান'}</a>`:'<span class="sm" style="color:#C2410C">নম্বর নেই</span>'}</div>`};
+ const box=(ic,t,d,arr,empty)=>`<div class="card"><h3>${ic} ${t} <small>${arr.length}টি</small></h3><p class="sm" style="color:var(--muted);margin:-4px 0 10px">${d}</p>${arr.join('')||`<p class="sm" style="color:var(--muted);text-align:center;padding:14px">${empty}</p>`}</div>`;
+ const out=[];
+ // 1) trials tomorrow / today
+ const tr=LEADS.filter(l=>{const x=String(l['Trial date']||'').slice(0,10);return (x===tom||x===today)&&!done.includes(l._status)});
+ const a1=[];tr.forEach(l=>{const day=String(l['Trial date']).slice(0,10)===today?'আজ':'আগামীকাল';
+  a1.push(item('trial:'+l._id+':'+l['Trial date'],l._name,`${day} ${h12(l['Trial time'])} · অভিভাবক/শিক্ষার্থীকে`,l._phone,`আসসালামু আলাইকুম।\nমনে করিয়ে দিচ্ছি, ${day} ${l._name}-এর ফ্রি ট্রায়াল ক্লাস, ইনশাআল্লাহ।\n\nসময়: ${h12(l['Trial time'])} (বাংলাদেশ সময়)\nআবেদন নম্বর: ${l._id}\n\nক্লাসের কিছুক্ষণ আগে লিংক পাঠানো হবে। জাযাকাল্লাহু খাইরান।\nQurani Life Online Academy`));
+  const t=teachers().find(u=>u.ID===l['Trial teacher ID']);if(t)a1.push(item('trialT:'+l._id+':'+l['Trial date'],t.Name,`${day} ${h12(l['Trial time'])} · শিক্ষককে (${esc(l._name)})`,t.Phone,`আসসালামু আলাইকুম ${t.Name}।\n${day} আপনার একটি ফ্রি ট্রায়াল ক্লাস আছে, ইনশাআল্লাহ।\n\nশিক্ষার্থী: ${l._name}\nকোর্স: ${l._course||'-'}\nসময়: ${h12(l['Trial time'])} (বাংলাদেশ সময়)\n\nক্লাস শেষে ড্যাশবোর্ডে রিপোর্ট দিতে ভুলবেন না।`))});
+ out.push(box('🎯','ট্রায়াল ক্লাসের রিমাইন্ডার','আজ ও আগামীকালের ট্রায়াল। অভিভাবক আর শিক্ষক দুজনকেই আলাদা মেসেজ।',a1,'আজ বা কাল কোনো ট্রায়াল নেই'));
+ // 2) each teacher's classes today
+ const a2=[];teachers().forEach(t=>{const mine=act.filter(s=>s['Teacher ID']===t.ID&&String(s['Class days']||'').split(',').includes(dc)).sort((a,b)=>String(a['Class start']).localeCompare(String(b['Class start'])));
+  const trs=LEADS.filter(l=>l['Trial teacher ID']===t.ID&&String(l['Trial date']||'').slice(0,10)===today);if(!mine.length&&!trs.length)return;
+  const lines=mine.map(s=>`• ${h12(s['Class start'])} · ${s.Name}${s['Batch ID']?' (ব্যাচ '+s['Batch ID']+')':''}${s['Current lesson']?' · সর্বশেষ সবক: '+s['Current lesson']:''}`).concat(trs.map(l=>`• ${h12(l['Trial time'])} · ট্রায়াল: ${l._name}`));
+  a2.push(item('day:'+t.ID+':'+today,t.Name,`আজ ${lines.length}টি ক্লাস`,t.Phone,`আসসালামু আলাইকুম ${t.Name}।\nআজ (${today}) আপনার ক্লাসগুলো (বাংলাদেশ সময়):\n\n${lines.join('\n')}\n\nপ্রতিটি ক্লাস শেষে ড্যাশবোর্ডে "ক্লাস শেষ, রিপোর্ট দিন" চাপবেন, ইনশাআল্লাহ।\n${SITE}admin.html`))});
+ out.push(box('📚','শিক্ষকদের আজকের ক্লাস-তালিকা','শিক্ষককে তাঁর নিজের নম্বরে। শিক্ষার্থীর ফোন নম্বর মেসেজে থাকে না।',a2,'আজ কোনো নির্ধারিত ক্লাস নেই (শিক্ষার্থীর প্রোফাইলে ক্লাসের দিন ও সময় দেওয়া থাকলে এখানে আসবে)'));
+ // 3) absent 3 in a row
+ const a3=act.filter(s=>{const L=logsFor(s.ID).slice(0,3);return L.length===3&&L.every(x=>x.Attendance==='Absent')}).map(s=>item('abs:'+s.ID+':'+today,s.Name,`পরপর ৩ ক্লাসে অনুপস্থিত${s.Teacher?' · '+esc(s.Teacher):''}`,s.WhatsApp,`আসসালামু আলাইকুম।\nQurani Life Online Academy থেকে বলছি। ${s.Name} পরপর ৩টি ক্লাসে উপস্থিত ছিল না। সব ঠিক আছে তো? কোনো সমস্যা থাকলে জানালে আমরা ক্লাসের সময় বা অন্য কিছু ঠিক করে দিতে পারব, ইনশাআল্লাহ।\n\nজাযাকাল্লাহু খাইরান।`));
+ out.push(box('⚠️','পরপর ৩ ক্লাসে অনুপস্থিত','অভিভাবকের খোঁজ নেওয়ার মেসেজ।',a3,'আলহামদুলিল্লাহ, এমন কেউ নেই'));
+ // 4) unpaid hadiya this month
+ const T=(D.txns||[]).filter(t=>t.Type==='Income'&&t['Student ID']);const hd=+((D.settings||{}).hadiyaDay)||5;
+ const a4=act.filter(s=>!T.some(t=>t['Student ID']===s.ID&&String(t.Month||'').slice(0,7)===m)).map(s=>item('hd:'+s.ID+':'+m,s.Name,`${mName(m)} বাকি${s['Monthly hadiya']?' · '+esc(s['Monthly hadiya']):''}`,s.WhatsApp,`আসসালামু আলাইকুম।\nQurani Life Online Academy থেকে বলছি। ${s.Name}-এর ${mName(m)}-এর হাদিয়া${s['Monthly hadiya']?` (${s['Monthly hadiya']})`:''} পরিশোধের অনুরোধ রইল।\n\nপরিশোধের মাধ্যম: ${SITE}#hadiya\nপরিশোধ করে থাকলে দয়া করে স্ক্রিনশট পাঠান। জাযাকাল্লাহু খাইরান।`));
+ out.push(box('💰','বাকি হাদিয়ার রিমাইন্ডার',`এ মাসে যাদের হাদিয়া এখনো হিসাবে আসেনি। ${dom>=hd?'রিমাইন্ডারের তারিখ এসে গেছে।':`সাধারণত মাসের ${hd} তারিখে পাঠানো হয়।`}`,a4,'সবার হাদিয়া এসেছে, আলহামদুলিল্লাহ'));
+ // 5) last month's report card
+ const a5=act.map(s=>{const L=logsFor(s.ID).filter(x=>String(x.Date).slice(0,7)===lm);if(!L.length)return'';const a=attStats(s.ID,lm);const r=L.filter(x=>+x.Rating>0);const avg=r.length?(r.reduce((p,x)=>p+(+x.Rating),0)/r.length).toFixed(1)+' / 5':'';const last=L.filter(x=>x.Attendance!=='Absent')[0]||{};
+  return item('rc:'+s.ID+':'+lm,s.Name,`${mName(lm)} · ${L.length}টি ক্লাস · উপস্থিতি ${a.pct}%`,s.WhatsApp,`আসসালামু আলাইকুম।\n${s.Name}-এর ${mName(lm)}-এর রিপোর্ট কার্ড:\n\nআইডি: ${s.ID}${s.Roll?' · রোল '+s.Roll:''}\nকোর্স: ${s.Course||'-'}\nমোট ক্লাস: ${L.length}\nউপস্থিত: ${a.Present+a.Late} · অনুপস্থিত: ${a.Absent}${a.Leave?' · ছুটি: '+a.Leave:''}\nউপস্থিতির হার: ${a.pct}%${avg?'\nগড় রেটিং: '+avg:''}${last.Sabaq?'\nসর্বশেষ সবক: '+last.Sabaq:''}\nবর্তমান স্টেজ: ${stageName(+s.Stage||1)}${s['Subject stage']?' · '+s['Subject stage']:''}\n\nবিস্তারিত দেখতে শিক্ষার্থী পোর্টালে লগইন করুন: ${SITE}student.html\nজাযাকাল্লাহু খাইরান।\nQurani Life Online Academy`)}).filter(Boolean);
+ out.push(box('📄','গত মাসের রিপোর্ট কার্ড',`${mName(lm)}-এর উপস্থিতি, রেটিং আর সবক। মাসের শুরুতে পাঠানোর জন্য।`,a5,'গত মাসের কোনো ক্লাস রিপোর্ট নেই'));
+ const total=[a1,a2,a3,a4,a5].reduce((p,x)=>p+x.length,0);
+ $('#view').innerHTML=`<div class="card hero2"><div style="flex:1;min-width:220px"><h3 style="margin:0">📲 WhatsApp-এ পাঠানোর তালিকা</h3><p class="sm" style="color:var(--muted);margin:4px 0 0">ইমেইল নিজে থেকে চলে যায়। WhatsApp-এ পাঠাতে এখানে প্রতিটি বোতাম চাপুন: মেসেজ লেখা অবস্থায় WhatsApp খুলবে, আপনি শুধু Send চাপবেন। পাঠানোগুলোতে ✓ চিহ্ন থাকবে (এই ডিভাইসে)।</p></div><b style="font-size:28px;color:#25D366">${total}</b></div>
+ <div class="grid c2" style="margin-top:14px">${out.join('')}</div>`}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-wak]');if(!a)return;try{localStorage.setItem('qlwa:'+a.dataset.wak,Date.now())}catch(x){}const r=a.closest('.waq');if(r){r.classList.add('sent');a.textContent='✓ আবার পাঠান'}});
+
 /* website settings (super admin) */
 function siteSettings(){const st=D.settings||{};const host=$('#view .grid.c11');if(!host)return;const c=document.createElement('div');c.className='card';c.style.gridColumn='1/-1';
  const row=(k,t,d)=>`<div class="setrow"><div><b>${t}</b><div class="sm" style="color:var(--muted)">${d}</div></div><label class="switch"><input type="checkbox" data-set="${k}" ${st[k]==='YES'?'checked':''}><span></span></label></div>`;
  c.innerHTML=`<h3>ওয়েবসাইট ও অটো-মেসেজ সেটিংস</h3>${row('emailApplicant','আবেদনকারীকে কনফার্মেশন ইমেইল','কেউ ফর্মে ইমেইল দিলে আবেদন নম্বরসহ "আবেদন গ্রহণ করা হয়েছে" ইমেইল অটোমেটিক যাবে।')}${row('emailStudent','শিক্ষক যুক্ত হলে অভিভাবককে ইমেইল','শিক্ষক নির্ধারণ বা ভর্তি নিশ্চিত হলে শিক্ষক, ক্লাসের সময় ও পোর্টাল লগইনসহ ইমেইল অটোমেটিক যাবে।')}${row('reviewAuto','ওয়েবসাইটের মতামত সরাসরি প্রকাশ','বন্ধ থাকলে নতুন মতামত আগে "রিভিউ" পাতায় অপেক্ষমাণ থাকবে (প্রস্তাবিত)।')}
  <h3 style="margin-top:18px">অটোমেশন</h3>
+ <p class="sm" style="color:var(--muted);margin:-4px 0 8px">নিচের সবকিছু ইমেইলে নিজে থেকে যায়। একই মেসেজ WhatsApp-এ পাঠাতে বাঁ দিকের মেনুর <a href="#waq" style="color:#00703A;font-weight:700">WhatsApp তালিকা</a> খুলুন, প্রতিটি এক ক্লিকে তৈরি থাকে।</p>
  ${row('autoAssign','নিজে থেকে শিক্ষক বাছাই','নতুন শিক্ষার্থীর জন্য কোর্স, ফ্রি সময় আর শিক্ষার্থীর সংখ্যা দেখে সবচেয়ে উপযুক্ত শিক্ষক আগে থেকে বেছে রাখা হবে। আপনি চাইলে বদলাতে পারবেন।')}
  ${row('batchAutoJoin','ব্যাচে নিজে থেকে ভর্তি','ওয়েবসাইটে "ব্যাচে যোগ দিন" ফর্ম জমা হলে আসন খালি থাকলে শিক্ষার্থী সরাসরি ব্যাচে যুক্ত হবে, লগইন তথ্য ইমেইলে যাবে। আসন ভরে গেলে ব্যাচ "পূর্ণ" দেখাবে। হাদিয়া ট্র্যাকারে তাকে বাকি হিসেবে দেখাবে।')}
  ${row('dailySummary','রোজ সকাল ৭টায় সারসংক্ষেপ ইমেইল','নতুন আবেদন, আজকের ফলো-আপ, ট্রায়াল, রিপোর্ট না দেওয়া শিক্ষক, পরপর ৩ দিন অনুপস্থিত আর বাকি হাদিয়া এক ইমেইলে।')}
