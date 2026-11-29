@@ -56,7 +56,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .ic svg{width:22px;height:22px}
 
 /* header */
-header.top{position:sticky;top:0;z-index:40}
+header.top{position:fixed;top:0;left:0;right:0;z-index:40}
+body{padding-top:var(--hdh,97px)}html{scroll-padding-top:calc(var(--hdh,97px) + 12px)}
 .bar{background:var(--deep);color:#E7F0EA}
 .bar .wrap{display:flex;align-items:center;gap:12px;padding:8px max(4vw,14px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 15px Manrope,sans-serif;letter-spacing:.3px}
@@ -71,8 +72,8 @@ footer .brand img{height:72px;width:82px}
 @media(max-width:1100px){.nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);flex-direction:column;padding:8px 16px 14px}.nav.open{display:flex}.menu{display:grid}.bar .b-gold{display:none}.lang{margin-left:auto}}
 .ticker{background:var(--gold);color:#2a2000;overflow:hidden;white-space:nowrap;font-weight:700;font-size:14px}
 .ticker .track{display:inline-flex;gap:40px;padding:6px 0;animation:tick 40s linear infinite}
-.ticker span{display:inline-flex;align-items:center;gap:40px}
-.ticker span::after{content:"✦";opacity:.6}
+.ticker .track>span{display:inline-flex;align-items:center;gap:40px}
+.ticker .track>span::after{content:"✦";opacity:.6}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* hero */
@@ -919,6 +920,7 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
  </div></div>
  <div class="ticker"><a class="ptchip" id="ptChip" href="#salat" aria-label="Prayer times" title="Prayer times"></a><div class="tkw" aria-hidden="true"><div class="track" id="ticker"></div></div></div>
 </header>
+<script>(function(){var h=document.querySelector('header.top');if(!h)return;var f=function(){document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')};f();if(window.ResizeObserver)new ResizeObserver(f).observe(h);addEventListener('resize',f)})();</script>
 
 <section class="hero band" id="home">
  <svg class="lan" style="left:46%;width:30px;height:130px" viewBox="0 0 30 130" aria-hidden="true"><line x1="15" y1="0" x2="15" y2="72" stroke="#E0B415" opacity=".7"/><path d="M9 72h12l3 6H6z" fill="#E0B415"/><path d="M6 78h18l4 10-4 24H6L2 88z" fill="#E0B415" fill-opacity=".22" stroke="#E0B415" stroke-width="1.4"/><ellipse cx="15" cy="94" rx="5" ry="8" fill="#FCE38A" opacity=".85"/><path d="M6 112h18l-3 6H9z" fill="#E0B415"/></svg>
