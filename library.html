@@ -74,7 +74,11 @@ input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:
 <main>
  <h1>আমাদের লাইব্রেরি</h1>
  <p class="lead">দোয়া, কায়দা ও শিক্ষার অন্যান্য বই। ভর্তি হওয়া শিক্ষার্থীরা নিজের কোর্সের বই পুরোটা পড়তে পারবেন। অন্যরা প্রথম কয়েকটি পাতা দেখতে পারবেন, আর পুরোটা পড়ার অনুমতি চাইতে পারবেন।</p>
- <section class="auth" id="auth" hidden>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:0 0 18px">
+  <a href="qaida.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;background:linear-gradient(135deg,#00552C,#00703A);border-radius:18px;padding:16px 18px;box-shadow:0 14px 30px -18px rgba(0,60,30,.7)"><span style="font-size:34px">📗</span><span><b style="font-size:18px;display:block">Qurani Life ডিজিটাল কায়দা</b><span style="color:#F2C832;font-weight:600;font-size:14px">একাডেমির নিজস্ব কায়দা, সবার জন্য খোলা →</span></span></a>
+  <a href="quran.html" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:#2a1a00;background:linear-gradient(135deg,#F2C832,#E0B415);border-radius:18px;padding:16px 18px;box-shadow:0 14px 30px -18px rgba(120,90,0,.7)"><span style="font-size:34px">📖</span><span><b style="font-size:18px;display:block">ডিজিটাল কুরআন শরীফ ও আমপারা</b><span style="font-weight:600;font-size:14px">অনুবাদ, তাফসির ও তাজবিদ রঙসহ →</span></span></a>
+ </div>
+
   <div>
    <div class="tabs" role="tablist"><button type="button" class="on" data-t="mlogin">সদস্য লগইন</button><button type="button" data-t="msign">নতুন সদস্য হোন</button><button type="button" data-t="slogin">শিক্ষার্থী লগইন</button></div>
    <form id="fm" data-mode="mlogin" novalidate>
