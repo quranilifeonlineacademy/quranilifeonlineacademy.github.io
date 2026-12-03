@@ -100,6 +100,7 @@ html[data-ql=dark] .stp .b,html[data-ql=dark] .stp.c .b{background:var(--card)}h
   <label><span>পাসওয়ার্ড</span><input id="spw" type="password" required autocomplete="current-password"></label>
   <p class="err" id="lerr"></p>
   <button class="btn" style="width:100%">প্রবেশ করুন</button>
+  <button class="btn ghost" id="bioIn" type="button" hidden style="width:100%;margin-top:10px">👆 ফিঙ্গারপ্রিন্ট দিয়ে প্রবেশ করুন</button>
   <p style="font-size:13px;color:var(--muted);margin:14px 0 0">পাসওয়ার্ড ভুলে গেছেন? <a href="https://wa.me/8801889012156"  target="_blank">WhatsApp করুন</a><br><a href="index.html">← ওয়েবসাইটে ফিরুন</a></p>
  </form>
 </div>
@@ -110,6 +111,7 @@ html[data-ql=dark] .stp .b,html[data-ql=dark] .stp.c .b{background:var(--card)}h
 </div>
 
 <script src="config.js"></script>
+<script src="bio.js"></script>
 <script>
 const API=(window.QL_CONFIG&&QL_CONFIG.API_URL)||'';
 const $=s=>document.querySelector(s);
@@ -187,6 +189,8 @@ function show(S){
   <div class="ring"><svg width="130" height="130"><circle cx="65" cy="65" r="54" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/><circle cx="65" cy="65" r="54" fill="none" stroke="#F2C832" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-overall/100)}"/></svg><b>${bnNum(overall)}%</b><small>পুরো পথ</small></div></section>
  ${nc?`<section class="card" style="border:2px solid var(--gold);background:linear-gradient(135deg,#FFFBEA,#fff);display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="font-size:34px">🗓</div><div style="flex:1;min-width:200px"><div style="color:var(--muted);font-weight:600">${nc.start<=new Date()?'এখন ক্লাস চলছে':'পরের ক্লাস'}</div><div style="font:800 24px Inter;color:var(--gd)">${nc.start.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long'})}, ${tLocal(nc.start)}</div><div style="color:var(--muted);font-size:13.5px">বাংলাদেশ সময় ${tBD(nc.start)} · ${bnNum((nc.end-nc.start)/6e4)} মিনিট</div></div><div style="font-weight:800;color:#B45309;font-size:18px">${until(nc.start)}</div></section>`:''}
  ${extra(S)}
+ <section class="card" id="payBox"><div class="th"><h2>💳 হাদিয়া প্রদানের তথ্য</h2></div><p style="margin:0 0 10px">বিকাশ / নগদ (পার্সোনাল): <b style="font-size:18px">01889-012156</b> <button class="btn ghost sm" type="button" data-copy="01889012156">কপি</button></p><div id="bankBox" style="color:var(--muted)">ব্যাংক অ্যাকাউন্টের তথ্য লোড হচ্ছে...</div><p style="font-size:13.5px;color:var(--muted);margin:10px 0 0">হাদিয়া দেওয়ার পর একাডেমির WhatsApp-এ স্ক্রিনশট পাঠান। এই তথ্য শুধু লগইন করা শিক্ষার্থী ও অভিভাবকরা দেখতে পান।</p></section>
+ <section class="card" id="bioBox" hidden><div class="th"><h2>👆 ফিঙ্গারপ্রিন্ট লগইন</h2></div><p id="bioTxt" style="margin:0 0 10px"></p><button class="btn" id="bioBtn" type="button"></button></section>
  <section class="card" id="myBooks"><div class="th"><h2>📚 আমার কোর্সের বই</h2><a class="btn ghost sm" href="library.html">পুরো লাইব্রেরি</a></div><p style="color:var(--muted)">লোড হচ্ছে...</p></section>
  <div class="grid"><section class="card"><h2>আমার শেখার পথ</h2><div class="path">${path||'<p>স্টেজের তালিকা এখনো ঠিক হয়নি।</p>'}</div></section>
  <div><section class="card"><h2>স্টেজের আপডেট</h2><div class="tl">${hist||'<p style="color:var(--muted)">এখনো কোনো আপডেট নেই। শিক্ষক অগ্রগতি দিলে এখানে দেখাবে।</p>'}</div></section>
@@ -194,10 +198,19 @@ function show(S){
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn wa" target="_blank" href="https://wa.me/${esc(A.whatsapp)}">একাডেমির WhatsApp</a><button class="btn ghost" id="cpb" type="button">পাসওয়ার্ড বদলান</button></div>
   <form id="cpf" hidden style="margin-top:14px"><input type="password" name="oldPass" placeholder="বর্তমান পাসওয়ার্ড" required style="margin-bottom:8px"><input type="password" name="newPass" placeholder="নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" minlength="6" required style="margin-bottom:8px"><p class="err" id="cperr"></p><button class="btn">সেভ করুন</button></form></section></div></div>`;
  $('#cpb').onclick=()=>$('#cpf').hidden=!$('#cpf').hidden;
+ post({action:'payInfo',token:TOK}).then(r=>{const b=$('#bankBox');if(!b)return;if(!r.ok||!r.bank){b.textContent='ব্যাংকের তথ্যের জন্য একাডেমির WhatsApp-এ যোগাযোগ করুন।';return}b.innerHTML='<b style="color:var(--ink)">ব্যাংক অ্যাকাউন্ট (দেশ ও বিদেশ থেকে)</b><dl class="kv" style="margin-top:8px">'+r.bank.map(x=>`<dt>${esc(x[1])}</dt><dd>${esc(x[2])} ${x[3]?`<button class="btn ghost sm" type="button" data-copy="${esc(x[2])}">কপি</button>`:''}</dd>`).join('')+'</dl>'}).catch(()=>{});
+ bioCard(p);
+ if(location.hash==='#pay')setTimeout(()=>{const b=$('#payBox');b&&b.scrollIntoView({behavior:'smooth'})},300);
  post({action:'libList',token:TOK}).then(r=>{const box=$('#myBooks');if(!box)return;const mine=(r.ok?r.items:[]).filter(x=>x.state==='full');
   box.querySelector('p').outerHTML=mine.length?`<div class="books">${mine.map(b=>`<a class="bkx" href="library.html?book=${encodeURIComponent(b.id)}"><span class="bc">${(b.preview||[])[0]?`<img src="https://lh3.googleusercontent.com/d/${esc(b.preview[0])}=w300" alt="" draggable="false">`:'📖'}</span><span><b>${esc(b.title)}</b><small>${esc(b.cat||'')}${b.pages?' · '+bnNum(b.pages)+' পৃষ্ঠা':''}</small><em>পড়ুন →</em></span></a>`).join('')}</div><p style="color:var(--muted);font-size:13px;margin:10px 0 0">বইগুলো শুধু ওয়েবসাইটের ভেতরে পড়া যাবে। ডাউনলোড বা প্রিন্ট করা যাবে না।</p>`:'<p style="color:var(--muted)">আপনার কোর্সের জন্য এখনো কোনো বই যুক্ত হয়নি।</p>'}).catch(()=>{});
  $('#cpf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const r=await post({action:'changePass',token:TOK,...f});if(r.ok){toast('পাসওয়ার্ড বদলানো হয়েছে');e.target.reset();e.target.hidden=true}else if(r.error==='login required'){location.reload()}else $('#cperr').textContent=ERR[r.error]||r.error};
 }
+document.addEventListener('click',e=>{const c=e.target.closest('[data-copy]');if(!c)return;navigator.clipboard&&navigator.clipboard.writeText(c.dataset.copy).then(()=>toast('কপি হয়েছে')).catch(()=>{})});
+async function bioCard(p){const box=$('#bioBox');if(!box||!window.QL_BIO||!(await QL_BIO.avail()))return;box.hidden=false;const on=QL_BIO.info('stu');
+ $('#bioTxt').textContent=on?'এই ফোনে ফিঙ্গারপ্রিন্ট দিয়ে লগইন চালু আছে। পরের বার পাসওয়ার্ড ছাড়াই আঙুল ছুঁয়ে প্রবেশ করতে পারবেন।':'চালু করলে পরের বার এই ফোনে পাসওয়ার্ড ছাড়াই আঙুলের ছাপ (বা ফেস লক) দিয়ে প্রবেশ করতে পারবেন।';
+ $('#bioBtn').textContent=on?'এই ফোনে বন্ধ করুন':'ফিঙ্গারপ্রিন্ট লগইন চালু করুন';$('#bioBtn').className=on?'btn ghost':'btn';
+ $('#bioBtn').onclick=async()=>{try{if(on){const d=QL_BIO.info('stu');post({action:'bioOff',token:TOK,key:d.key}).catch(()=>{});QL_BIO.off('stu');toast('বন্ধ করা হয়েছে')}else{const r=await post({action:'bioKey',token:TOK});if(!r.ok)throw 0;await QL_BIO.enroll('stu',p.ID,p.Name,r.key);toast('ফিঙ্গারপ্রিন্ট লগইন চালু হয়েছে')}}catch(e){toast('চালু করা গেল না, আবার চেষ্টা করুন',1)}bioCard(p)}}
+(async()=>{const d=window.QL_BIO&&QL_BIO.info('stu');if(!d||TOK||!(await QL_BIO.avail()))return;const b=$('#bioIn');b.hidden=false;b.onclick=async()=>{$('#lerr').textContent='';try{await QL_BIO.unlock('stu');const r=await post({action:'bioLogin',key:d.key});if(r.ok){TOK=r.token;try{localStorage.setItem('qlStuTok',TOK)}catch(x){}show(r.student)}else{QL_BIO.off('stu');b.hidden=true;$('#lerr').textContent='ফিঙ্গারপ্রিন্ট লগইনের মেয়াদ শেষ। পাসওয়ার্ড দিয়ে প্রবেশ করে আবার চালু করুন।'}}catch(e){$('#lerr').textContent='ফিঙ্গারপ্রিন্ট মেলেনি বা বাতিল হয়েছে।'}}})();
 if(TOK)post({action:'me',token:TOK}).then(r=>{if(r.ok)show(r.student);else{try{localStorage.removeItem('qlStuTok')}catch(e){}}}).catch(()=>{});
 </script>
 </body>
