@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আমল ও ইসলামিক টুলস · Qurani Life Online Academy</title>
+<meta name="description" content="আজকের আয়াত ও হাদিস, আমল ট্র্যাকার, ডিজিটাল তাসবিহ, আল্লাহর ৯৯ নাম, হিজরি ও বাংলা তারিখ, কিবলা কম্পাস: সব এক জায়গায়।">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Amiri:wght@700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EA,#0D1511);--paper:light-dark(#FFFEF8,#131E18);--ink:light-dark(#14221B,#E7EFEA);--muted:light-dark(#5B6B62,#9DB0A5);--line:light-dark(#E6E0CC,#25362C);--deep:#00552C;--green:#00703A;--gold:#E0B415;--mint:light-dark(#EAF5EE,#173126);--goldsoft:light-dark(#FFF6D6,#2A2610)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
+.hd{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
+.hd img{width:40px;height:40px;border-radius:10px;background:#fff;padding:3px}
+.hd .t b{display:block;font-size:15px;line-height:1.2}.hd .t small{color:#F2C832;font-weight:600}
+.sp{flex:1}
+.hb{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font:600 13px "Hind Siliguri";cursor:pointer;white-space:nowrap}
+.hero{background:radial-gradient(120% 160% at 90% -10%,#11965A 0%,#00552C 42%,#00331B 100%);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath fill='none' stroke='%23F2C832' stroke-opacity='.11' d='M45 5l11 29 29 11-29 11-11 29-11-29L5 45l29-11z'/%3E%3C/svg%3E")}
+.hero .moon{position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;box-shadow:-34px 22px 0 0 rgba(242,200,50,.35);opacity:.9}
+.hin{max-width:1180px;margin:0 auto;padding:26px 16px 70px;position:relative}
+.salam{font-family:Amiri,serif;font-size:26px;color:#F2C832}
+.hero h1{margin:2px 0 4px;font-size:clamp(24px,4.6vw,38px);line-height:1.2}
+.dates{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.dt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 14px;line-height:1.3}
+.dt small{display:block;color:#F2C832;font-size:12px;font-weight:600}
+.dt b{font-size:16px}
+.adj{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.adj button{width:22px;height:22px;border-radius:7px;border:0;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;font-weight:700;line-height:1}
+.wrap{max-width:1180px;margin:-50px auto 0;padding:0 16px 30px;position:relative}
+.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;font-weight:600;font-size:14px;box-shadow:0 14px 30px -24px rgba(0,40,20,.5);transition:transform .15s}
+.q:hover{transform:translateY(-2px)}
+.q i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:14px;background:var(--mint);color:var(--green)}
+.q i svg{width:24px;height:24px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 18px 34px -28px rgba(0,40,20,.55);position:relative;overflow:hidden}
+.box h2{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}
+.box h2 i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--mint);color:var(--green)}
+.box h2 i svg{width:18px;height:18px}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c8{grid-column:span 8}.c12{grid-column:span 12}.c6{grid-column:span 6}
+.ayah{background:linear-gradient(160deg,var(--goldsoft),var(--paper) 60%)}
+.ar{font-family:"Scheherazade New",serif;direction:rtl;text-align:right;font-size:32px;line-height:1.9}
+.tr{font-size:17px;margin-top:6px}
+.ref{display:inline-block;margin-top:10px;background:var(--mint);color:var(--green);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.nav2{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+.ib{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-weight:700}
+.had{font-size:19px;line-height:1.55;font-weight:500}
+.had:before{content:"“";font-family:Amiri,serif;font-size:54px;line-height:0;color:var(--gold);vertical-align:-22px;margin-right:4px}
+/* tracker */
+.trk{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.ring{width:120px;height:120px;position:relative}
+.ring svg{width:120px;height:120px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;text-align:center;line-height:1.1}
+.ring b small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.items{display:flex;flex-wrap:wrap;gap:7px}
+.it{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);display:flex;gap:6px;align-items:center}
+.it:before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
+.it[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.it[aria-pressed=true]:before{border-color:#fff;background:#fff;box-shadow:inset 0 0 0 3px var(--green)}
+.week{display:flex;gap:6px;margin-top:12px;font-size:12px;color:var(--muted)}
+.week div{flex:1;text-align:center}
+.week span{display:block;height:28px;border-radius:8px;background:var(--line);margin-bottom:3px;overflow:hidden;position:relative}
+.week span i{position:absolute;left:0;right:0;bottom:0;background:var(--green)}
+.streak{margin-top:8px;font-size:14px;color:var(--muted)}
+.streak b{color:var(--green)}
+/* tasbih */
+.tas{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tsel{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tsel button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer}
+.tsel button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tap{width:190px;height:190px;border-radius:50%;border:0;cursor:pointer;position:relative;background:radial-gradient(circle at 35% 30%,#1AA764,#00552C 70%);color:#fff;box-shadow:0 18px 30px -14px rgba(0,85,44,.7),inset 0 -8px 18px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.tap:active{transform:scale(.96)}
+.tap svg{position:absolute;inset:-8px;width:206px;height:206px;transform:rotate(-90deg)}
+.tap .n{font-size:46px;font-weight:700;line-height:1}
+.tap .w{font-family:"Scheherazade New",serif;font-size:22px;display:block;margin-top:4px;color:#FFE38A}
+.tline{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.tline button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:4px 10px;cursor:pointer;font-size:13px}
+/* qibla */
+.qb{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.dial{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,var(--paper) 55%,var(--mint) 56%);border:2px solid var(--line);position:relative}
+.dial .rose{position:absolute;inset:0;transition:transform .3s}
+.dial .rose span{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-weight:700;color:#C0392B;font-size:14px}
+.dial .arrow{position:absolute;inset:0;transition:transform .3s}
+.dial .arrow svg{width:100%;height:100%}
+.btn{background:var(--deep);color:#fff;border:0;border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+/* names */
+.nm-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.nm-top input{flex:1 1 200px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:9px 12px;font:15px "Hind Siliguri"}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;max-height:560px;overflow:auto;padding:2px}
+.nm{border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:linear-gradient(170deg,var(--mint),var(--paper) 70%);position:relative;text-align:center}
+.nm em{position:absolute;top:8px;left:10px;font-style:normal;font-size:11px;color:var(--muted);font-weight:700}
+.nm .a{font-family:Amiri,serif;font-size:26px;color:var(--deep);line-height:1.7}
+html[data-ql=dark] .nm .a{color:#7FD3A6}
+@media (prefers-color-scheme:dark){.nm .a{color:#7FD3A6}}
+.nm b{display:block;font-size:14px}
+.nm span{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.foot{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:900px){.c7,.c5,.c4,.c8,.c6{grid-column:span 12}.quick{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.hd .t small{display:none}.hd .t b{white-space:nowrap;font-size:14px}.names{grid-template-columns:repeat(2,1fr)}.nm .a{font-size:22px}.trk{grid-template-columns:1fr;justify-items:center}.ar{font-size:27px}}
+</style>
+</head>
+<body>
+<header><div class="hd"><img src="logo.png" alt=""><div class="t"><b data-i="title">আমল ও ইসলামিক টুলস</b><small>Qurani Life Online Academy</small></div><span class="sp"></span><button class="hb" id="lang" type="button">English</button><a class="hb" href="index.html" data-i="site">ওয়েবসাইট</a></div></header>
+<section class="hero"><div class="moon"></div><div class="hin">
+ <div class="salam">السَّلَامُ عَلَيْكُمْ</div>
+ <h1 data-i="h1">আজকের দিনটা হোক আল্লাহর স্মরণে</h1>
+ <div class="dates"><div class="dt"><small data-i="eng">আজ</small><b id="dG"></b></div><div class="dt"><small data-i="hij">হিজরি</small><b id="dH"></b><span class="adj"><button id="hm" type="button" title="-1">−</button><button id="hp" type="button" title="+1">+</button></span></div><div class="dt" id="bnBox"><small>বঙ্গাব্দ</small><b id="dB"></b></div></div>
+</div></section>
+<div class="wrap">
+ <nav class="quick" id="quick"></nav>
+ <div class="bento">
+  <section class="box ayah c7"><h2><i id="i1"></i><span data-i="ayah">আজকের আয়াত</span></h2><div class="nav2"><button class="ib" id="aPrev" type="button" aria-label="prev">‹</button><button class="ib" id="aNext" type="button" aria-label="next">›</button></div><div id="ayah"><div class="small">…</div></div></section>
+  <section class="box c5"><h2><i id="i2"></i><span data-i="hadith">আজকের হাদিস</span></h2><div class="nav2"><button class="ib" id="hPrev" type="button" aria-label="prev">‹</button><button class="ib" id="hNext" type="button" aria-label="next">›</button></div><div class="had" id="had"></div><span class="ref" id="hadRef"></span></section>
+  <section class="box c6"><h2><i id="i3"></i><span data-i="tracker">আমল ট্র্যাকার</span></h2>
+   <div class="trk"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="rg" cx="60" cy="60" r="52" fill="none" stroke="var(--green)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .4s"/></svg><b id="rgT">0%<small data-i="today">আজ</small></b></div>
+   <div><div class="items" id="items"></div><div class="week" id="week"></div><div class="streak" id="streak"></div></div></div></section>
+  <section class="box c6"><h2><i id="i4"></i><span data-i="tasbih">ডিজিটাল তাসবিহ</span></h2>
+   <div class="tas"><div class="tsel" id="tsel"></div>
+   <button class="tap" id="tap" type="button"><svg viewBox="0 0 206 206"><circle cx="103" cy="103" r="98" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle id="tr" cx="103" cy="103" r="98" fill="none" stroke="#F2C832" stroke-width="6" stroke-linecap="round" stroke-dasharray="615.8" stroke-dashoffset="615.8"/></svg><span class="n" id="tn">0</span><span class="w" id="tw"></span></button>
+   <div class="tline"><span id="tgoal"></span><span id="ttot"></span><button id="treset" type="button" data-i="reset">রিসেট</button></div></div></section>
+  <section class="box c4"><h2><i id="i5"></i><span data-i="qibla">কিবলা কম্পাস</span></h2>
+   <div class="qb"><div class="dial"><div class="rose" id="rose"><span>N</span></div><div class="arrow" id="arrow"><svg viewBox="0 0 190 190"><path d="M95 22l14 70H81z" fill="var(--green)"/><rect x="83" y="12" width="24" height="18" rx="3" fill="#14221B"/><rect x="83" y="16" width="24" height="3" fill="#E0B415"/><circle cx="95" cy="95" r="7" fill="var(--gold)"/></svg></div></div>
+   <button class="btn" id="qbtn" type="button" data-i="find">কিবলা খুঁজুন</button><div class="small" id="qinfo" data-i="qhelp">লোকেশন অনুমতি দিন। মোবাইল সমতল রেখে ঘোরান।</div></div></section>
+  <section class="box c8"><h2><i id="i6"></i><span data-i="names">আল্লাহর ৯৯ নাম (আসমাউল হুসনা)</span></h2>
+   <div class="nm-top"><input id="nq" type="search" placeholder="খুঁজুন: রহমান, দয়ালু, The Light..."><span class="small" data-i="nref">তিরমিযি ৩৫০৭-এর তালিকা অনুযায়ী</span></div>
+   <div class="names" id="names"></div></section>
+ </div>
+ <div class="foot" data-i="foot">আপনার আমল ও তাসবিহের হিসাব শুধু আপনার ফোন/কম্পিউটারেই থাকে। হিজরি তারিখ চাঁদ দেখার উপর ১ দিন কম-বেশি হতে পারে; −/+ দিয়ে ঠিক করে নিন।</div>
+</div>
+<script src="duas.js"></script>
+<script src="names99.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const st=k=>{try{return JSON.parse(localStorage.getItem('qla:'+k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem('qla:'+k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let L=st('lang')||(function(){let s='';try{s=localStorage.getItem('qlLang')||''}catch(e){}if(s)return s==='bn'?'bn':'en';const n=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();if(/\bbn/.test(n))return 'bn';try{if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Dhaka')return 'bn'}catch(e){}return 'en'})();
+const bnD=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const N=n=>L==='bn'?bnD(n):String(n);
+const T={bn:{title:'আমল ও ইসলামিক টুলস',site:'ওয়েবসাইট',h1:'আজকের দিনটা হোক আল্লাহর স্মরণে',eng:'আজ',hij:'হিজরি',ayah:'আজকের আয়াত',hadith:'আজকের হাদিস',tracker:'আমল ট্র্যাকার',today:'আজ',tasbih:'ডিজিটাল তাসবিহ',reset:'রিসেট',qibla:'কিবলা কম্পাস',find:'কিবলা খুঁজুন',qhelp:'লোকেশন অনুমতি দিন। মোবাইল সমতল রেখে ঘোরান।',names:'আল্লাহর ৯৯ নাম (আসমাউল হুসনা)',nref:'তিরমিযি ৩৫০৭-এর তালিকা অনুযায়ী',foot:'আপনার আমল ও তাসবিহের হিসাব শুধু আপনার ফোন/কম্পিউটারেই থাকে। হিজরি তারিখ চাঁদ দেখার উপর ১ দিন কম-বেশি হতে পারে; −/+ দিয়ে ঠিক করে নিন।',goal:'লক্ষ্য',total:'মোট',streak:'টানা ৫ ওয়াক্ত নামাজ',days:'দিন',np:'খুঁজুন: রহমান, দয়ালু, The Light...',qdeg:'কিবলা উত্তর দিক থেকে',qdeg2:'ডিগ্রি (ঘড়ির কাঁটার দিকে)',qnoc:'এই ডিভাইসে কম্পাস সেন্সর নেই; উত্তর দিক ঠিক করে উপরের ডিগ্রি মেনে দাঁড়ান।',qerr:'লোকেশন পাওয়া যায়নি। অনুমতি দিয়ে আবার চেষ্টা করুন।',load:'লোড হচ্ছে…',aerr:'ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',open:'পুরো সূরা পড়ুন',
+ q:[['quran.html','ডিজিটাল কুরআন'],['quran.html#ampara','আমপারা'],['qaida.html','কায়দা'],['dua.html','দোয়া A–Z'],['index.html#salat','নামাজের সময়'],['library.html','লাইব্রেরি']],
+ A:[['fajr','ফজর'],['dhuhr','যোহর'],['asr','আসর'],['maghrib','মাগরিব'],['isha','এশা'],['quran','কুরআন তিলাওয়াত'],['am','সকালের যিকির'],['pm','সন্ধ্যার যিকির'],['durud','দরূদ'],['good','একটি ভালো কাজ']],
+ wd:['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'],
+ hm:['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ']},
+ en:{title:'Amal & Islamic tools',site:'Website',h1:'Let today be filled with the remembrance of Allah',eng:'Today',hij:'Hijri',ayah:'Ayah of the day',hadith:'Hadith of the day',tracker:'Amal tracker',today:'today',tasbih:'Digital tasbih',reset:'Reset',qibla:'Qibla compass',find:'Find Qibla',qhelp:'Allow location. Hold your phone flat and turn.',names:'99 Names of Allah (Asma ul-Husna)',nref:'List as in at-Tirmidhi 3507',foot:'Your amal and tasbih counts stay only on your own device. The Hijri date can differ by a day with moon sighting; adjust with −/+.',goal:'Goal',total:'Total',streak:'Days in a row with all 5 prayers',days:'days',np:'Search: Rahman, Merciful, Light...',qdeg:'Qibla is',qdeg2:'° clockwise from North',qnoc:'No compass sensor on this device; face North and turn to the degree above.',qerr:'Could not get location. Allow it and try again.',load:'Loading…',aerr:'Check your internet connection and try again.',open:'Read the full surah',
+ q:[['quran.html','Digital Qur\'an'],['quran.html#ampara','Ampara'],['qaida.html','Qaida'],['dua.html','Dua A–Z'],['index.html#salat','Prayer times'],['library.html','Library']],
+ A:[['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha'],['quran','Qur\'an recitation'],['am','Morning adhkar'],['pm','Evening adhkar'],['durud','Durud'],['good','One good deed']],
+ wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+ hm:['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Sha\'ban','Ramadan','Shawwal','Dhul-Qa\'dah','Dhul-Hijjah']}};
+const SV={book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M20 19v3H6.5"/></svg>',star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>',quote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h4v6H5v-2a4 4 0 0 1 2-4zM15 7h4v6h-6v-2a4 4 0 0 1 2-4z"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>',beads:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="15" r="2"/><circle cx="6" cy="9" r="2"/><circle cx="6" cy="15" r="2"/><circle cx="12" cy="19" r="2"/></svg>',kaaba:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8l8-4 8 4v10l-8 3-8-3z"/><path d="M4 10l8 3 8-3"/></svg>',moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',open:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>',abc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-12 4 12M5.5 16h5M14 8h4a2 2 0 0 1 0 4h-4zm0 4h4.5a2 2 0 0 1 0 4H14z"/></svg>',hands:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 21v-6l-3-5 1-2 4 4V4a1.5 1.5 0 0 1 3 0v8M17 21v-6l3-5-1-2-4 4V4a1.5 1.5 0 0 0-3 0"/></svg>',clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 2.5 15-3.5 1z"/></svg>'};
+['book','quote','check','beads','kaaba','star'].forEach((k,i)=>{$('#i'+(i+1)).innerHTML=SV[k]});
+const QI=['open','book','abc','hands','clock','lib'];
+/* dates */
+const today=new Date();const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const doy=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(today.getFullYear(),0,0))/864e5);
+let hAdj=st('hadj');if(hAdj==null){hAdj=0;try{if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Dhaka')hAdj=-1}catch(e){}}
+function hijri(){const d=new Date(today.getTime()+hAdj*864e5);try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(d);const g=t=>+(p.find(x=>x.type===t)||{}).value;return N(g('day'))+' '+T[L].hm[g('month')-1]+' '+N(String(g('year')).replace(/\D/g,''))+(L==='bn'?' হিজরি':' AH')}catch(e){return '—'}}
+function bangla(d){const M=['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র'];
+ const y=d.getFullYear();let s=new Date(y,3,14);if(d<s)s=new Date(y-1,3,14);const by=s.getFullYear()-593;
+ const ly=s.getFullYear()+1,leap=(ly%4===0&&ly%100!==0)||ly%400===0;const len=[31,31,31,31,31,31,30,30,30,30,leap?30:29,30];
+ let n=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-s)/864e5),m=0;while(n>=len[m]){n-=len[m];m++}return bnD(n+1)+' '+M[m]+' '+bnD(by)}
+function dates(){$('#dG').textContent=today.toLocaleDateString(L==='bn'?'bn-BD':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('#dH').textContent=hijri();$('#dB').textContent=bangla(today);$('#bnBox').style.display=L==='bn'?'':'none'}
+$('#hm').onclick=()=>{hAdj--;sv('hadj',hAdj);dates()};$('#hp').onclick=()=>{hAdj++;sv('hadj',hAdj);dates()};
+/* ayah */
+const KEYS=['2:152','2:153','2:186','2:201','2:286','3:139','3:185','13:28','14:7','17:24','20:114','21:87','25:63','29:69','33:41','39:53','40:60','49:10','49:13','55:13','57:4','59:22','65:3','67:2','93:5','94:5','94:6','99:7','103:3','112:1'];
+let aI=doy%KEYS.length;const TRID={bn:161,en:20};const aCache={};
+async function ayah(){const k=KEYS[aI],t=T[L],ck=k+L;$('#ayah').innerHTML='<div class="small">'+t.load+'</div>';
+ try{let v=aCache[ck];if(!v){const r=await fetch('https://api.quran.com/api/v4/verses/by_key/'+k+'?translations='+TRID[L]+'&fields=text_uthmani');v=(await r.json()).verse;aCache[ck]=v}
+ if(KEYS[aI]!==k)return;const tr=((v.translations||[])[0]||{}).text||'';const tx=tr.replace(/<sup[^>]*>.*?<\/sup>/g,'').replace(/<[^>]+>/g,'');
+ const [s,a]=k.split(':');$('#ayah').innerHTML=`<div class="ar" lang="ar">${esc(v.text_uthmani)} ﴿${(+a).toLocaleString('ar-EG')}﴾</div><div class="tr">${esc(tx)}</div><a class="ref" href="quran.html#s${s}">${L==='bn'?'সূরা '+bnD(s)+', আয়াত '+bnD(a):'Surah '+s+', ayah '+a} · ${t.open}</a>`}
+ catch(e){$('#ayah').innerHTML='<div class="small">'+t.aerr+'</div>'}}
+$('#aPrev').onclick=()=>{aI=(aI-1+KEYS.length)%KEYS.length;ayah()};$('#aNext').onclick=()=>{aI=(aI+1)%KEYS.length;ayah()};
+/* hadith */
+const H=window.QL_HADITH;let hI=doy%H.length;
+function had(){const h=H[hI];$('#had').textContent=L==='bn'?h.bn:h.en;$('#hadRef').textContent=L==='bn'?h.rb:h.re}
+$('#hPrev').onclick=()=>{hI=(hI-1+H.length)%H.length;had()};$('#hNext').onclick=()=>{hI=(hI+1)%H.length;had()};
+/* tracker */
+let AM=st('amal')||{};
+function tracker(){const t=T[L],k=dayKey(today),d=AM[k]||{};
+ $('#items').innerHTML=t.A.map(([id,n])=>`<button class="it" data-a="${id}" aria-pressed="${!!d[id]}" type="button">${n}</button>`).join('');
+ const done=t.A.filter(([id])=>d[id]).length,pct=Math.round(100*done/t.A.length);$('#rg').style.strokeDashoffset=326.7*(1-pct/100);$('#rgT').innerHTML=N(pct)+'%<small>'+t.today+'</small>';
+ let w='';for(let i=6;i>=0;i--){const x=new Date(today.getTime()-i*864e5),dd=AM[dayKey(x)]||{},c=t.A.filter(([id])=>dd[id]).length;w+=`<div><span><i style="height:${100*c/t.A.length}%"></i></span>${t.wd[x.getDay()]}</div>`}$('#week').innerHTML=w;
+ let s=0;for(let i=0;i<400;i++){const dd=AM[dayKey(new Date(today.getTime()-i*864e5))]||{};if(['fajr','dhuhr','asr','maghrib','isha'].every(p=>dd[p]))s++;else if(i>0)break}
+ $('#streak').innerHTML=t.streak+': <b>'+N(s)+' '+t.days+'</b>'}
+$('#items').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=dayKey(today);AM[k]=AM[k]||{};AM[k][b.dataset.a]=!AM[k][b.dataset.a];sv('amal',AM);tracker()};
+/* tasbih */
+const TS=[['سُبْحَانَ اللّٰهِ','সুবহানাল্লাহ','Subhanallah',33],['اَلْحَمْدُ لِلّٰهِ','আলহামদুলিল্লাহ','Alhamdulillah',33],['اَللّٰهُ أَكْبَرُ','আল্লাহু আকবার','Allahu Akbar',34],['لَا إِلٰهَ إِلَّا اللّٰهُ','লা ইলাহা ইল্লাল্লাহ','La ilaha illallah',100],['أَسْتَغْفِرُ اللّٰهَ','আস্তাগফিরুল্লাহ','Astaghfirullah',100],['سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ','সুবহানাল্লাহি ওয়া বিহামদিহী','Subhanallahi wa bihamdihi',100]];
+let tz=st('tas')||{i:0,c:{},tot:0};
+function tas(){const t=T[L],p=TS[tz.i],c=tz.c[tz.i]||0;$('#tsel').innerHTML=TS.map((x,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===tz.i}">${L==='bn'?x[1]:x[2]}</button>`).join('');
+ $('#tn').textContent=N(c);$('#tw').textContent=p[0];$('#tr').style.strokeDashoffset=615.8*(1-Math.min(1,(c%p[3]||(c?p[3]:0))/p[3]));$('#tgoal').textContent=t.goal+': '+N(p[3]);$('#ttot').textContent=t.total+': '+N(tz.tot)}
+$('#tsel').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tz.i=+b.dataset.t;sv('tas',tz);tas()};
+$('#tap').onclick=()=>{const p=TS[tz.i];tz.c[tz.i]=(tz.c[tz.i]||0)+1;tz.tot++;sv('tas',tz);try{navigator.vibrate&&navigator.vibrate(tz.c[tz.i]%p[3]===0?[60,40,60]:12)}catch(e){}tas()};
+$('#treset').onclick=()=>{tz.c[tz.i]=0;sv('tas',tz);tas()};
+/* qibla */
+let qd=null;
+function bearing(la,lo){const r=Math.PI/180,k1=21.4225*r,k2=39.8262*r,a=la*r,b=lo*r;const y=Math.sin(k2-b),x=Math.cos(a)*Math.tan(k1)-Math.sin(a)*Math.cos(k2-b);return (Math.atan2(y,x)/r+360)%360}
+function orient(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null||qd==null)return;$('#rose').style.transform=`rotate(${-h}deg)`;$('#arrow').style.transform=`rotate(${qd-h}deg)`}
+$('#qbtn').onclick=async()=>{const t=T[L];try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')await DeviceOrientationEvent.requestPermission()}catch(e){}
+ navigator.geolocation.getCurrentPosition(p=>{qd=bearing(p.coords.latitude,p.coords.longitude);$('#arrow').style.transform=`rotate(${qd}deg)`;$('#qinfo').textContent=(L==='bn'?t.qdeg+' '+bnD(qd.toFixed(1))+' '+t.qdeg2:t.qdeg+' '+qd.toFixed(1)+t.qdeg2);
+  let got=false;const f=e=>{got=true;orient(e)};window.addEventListener('deviceorientationabsolute',f);window.addEventListener('deviceorientation',f);setTimeout(()=>{if(!got)$('#qinfo').textContent+=' '+t.qnoc},2500)},
+  ()=>{$('#qinfo').textContent=t.qerr},{enableHighAccuracy:true,timeout:15000})};
+/* names */
+const NM=window.QL_NAMES;
+function names(){const q=$('#nq').value.trim().toLowerCase();$('#nq').placeholder=T[L].np;
+ $('#names').innerHTML=NM.map((n,i)=>[n,i]).filter(([n])=>!q||n.join(' ').toLowerCase().includes(q)).map(([n,i])=>`<div class="nm"><em>${N(i+1)}</em><div class="a" lang="ar">${n[0]}</div><b>${esc(L==='bn'?n[1]:n[3])}</b><span>${esc(L==='bn'?n[2]:n[4])}</span></div>`).join('')}
+$('#nq').oninput=names;
+function i18n(){const t=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.textContent=v});$('#lang').textContent=L==='bn'?'English':'বাংলা';
+ $('#quick').innerHTML=t.q.map(([h,n],i)=>`<a class="q" href="${h}"><i>${SV[QI[i]]}</i>${n}</a>`).join('');document.title=t.title+' · Qurani Life Online Academy'}
+function all(){i18n();dates();ayah();had();tracker();tas();names()}
+$('#lang').onclick=()=>{L=L==='bn'?'en':'bn';sv('lang',L);all()};
+all();
+})();
+</script>
+</body>
+</html>
