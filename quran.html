@@ -2,13 +2,16 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://quranilifeonlineacademy.github.io/quran.html">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ডিজিটাল কুরআন শরীফ · Qurani Life Online Academy</title>
 <meta name="description" content="Qurani Life Online Academy-র ডিজিটাল কুরআন শরীফ ও আমপারা: হাফেজি লিপি, তাজবিদ রঙ, বাংলা-ইংরেজিসহ বিভিন্ন ভাষার অনুবাদ ও তাফসির।">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;600&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"QL IndoPak";src:url("https://cdn.jsdelivr.net/gh/quran/quran.com-frontend-next@production/public/fonts/quran/hafs/nastaleeq/indopak/indopak-nastaleeq-waqf-lazim-v4.2.1.woff2") format("woff2");font-display:swap}
+html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:light}
 :root{color-scheme:light dark;--bg:light-dark(#F5F3EA,#0D1511);--paper:light-dark(#FFFEF8,#131E18);--ink:light-dark(#14221B,#E7EFEA);--muted:light-dark(#5B6B62,#9DB0A5);--line:light-dark(#E6E0CC,#25362C);--deep:#00552C;--green:#00703A;--gold:#E0B415;--mint:light-dark(#EAF5EE,#173126);--ar:36px;--tr:17px;--af:"Scheherazade New"}
 html[data-ql=dark]{color-scheme:dark}html[data-ql=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -37,7 +40,11 @@ aside{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);di
 .bar select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 8px;font:14px "Hind Siliguri";min-height:36px}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
 .chip input{accent-color:var(--green)}
-.langs{display:flex;flex-wrap:wrap;gap:6px}
+.dd{position:relative}.ddb{background:var(--deep);color:#fff;border-color:var(--deep)}.ddb small{opacity:.85;font-weight:500}
+.ddp{position:absolute;z-index:25;top:calc(100% + 6px);left:0;width:min(330px,86vw);max-height:60vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ddp[hidden]{display:none}.ddp p{grid-column:1/-1;margin:0 0 4px;font-size:13px;color:var(--muted)}.ddp .chip{justify-content:flex-start}
+.tf select{margin-left:6px}.hd #thm{min-width:42px;font-size:17px}
+@media(max-width:600px){.hd{gap:6px;padding:8px 10px}.hd .t small{display:none}.hd .t b{font-size:14px}.hd a,.hd button{padding:5px 10px;font-size:13px}.bar{gap:6px}.bar label{font-size:13px}.bar input[type=range]{width:90px}.ddp{position:fixed;left:10px;right:10px;top:auto;width:auto;margin-top:6px}.hd img{width:34px;height:34px}.hd .t b{font-size:13px}}
 .head{text-align:center;background:var(--paper);border:6px double light-dark(#C9A227,#8A6D05);border-radius:22px;padding:18px 14px;margin-bottom:14px}
 .head .an{font:44px "Amiri Quran",serif;line-height:1.6;color:light-dark(var(--deep),#F2C832)}
 .head h1{margin:0;font-size:22px}.head p{margin:2px 0 0;color:var(--muted);font-size:14px}
@@ -73,7 +80,7 @@ html[data-ql=dark] .tj-m{color:#7F8BFF}html[data-ql=dark] .tj-p{color:#8A95FF}
 <script src="config.js"></script>
 </head>
 <body>
-<header><div class="hd"><img src="logo.png" alt=""><div class="t"><b>ডিজিটাল কুরআন শরীফ</b><small>Qurani Life Online Academy</small></div><span class="sp"></span><button class="mtoggle" id="mt" type="button">☰ সূরা</button><a href="#ampara" id="ampBtn">আমপারা</a><a href="index.html">ওয়েবসাইট</a></div></header>
+<header><div class="hd"><img src="logo.png" alt=""><div class="t"><b>ডিজিটাল কুরআন শরীফ</b><small>Qurani Life Online Academy</small></div><span class="sp"></span><button class="mtoggle" id="mt" type="button">☰ সূরা</button><a href="#ampara" id="ampBtn">আমপারা</a><button id="thm" type="button" aria-label="ডে / নাইট মোড">☾</button><a href="index.html">ওয়েবসাইট</a></div></header>
 <div class="wrap">
  <aside id="side">
   <div class="tabs" role="tablist"><button aria-selected="true" data-t="s" type="button">সূরা</button><button aria-selected="false" data-t="j" type="button">পারা</button><button aria-selected="false" data-t="a" type="button">আমপারা</button></div>
@@ -83,11 +90,12 @@ html[data-ql=dark] .tj-m{color:#7F8BFF}html[data-ql=dark] .tj-p{color:#8A95FF}
  <main id="main">
   <div class="bar" id="bar">
    <label>লিপি <select id="script"><option value="indopak">হাফেজি (ইন্দোপাক)</option><option value="uthmani">উসমানী</option></select></label>
-   <label>ফন্ট <select id="font"><option value="Scheherazade New">ফন্ট ১</option><option value="Noto Naskh Arabic">ফন্ট ২</option><option value="Amiri Quran">ফন্ট ৩</option></select></label>
+   <label>ফন্ট <select id="font"></select></label>
    <label>আরবি <input type="range" id="arS" min="24" max="64" value="36"></label>
    <label>অনুবাদ <input type="range" id="trS" min="13" max="30" value="17"></label>
    <label class="chip"><input type="checkbox" id="tj"> তাজবিদ রঙ</label>
-   <div class="langs" id="langs"></div>
+   <div class="dd" id="dd"><button type="button" class="chip ddb" id="ddb" aria-expanded="false"></button><div class="ddp" id="langs" hidden></div></div>
+   <label>তাফসির <select id="tfs"></select></label>
   </div>
   <div class="legend"><span><i style="background:#537FFF"></i>মাদ্দে তবয়ী (২)</span><span><i style="background:#4050FF"></i>মাদ্দে জায়েজ (২/৪/৬)</span><span><i style="background:#2144C1"></i>মাদ্দে ওয়াজিব (৪/৫)</span><span><i style="background:#000EBC"></i>মাদ্দে লাযিম (৬)</span><span><i style="background:#FF7E1E"></i>গুন্নাহ</span><span><i style="background:#DD0008"></i>কলকলা</span><span><i style="background:#D500B7"></i>ইখফা</span><span><i style="background:#169777"></i>ইদগাম</span><span><i style="background:#26BFFD"></i>ইকলাব</span><span><i style="background:#9AA5A0"></i>উচ্চারিত হয় না</span></div>
   <div id="read"><div class="load">লোড হচ্ছে...</div></div>
@@ -101,16 +109,31 @@ const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"'
 const bnN=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),arN=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 // translation and tafsir per language (Quran.com resource ids)
 const LANGS={bn:{n:'বাংলা',tr:161,tf:165,tfn:'তাফসীরে আহসানুল বায়ান'},en:{n:'English',tr:20,tf:169,tfn:'Tafsir Ibn Kathir (abridged)'},ur:{n:'اردو',tr:234,tf:160,tfn:'تفسیر ابن کثیر'},hi:{n:'हिन्दी',tr:122},id:{n:'Indonesia',tr:134},ms:{n:'Melayu',tr:39},tr:{n:'Türkçe',tr:210},fr:{n:'Français',tr:136},de:{n:'Deutsch',tr:27},es:{n:'Español',tr:83},ru:{n:'Русский',tr:79},it:{n:'Italiano',tr:153},nl:{n:'Nederlands',tr:235},fa:{n:'فارسی',tr:135},ta:{n:'தமிழ்',tr:229},sw:{n:'Kiswahili',tr:231},zh:{n:'中文',tr:56},ja:{n:'日本語',tr:35},ko:{n:'한국어',tr:219},ar:{n:'العربية (تفسير ميسر)',tf:16,tfn:'التفسير الميسر'}};
+const TAFS=[
+ {id:165,l:'bn',n:'তাফসীরে আহসানুল বায়ান (সংক্ষিপ্ত)',p:1},{id:164,l:'bn',n:'তাফসীরে ইবনে কাসীর'},{id:166,l:'bn',n:'তাফসীরে আবু বকর যাকারিয়া'},{id:381,l:'bn',n:'তাফসীর ফাতহুল মাজীদ'},
+ {id:817,l:'en',n:'Tazkirul Quran (short)',p:1},{id:169,l:'en',n:'Tafsir Ibn Kathir (abridged)'},{id:168,l:'en',n:"Ma'ariful Qur'an (Mufti Muhammad Shafi)"},
+ {id:818,l:'ur',n:'تذکیر القرآن (مختصر)',p:1},{id:160,l:'ur',n:'تفسیر ابن کثیر'},{id:159,l:'ur',n:'بیان القرآن'},{id:157,l:'ur',n:'فی ظلال القرآن'},
+ {id:16,l:'ar',n:'التفسير الميسر (مختصر)',p:1},{id:14,l:'ar',n:'تفسير ابن كثير'},{id:91,l:'ar',n:'تفسير السعدي'},{id:15,l:'ar',n:'تفسير الطبري'}];
+const FONTS={indopak:[['QL IndoPak','হাফেজি ফন্ট ১ (ইন্দোপাক)'],['Noto Nastaliq Urdu','হাফেজি ফন্ট ২ (নাস্তালিক)'],['Scheherazade New','হাফেজি ফন্ট ৩ (নাসখ)']],uthmani:[['Amiri Quran','উসমানী ফন্ট ১ (আমিরি)'],['Scheherazade New','উসমানী ফন্ট ২ (শেহেরজাদ)'],['Noto Naskh Arabic','উসমানী ফন্ট ৩ (নাসখ)']]};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('qlq:'+k));localStorage.setItem('qlq:'+k,JSON.stringify(v))}catch(e){return null}};
 function autoLang(){let site='';try{site=localStorage.getItem('qlLang')||''}catch(e){}if(site==='bn')return 'bn';const L=(navigator.languages||[navigator.language||'en']).map(x=>String(x).slice(0,2).toLowerCase());for(const l of L)if(LANGS[l]&&LANGS[l].tr)return l;let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}if(tz==='Asia/Dhaka')return 'bn';return 'en'}
-const S=Object.assign({script:'indopak',font:'Scheherazade New',ar:36,trs:17,tj:false,langs:[autoLang()]},ls('set')||{});
+const S=Object.assign({script:'indopak',font:'QL IndoPak',tf:0,ar:36,trs:17,tj:false,langs:[autoLang()]},ls('set')||{});
 const save=()=>ls('set',S);
 const root=document.documentElement;
-const apply=()=>{root.style.setProperty('--ar',S.ar+'px');root.style.setProperty('--tr',S.trs+'px');root.style.setProperty('--af','"'+S.font+'"');document.body.classList.toggle('tj',S.tj);$('#script').value=S.script;$('#font').value=S.font;$('#arS').value=S.ar;$('#trS').value=S.trs;$('#tj').checked=S.tj;$('#script').disabled=S.tj};
-$('#langs').innerHTML=Object.entries(LANGS).filter(([k,v])=>v.tr).map(([k,v])=>`<label class="chip"><input type="checkbox" value="${k}"${S.langs.includes(k)?' checked':''}> ${esc(v.n)}</label>`).join('');
+const apply=()=>{root.style.setProperty('--ar',S.ar+'px');root.style.setProperty('--tr',S.trs+'px');root.style.setProperty('--af','"'+S.font+'"');document.body.classList.toggle('tj',S.tj);$('#script').value=S.script;fontOpts();$('#font').value=S.font;$('#arS').value=S.ar;$('#trS').value=S.trs;$('#tj').checked=S.tj;$('#script').disabled=S.tj};
+function fontOpts(){const L=FONTS[S.script]||FONTS.indopak;if(!L.some(f=>f[0]===S.font))S.font=L[0][0];$('#font').innerHTML=L.map(f=>`<option value="${esc(f[0])}">${esc(f[1])}</option>`).join('')}
+const NLANG=Object.values(LANGS).filter(v=>v.tr).length;
+function ddLabel(){$('#ddb').innerHTML=`🌐 অনুবাদ: ${esc(S.langs.map(l=>LANGS[l]?LANGS[l].n:l).join(', ')||'নেই')} <small>▾ ${bnN(NLANG)}টি ভাষা</small>`}
+$('#langs').innerHTML='<p>যে ভাষায় অনুবাদ চান বেছে নিন (একসাথে সর্বোচ্চ ৩টি)</p>'+Object.entries(LANGS).filter(([k,v])=>v.tr).map(([k,v])=>`<label class="chip"><input type="checkbox" value="${k}"${S.langs.includes(k)?' checked':''}> ${esc(v.n)}</label>`).join('');
+$('#ddb').onclick=e=>{e.stopPropagation();const p=$('#langs');p.hidden=!p.hidden;$('#ddb').setAttribute('aria-expanded',!p.hidden)};
+document.addEventListener('click',e=>{if(!e.target.closest('#dd'))$('#langs').hidden=true});ddLabel();
 // access: enrolled students read everything; others read Al-Fatiha in full and the first ayahs of each surah
-let FULL=false;const FREE_AYAHS=3;
-async function checkAccess(){let tk='';try{tk=localStorage.getItem('qlStuTok')||''}catch(e){}if(!tk||!API)return false;try{const c=sessionStorage.getItem('qlq:ok');if(c===tk)return true;const r=await fetch(API,{method:'POST',body:new URLSearchParams({action:'me',token:tk})}).then(r=>r.json());if(r.ok){sessionStorage.setItem('qlq:ok',tk);return true}}catch(e){}return false}
+// access: everyone reads the full Qur'an with translation and a short tafsir; detailed tafsirs open for logged-in teachers, admins, students and members
+let FULL=false;
+async function checkAccess(){if(!API)return false;for(const k of ['qlTok','qlStuTok','qlMemTok']){let tk='';try{tk=localStorage.getItem(k)||''}catch(e){}if(!tk)continue;try{if(sessionStorage.getItem('qlq:ok')===tk)return true;const r=await fetch(API,{method:'POST',body:new URLSearchParams({action:'me',token:tk})}).then(r=>r.json());if(r.ok){sessionStorage.setItem('qlq:ok',tk);return true}}catch(e){}}return false}
+function tfOpts(){const pub=TAFS.filter(t=>t.p),det=TAFS.filter(t=>!t.p);const g=(arr,lock)=>arr.map(t=>`<option value="${t.id}">${lock&&!FULL?'🔒 ':''}${esc(t.n)}</option>`).join('');
+ $('#tfs').innerHTML=`<optgroup label="সবার জন্য (সংক্ষিপ্ত)">${g(pub)}</optgroup><optgroup label="বিস্তারিত তাফসির${FULL?'':' (লগইন করলে)'}">${g(det,1)}</optgroup>`;
+ if(!S.tf||(!FULL&&!(TAFS.find(t=>t.id===S.tf)||{}).p)){const l=S.langs[0];S.tf=(pub.find(t=>t.l===l)||pub[0]).id}$('#tfs').value=S.tf}
 let CH=[];const cache={};
 const getJ=u=>cache[u]||(cache[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}));
 function listHTML(items){return items.map(c=>`<button class="si${CUR===c.id?' on':''}" type="button" data-s="${c.id}"><span class="n">${bnN(c.id)}</span><span class="m"><b>${esc(c.bn||c.name_simple)}</b><small>${esc(c.name_simple)} · ${bnN(c.verses_count)} আয়াত</small></span><span class="a">${esc(c.name_arabic)}</span></button>`).join('')}
@@ -129,20 +152,20 @@ async function loadSurah(id,fromAyah){CUR=id;drawList();$('#side').classList.rem
   const pages=Math.ceil((c.verses_count||300)/50);let verses=[];
   for(let p=1;p<=pages;p++){const d=await getJ(`${QC}/verses/by_chapter/${id}?fields=text_indopak,text_uthmani&translations=${trIds.join(',')}&per_page=50&page=${p}`);verses=verses.concat(d.verses)}
   let tj=null;if(S.tj){const d=await getJ(`${AQ}/surah/${id}/quran-tajweed`);tj=d.data.ayahs.map(a=>a.text)}
-  const allow=FULL||id===1;const show=allow?verses:verses.slice(0,FREE_AYAHS);
+  const allow=true;const show=verses;
   const bism=id!==1&&id!==9?`<div class="bism">بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ</div>`:'';
   $('#read').innerHTML=`<div class="head"><div class="an">سُوْرَةُ ${esc(c.name_arabic||'')}</div><h1>${bnN(id)}. ${esc(c.bn||c.name_simple)} · ${esc(c.name_simple)}</h1><p>${esc(c.translated_name?c.translated_name.name:'')} · ${bnN(c.verses_count)} আয়াত · ${c.revelation_place==='makkah'?'মক্কী':'মাদানী'}</p></div>${bism}`+
    show.map((v,i)=>{let txt=tj&&tj[i]?tj[i]:(S.script==='uthmani'?v.text_uthmani:v.text_indopak);if(tj&&tj[i]&&id!==1&&id!==9&&i===0&&/^بِسْمِ/.test(txt)){txt=txt.split(' ').slice(4).join(' ')}
     const arH=tj?tajHTML(txt):esc(String(txt).replace(/[۝]|\s*[٠-٩]+\s*$/g,''));
     return `<article class="ay" id="a${v.verse_number}"><div class="top"><span class="k">${bnN(id)}:${bnN(v.verse_number)}</span><span class="sp"></span>${S.langs.some(l=>LANGS[l]&&LANGS[l].tf)||true?`<button type="button" data-tf="${v.verse_key}">তাফসির</button>`:''}<button type="button" data-bm="${v.verse_key}">🔖</button></div><div class="arx" lang="ar">${arH} <span class="end">${arN(v.verse_number)}</span></div><div class="trs">${(v.translations||[]).map(t=>{const lg=Object.keys(LANGS).find(k=>LANGS[k].tr===t.resource_id);const rtl=['ur','fa','ar'].includes(lg);return `<p${rtl?' dir="rtl"':''}>${t.text.replace(/<sup[^>]*>.*?<\/sup>/g,'').replace(/<(?!\/?(i|b|em|strong)\b)[^>]+>/g,'')}<small>${esc(LANGS[lg]?LANGS[lg].n:'')}</small></p>`}).join('')}</div></article>`}).join('')+
-   (allow?'':`<div class="lock"><b>🔒 পুরো সূরা আমাদের শিক্ষার্থীদের জন্য</b><p>সূরা আল-ফাতিহা সবাই পুরোটা পড়তে পারেন, অন্য সূরার প্রথম ${bnN(FREE_AYAHS)}টি আয়াত দেখা যায়। পুরো কুরআন শরীফ পড়তে শিক্ষার্থী লগইন করুন।</p><a class="btn" href="student.html">শিক্ষার্থী লগইন</a> <a class="btn ln" href="index.html#trial">ফ্রি ট্রায়াল ক্লাস</a></div>`)+
+   (FULL?'':`<div class="lock"><b>📚 তাফসীরে ইবনে কাসীর, মাআরিফুল কুরআনসহ বিস্তারিত তাফসির</b><p>পুরো কুরআন, অনুবাদ ও সংক্ষিপ্ত তাফসির সবার জন্য খোলা। বিস্তারিত তাফসিরগুলো পড়তে লগইন করুন (শিক্ষার্থী বা সদস্য)।</p><a class="btn" href="student.html">শিক্ষার্থী লগইন</a> <a class="btn ln" href="index.html#member">সদস্য লগইন / সদস্য হোন</a></div>`)+
    `<div class="nav2">${id>1?`<button class="btn ln" type="button" data-s="${id-1}">← আগের সূরা</button>`:'<span></span>'}${id<114?`<button class="btn" type="button" data-s="${id+1}">পরের সূরা →</button>`:''}</div>`;
   ls('last',{s:id});if(fromAyah){const el=document.getElementById('a'+fromAyah);el&&el.scrollIntoView()}
  }catch(e){$('#read').innerHTML='<div class="load">লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</div>'}}
 async function showTafsir(btn,key){const box=btn.closest('.ay');const old=box.querySelector('.tf');if(old){old.remove();return}
- const lg=S.langs.find(l=>LANGS[l]&&LANGS[l].tf)||'bn';const L=LANGS[lg];const d=document.createElement('div');d.className='tf';d.innerHTML='লোড হচ্ছে...';box.appendChild(d);
- if(!FULL&&key!=='1:1'&&!key.startsWith('1:')){d.innerHTML='🔒 তাফসির পড়া যায় শিক্ষার্থী লগইন করলে।';return}
- try{const r=await getJ(`${QC}/tafsirs/${L.tf}/by_ayah/${key}`);const t=String(r.tafsir&&r.tafsir.text||'').replace(/<(?!\/?(p|br|b|strong|i|em|h\d)\b)[^>]+>/g,'');d.innerHTML=`<h4>${esc(L.tfn)}</h4><div${['ur','ar'].includes(lg)?' dir="rtl"':''}>${t||'এই আয়াতের তাফসির পাওয়া যায়নি।'}</div>`}catch(e){d.textContent='তাফসির লোড করা যায়নি।'}}
+ const T=TAFS.find(t=>t.id===S.tf)||TAFS[0];const d=document.createElement('div');d.className='tf';d.innerHTML='লোড হচ্ছে...';box.appendChild(d);
+ if(!T.p&&!FULL){d.innerHTML='🔒 এই বিস্তারিত তাফসির পড়তে <a href="student.html">শিক্ষার্থী</a> বা <a href="index.html#member">সদস্য</a> লগইন করুন। উপরের "তাফসির" তালিকা থেকে সংক্ষিপ্ত তাফসির বেছে নিলে সবাই পড়তে পারবেন।';return}
+ try{const r=await getJ(`${QC}/tafsirs/${T.id}/by_ayah/${key}`);const t=String(r.tafsir&&r.tafsir.text||'').replace(/<(?!\/?(p|br|b|strong|i|em|h\d)\b)[^>]+>/g,'');d.innerHTML=`<h4>${esc(T.n)}</h4><div${['ur','ar'].includes(T.l)?' dir="rtl"':''}>${t||'এই আয়াতের তাফসির পাওয়া যায়নি।'}</div>`}catch(e){d.textContent='তাফসির লোড করা যায়নি।'}}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){loadSurah(+s.dataset.s);return}
  const j=e.target.closest('[data-j]');if(j){getJ(`${QC}/juzs`).then(d=>{const z=d.juzs.find(x=>x.juz_number===+j.dataset.j);const k=Object.keys(z.verse_mapping)[0];loadSurah(+k,+z.verse_mapping[k].split('-')[0])});return}
  const t=e.target.closest('[data-tf]');if(t){showTafsir(t,t.dataset.tf);return}
@@ -151,12 +174,13 @@ document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s)
 $('#q').addEventListener('input',drawList);$('#mt').onclick=()=>$('#side').classList.toggle('open');
 $('#ampBtn').onclick=e=>{e.preventDefault();TAB='a';document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t==='a'));drawList();if(innerWidth<=860)$('#side').classList.add('open');else loadSurah(78)};
 const rerender=()=>{save();apply();if(CUR)loadSurah(CUR)};
-$('#script').onchange=e=>{S.script=e.target.value;rerender()};$('#font').onchange=e=>{S.font=e.target.value;save();apply()};
+$('#script').onchange=e=>{S.script=e.target.value;fontOpts();S.font=FONTS[S.script][0][0];rerender()};$('#tfs').onchange=e=>{S.tf=+e.target.value;save();document.querySelectorAll('.tf').forEach(x=>x.remove())};$('#font').onchange=e=>{S.font=e.target.value;save();apply()};
 $('#arS').oninput=e=>{S.ar=+e.target.value;save();apply()};$('#trS').oninput=e=>{S.trs=+e.target.value;save();apply()};
 $('#tj').onchange=e=>{S.tj=e.target.checked;rerender()};
-$('#langs').addEventListener('change',()=>{S.langs=[...document.querySelectorAll('#langs input:checked')].map(x=>x.value);rerender()});
+$('#langs').addEventListener('change',e=>{let L=[...document.querySelectorAll('#langs input:checked')].map(x=>x.value);if(L.length>3){e.target.checked=false;L=L.filter(x=>x!==e.target.value)}S.langs=L;ddLabel();rerender()});
+const thIcon=()=>{$('#thm').textContent=(window.QL_THEME&&QL_THEME.get()==='dark')?'☀':'☾'};$('#thm').onclick=()=>{if(window.QL_THEME)QL_THEME.toggle();thIcon()};document.addEventListener('qltheme',thIcon);thIcon();
 apply();
-(async()=>{FULL=await checkAccess();try{const d=await getJ(`${QC}/chapters?language=bn`);const BN='আল-ফাতিহা|আল-বাকারা|আলে ইমরান|আন-নিসা|আল-মায়িদা|আল-আনআম|আল-আরাফ|আল-আনফাল|আত-তাওবা|ইউনুস|হুদ|ইউসুফ|আর-রাদ|ইবরাহিম|আল-হিজর|আন-নাহল|বনী ইসরাঈল|আল-কাহফ|মারইয়াম|ত্বোয়া-হা|আল-আম্বিয়া|আল-হাজ্জ|আল-মুমিনুন|আন-নূর|আল-ফুরকান|আশ-শুআরা|আন-নামল|আল-কাসাস|আল-আনকাবুত|আর-রূম|লুকমান|আস-সাজদা|আল-আহযাব|সাবা|ফাতির|ইয়াসীন|আস-সাফফাত|সোয়াদ|আয-যুমার|আল-মুমিন|হা-মীম সাজদা|আশ-শূরা|আয-যুখরুফ|আদ-দুখান|আল-জাসিয়া|আল-আহকাফ|মুহাম্মাদ|আল-ফাতহ|আল-হুজুরাত|ক্বাফ|আয-যারিয়াত|আত-তূর|আন-নাজম|আল-কামার|আর-রহমান|আল-ওয়াকিয়া|আল-হাদীদ|আল-মুজাদালা|আল-হাশর|আল-মুমতাহিনা|আস-সাফ|আল-জুমুআ|আল-মুনাফিকুন|আত-তাগাবুন|আত-তালাক|আত-তাহরীম|আল-মুলক|আল-কলম|আল-হাক্কাহ|আল-মাআরিজ|নূহ|আল-জিন|আল-মুযযাম্মিল|আল-মুদ্দাসসির|আল-কিয়ামাহ|আদ-দাহর|আল-মুরসালাত|আন-নাবা|আন-নাযিআত|আবাসা|আত-তাকভীর|আল-ইনফিতার|আল-মুতাফফিফীন|আল-ইনশিকাক|আল-বুরূজ|আত-তারিক|আল-আলা|আল-গাশিয়াহ|আল-ফাজর|আল-বালাদ|আশ-শামস|আল-লাইল|আদ-দুহা|আলাম নাশরাহ|আত-তীন|আল-আলাক|আল-কদর|আল-বাইয়িনাহ|আয-যিলযাল|আল-আদিয়াত|আল-কারিআহ|আত-তাকাসুর|আল-আসর|আল-হুমাযাহ|আল-ফীল|কুরাইশ|আল-মাউন|আল-কাওসার|আল-কাফিরুন|আন-নাসর|আল-লাহাব|আল-ইখলাস|আল-ফালাক|আন-নাস'.split('|');CH=d.chapters.map(c=>({...c,bn:BN[c.id-1]}));
+tfOpts();(async()=>{FULL=await checkAccess();tfOpts();try{const d=await getJ(`${QC}/chapters?language=bn`);const BN='আল-ফাতিহা|আল-বাকারা|আলে ইমরান|আন-নিসা|আল-মায়িদা|আল-আনআম|আল-আরাফ|আল-আনফাল|আত-তাওবা|ইউনুস|হুদ|ইউসুফ|আর-রাদ|ইবরাহিম|আল-হিজর|আন-নাহল|বনী ইসরাঈল|আল-কাহফ|মারইয়াম|ত্বোয়া-হা|আল-আম্বিয়া|আল-হাজ্জ|আল-মুমিনুন|আন-নূর|আল-ফুরকান|আশ-শুআরা|আন-নামল|আল-কাসাস|আল-আনকাবুত|আর-রূম|লুকমান|আস-সাজদা|আল-আহযাব|সাবা|ফাতির|ইয়াসীন|আস-সাফফাত|সোয়াদ|আয-যুমার|আল-মুমিন|হা-মীম সাজদা|আশ-শূরা|আয-যুখরুফ|আদ-দুখান|আল-জাসিয়া|আল-আহকাফ|মুহাম্মাদ|আল-ফাতহ|আল-হুজুরাত|ক্বাফ|আয-যারিয়াত|আত-তূর|আন-নাজম|আল-কামার|আর-রহমান|আল-ওয়াকিয়া|আল-হাদীদ|আল-মুজাদালা|আল-হাশর|আল-মুমতাহিনা|আস-সাফ|আল-জুমুআ|আল-মুনাফিকুন|আত-তাগাবুন|আত-তালাক|আত-তাহরীম|আল-মুলক|আল-কলম|আল-হাক্কাহ|আল-মাআরিজ|নূহ|আল-জিন|আল-মুযযাম্মিল|আল-মুদ্দাসসির|আল-কিয়ামাহ|আদ-দাহর|আল-মুরসালাত|আন-নাবা|আন-নাযিআত|আবাসা|আত-তাকভীর|আল-ইনফিতার|আল-মুতাফফিফীন|আল-ইনশিকাক|আল-বুরূজ|আত-তারিক|আল-আলা|আল-গাশিয়াহ|আল-ফাজর|আল-বালাদ|আশ-শামস|আল-লাইল|আদ-দুহা|আলাম নাশরাহ|আত-তীন|আল-আলাক|আল-কদর|আল-বাইয়িনাহ|আয-যিলযাল|আল-আদিয়াত|আল-কারিআহ|আত-তাকাসুর|আল-আসর|আল-হুমাযাহ|আল-ফীল|কুরাইশ|আল-মাউন|আল-কাওসার|আল-কাফিরুন|আন-নাসর|আল-লাহাব|আল-ইখলাস|আল-ফালাক|আন-নাস'.split('|');CH=d.chapters.map(c=>({...c,bn:BN[c.id-1]}));
  drawList();const h=location.hash.replace('#','');if(h==='ampara'){$('#ampBtn').click()}else{const m=/^s(\d+)$/.exec(h);const last=ls('last');loadSurah(m?+m[1]:(last&&last.s)||1)}
  }catch(e){$('#list').innerHTML='<div class="load">লোড করা যায়নি</div>'}})();
 }
