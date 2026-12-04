@@ -18,7 +18,7 @@ html[data-ql=dark]{color-scheme:dark}html[data-ql=light]{color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri",sans-serif}
 header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
 .hd{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
-.hd img{width:40px;height:40px;border-radius:10px;background:#fff;padding:3px}
+.hd img{height:46px;width:auto;aspect-ratio:400/345;object-fit:contain;flex:none;border-radius:10px;background:#fff;padding:3px;box-sizing:content-box}
 .hd .t b{display:block;font-size:15px;line-height:1.2}.hd .t small{color:#F2C832;font-weight:600}
 .hd .sp{flex:1}
 .hd a,.hd button{color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font:600 14px "Hind Siliguri";cursor:pointer;text-decoration:none;min-height:38px}
@@ -44,11 +44,18 @@ aside{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);di
 .ddp{position:absolute;z-index:25;top:calc(100% + 6px);left:0;width:min(330px,86vw);max-height:60vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px rgba(0,0,0,.35);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .ddp[hidden]{display:none}.ddp p{grid-column:1/-1;margin:0 0 4px;font-size:13px;color:var(--muted)}.ddp .chip{justify-content:flex-start}
 .tf select{margin-left:6px}.hd #thm{min-width:42px;font-size:17px}
-@media(max-width:600px){.hd{gap:6px;padding:8px 10px}.hd .t small{display:none}.hd .t b{font-size:14px}.hd a,.hd button{padding:5px 10px;font-size:13px}.bar{gap:6px}.bar label{font-size:13px}.bar input[type=range]{width:90px}.ddp{position:fixed;left:10px;right:10px;top:auto;width:auto;margin-top:6px}.hd img{width:34px;height:34px}.hd .t b{font-size:13px}}
+@media(max-width:600px){.hd{gap:6px;padding:8px 10px}.hd .t small{display:none}.hd .t b{font-size:14px}.hd a,.hd button{padding:5px 10px;font-size:13px}.bar{gap:6px}.bar label{font-size:13px}.bar input[type=range]{width:90px}.ddp{position:fixed;left:10px;right:10px;top:auto;width:auto;margin-top:6px}.hd img{height:38px;width:auto}.hd .t b{font-size:13px}}
 .head{text-align:center;background:var(--paper);border:6px double light-dark(#C9A227,#8A6D05);border-radius:22px;padding:18px 14px;margin-bottom:14px}
 .head .an{font:44px "Amiri Quran",serif;line-height:1.6;color:light-dark(var(--deep),#F2C832)}
 .head h1{margin:0;font-size:22px}.head p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .bism{font:34px "Amiri Quran",serif;text-align:center;margin:10px 0 4px;color:light-dark(var(--deep),#E7EFEA)}
+.vw{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}.vw button{border:0;background:transparent;color:var(--ink);font:700 13px "Hind Siliguri";padding:6px 12px;border-radius:999px;cursor:pointer;min-height:32px}.vw button[aria-pressed=true]{background:var(--deep);color:#fff}
+.mus{background:light-dark(#FFFDF4,#121C16);border:6px double light-dark(#C9A227,#8A6D05);border-radius:20px;padding:22px clamp(14px,3vw,34px);margin-bottom:14px;box-shadow:inset 0 0 0 1px light-dark(rgba(201,162,39,.35),rgba(138,109,5,.4))}
+.mus .arx{text-align:justify;text-align-last:center;line-height:2.35}
+.mus .mv{cursor:pointer;border-radius:8px;transition:background .15s}.mus .mv:hover{background:light-dark(rgba(224,180,21,.18),rgba(224,180,21,.16))}
+.mus-h{text-align:center;color:var(--muted);font-size:13px;margin:-4px 0 12px}
+.ay.flash{box-shadow:0 0 0 3px var(--gold)}
+body.pv .legend,body.pv .bar .trsz{display:none}
 .ay{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
 .ay .top{display:flex;gap:8px;align-items:center;margin-bottom:4px}
 .ay .k{font-size:13px;font-weight:700;color:light-dark(#7A5A00,#F2C832);background:light-dark(#FFF5D1,rgba(224,180,21,.14));border-radius:999px;padding:2px 10px}
@@ -76,6 +83,8 @@ html[data-ql=dark] .tj-m{color:#7F8BFF}html[data-ql=dark] .tj-p{color:#8A95FF}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .mtoggle{display:none}
 @media(max-width:860px){.wrap{grid-template-columns:1fr}aside{position:fixed;inset:64px 10px 10px;z-index:30;max-height:none;display:none;box-shadow:0 20px 60px rgba(0,0,0,.4)}aside.open{display:flex}.mtoggle{display:inline-flex}}
+@media (max-width:560px){.hd{flex-wrap:nowrap}.hd .t{flex:1 1 auto;min-width:0}.hd .t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hd .sp{display:none}.hd a,.hd button{flex:none;white-space:nowrap}}
+@media (max-width:400px){.hd a[href="index.html"]{display:none}}
 </style>
 <script src="config.js"></script>
 </head>
@@ -89,10 +98,11 @@ html[data-ql=dark] .tj-m{color:#7F8BFF}html[data-ql=dark] .tj-p{color:#8A95FF}
  </aside>
  <main id="main">
   <div class="bar" id="bar">
+   <div class="vw" role="group" aria-label="View"><button type="button" data-v="page">📖 পৃষ্ঠা</button><button type="button" data-v="trans">অনুবাদ ও তাফসির</button></div>
    <label>লিপি <select id="script"><option value="indopak">হাফেজি (ইন্দোপাক)</option><option value="uthmani">উসমানী</option></select></label>
    <label>ফন্ট <select id="font"></select></label>
    <label>আরবি <input type="range" id="arS" min="24" max="64" value="36"></label>
-   <label>অনুবাদ <input type="range" id="trS" min="13" max="30" value="17"></label>
+   <label class="trsz">অনুবাদ <input type="range" id="trS" min="13" max="30" value="17"></label>
    <label class="chip"><input type="checkbox" id="tj"> তাজবিদ রঙ</label>
    <div class="dd" id="dd"><button type="button" class="chip ddb" id="ddb" aria-expanded="false"></button><div class="ddp" id="langs" hidden></div></div>
    <label>তাফসির <select id="tfs"></select></label>
@@ -117,7 +127,7 @@ const TAFS=[
 const FONTS={indopak:[['QL IndoPak','হাফেজি ফন্ট ১ (ইন্দোপাক)'],['Noto Nastaliq Urdu','হাফেজি ফন্ট ২ (নাস্তালিক)'],['Scheherazade New','হাফেজি ফন্ট ৩ (নাসখ)']],uthmani:[['Amiri Quran','উসমানী ফন্ট ১ (আমিরি)'],['Scheherazade New','উসমানী ফন্ট ২ (শেহেরজাদ)'],['Noto Naskh Arabic','উসমানী ফন্ট ৩ (নাসখ)']]};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('qlq:'+k));localStorage.setItem('qlq:'+k,JSON.stringify(v))}catch(e){return null}};
 function autoLang(){let site='';try{site=localStorage.getItem('qlLang')||''}catch(e){}if(site==='bn')return 'bn';const L=(navigator.languages||[navigator.language||'en']).map(x=>String(x).slice(0,2).toLowerCase());for(const l of L)if(LANGS[l]&&LANGS[l].tr)return l;let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}if(tz==='Asia/Dhaka')return 'bn';return 'en'}
-const S=Object.assign({script:'indopak',font:'QL IndoPak',tf:0,ar:36,trs:17,tj:false,langs:[autoLang()]},ls('set')||{});
+const S=Object.assign({script:'indopak',font:'QL IndoPak',tf:0,ar:36,trs:17,tj:false,view:'page',langs:[autoLang()]},ls('set')||{});
 const save=()=>ls('set',S);
 const root=document.documentElement;
 const apply=()=>{root.style.setProperty('--ar',S.ar+'px');root.style.setProperty('--tr',S.trs+'px');root.style.setProperty('--af','"'+S.font+'"');document.body.classList.toggle('tj',S.tj);$('#script').value=S.script;fontOpts();$('#font').value=S.font;$('#arS').value=S.ar;$('#trS').value=S.trs;$('#tj').checked=S.tj;$('#script').disabled=S.tj};
@@ -154,10 +164,12 @@ async function loadSurah(id,fromAyah){CUR=id;drawList();$('#side').classList.rem
   let tj=null;if(S.tj){const d=await getJ(`${AQ}/surah/${id}/quran-tajweed`);tj=d.data.ayahs.map(a=>a.text)}
   const allow=true;const show=verses;
   const bism=id!==1&&id!==9?`<div class="bism">بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ</div>`:'';
-  $('#read').innerHTML=`<div class="head"><div class="an">سُوْرَةُ ${esc(c.name_arabic||'')}</div><h1>${bnN(id)}. ${esc(c.bn||c.name_simple)} · ${esc(c.name_simple)}</h1><p>${esc(c.translated_name?c.translated_name.name:'')} · ${bnN(c.verses_count)} আয়াত · ${c.revelation_place==='makkah'?'মক্কী':'মাদানী'}</p></div>${bism}`+
+  const PV=S.view==='page';document.body.classList.toggle('pv',PV);document.querySelectorAll('.vw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.view));
+  const arOf=(v,i)=>{let txt=tj&&tj[i]?tj[i]:(S.script==='uthmani'?v.text_uthmani:v.text_indopak);if(tj&&tj[i]&&id!==1&&id!==9&&i===0&&/^بِسْمِ/.test(txt)){txt=txt.split(' ').slice(4).join(' ')}return tj?tajHTML(txt):esc(String(txt).replace(/[۝]|\s*[٠-٩]+\s*$/g,''))};
+  $('#read').innerHTML=`<div class="head"><div class="an">سُوْرَةُ ${esc(c.name_arabic||'')}</div><h1>${bnN(id)}. ${esc(c.bn||c.name_simple)} · ${esc(c.name_simple)}</h1><p>${esc(c.translated_name?c.translated_name.name:'')} · ${bnN(c.verses_count)} আয়াত · ${c.revelation_place==='makkah'?'মক্কী':'মাদানী'}</p></div>${bism}`+(PV?`<div class="mus"><div class="arx" lang="ar">${show.map((v,i)=>`<span class="mv" id="a${v.verse_number}" data-av="${v.verse_number}" title="${bnN(id)}:${bnN(v.verse_number)}">${arOf(v,i)}</span> <span class="end">${arN(v.verse_number)}</span> `).join('')}</div></div><p class="mus-h">কোনো আয়াতে চাপ দিলে অনুবাদ ও তাফসিরসহ দেখাবে</p>`:
    show.map((v,i)=>{let txt=tj&&tj[i]?tj[i]:(S.script==='uthmani'?v.text_uthmani:v.text_indopak);if(tj&&tj[i]&&id!==1&&id!==9&&i===0&&/^بِسْمِ/.test(txt)){txt=txt.split(' ').slice(4).join(' ')}
     const arH=tj?tajHTML(txt):esc(String(txt).replace(/[۝]|\s*[٠-٩]+\s*$/g,''));
-    return `<article class="ay" id="a${v.verse_number}"><div class="top"><span class="k">${bnN(id)}:${bnN(v.verse_number)}</span><span class="sp"></span>${S.langs.some(l=>LANGS[l]&&LANGS[l].tf)||true?`<button type="button" data-tf="${v.verse_key}">তাফসির</button>`:''}<button type="button" data-bm="${v.verse_key}">🔖</button></div><div class="arx" lang="ar">${arH} <span class="end">${arN(v.verse_number)}</span></div><div class="trs">${(v.translations||[]).map(t=>{const lg=Object.keys(LANGS).find(k=>LANGS[k].tr===t.resource_id);const rtl=['ur','fa','ar'].includes(lg);return `<p${rtl?' dir="rtl"':''}>${t.text.replace(/<sup[^>]*>.*?<\/sup>/g,'').replace(/<(?!\/?(i|b|em|strong)\b)[^>]+>/g,'')}<small>${esc(LANGS[lg]?LANGS[lg].n:'')}</small></p>`}).join('')}</div></article>`}).join('')+
+    return `<article class="ay" id="a${v.verse_number}"><div class="top"><span class="k">${bnN(id)}:${bnN(v.verse_number)}</span><span class="sp"></span>${S.langs.some(l=>LANGS[l]&&LANGS[l].tf)||true?`<button type="button" data-tf="${v.verse_key}">তাফসির</button>`:''}<button type="button" data-bm="${v.verse_key}">🔖</button></div><div class="arx" lang="ar">${arH} <span class="end">${arN(v.verse_number)}</span></div><div class="trs">${(v.translations||[]).map(t=>{const lg=Object.keys(LANGS).find(k=>LANGS[k].tr===t.resource_id);const rtl=['ur','fa','ar'].includes(lg);return `<p${rtl?' dir="rtl"':''}>${t.text.replace(/<sup[^>]*>.*?<\/sup>/g,'').replace(/<(?!\/?(i|b|em|strong)\b)[^>]+>/g,'')}<small>${esc(LANGS[lg]?LANGS[lg].n:'')}</small></p>`}).join('')}</div></article>`}).join(''))+
    (FULL?'':`<div class="lock"><b>📚 তাফসীরে ইবনে কাসীর, মাআরিফুল কুরআনসহ বিস্তারিত তাফসির</b><p>পুরো কুরআন, অনুবাদ ও সংক্ষিপ্ত তাফসির সবার জন্য খোলা। বিস্তারিত তাফসিরগুলো পড়তে লগইন করুন (শিক্ষার্থী বা সদস্য)।</p><a class="btn" href="student.html">শিক্ষার্থী লগইন</a> <a class="btn ln" href="index.html#member">সদস্য লগইন / সদস্য হোন</a></div>`)+
    `<div class="nav2">${id>1?`<button class="btn ln" type="button" data-s="${id-1}">← আগের সূরা</button>`:'<span></span>'}${id<114?`<button class="btn" type="button" data-s="${id+1}">পরের সূরা →</button>`:''}</div>`;
   ls('last',{s:id});if(fromAyah){const el=document.getElementById('a'+fromAyah);el&&el.scrollIntoView()}
@@ -167,6 +179,8 @@ async function showTafsir(btn,key){const box=btn.closest('.ay');const old=box.qu
  if(!T.p&&!FULL){d.innerHTML='🔒 এই বিস্তারিত তাফসির পড়তে <a href="student.html">শিক্ষার্থী</a> বা <a href="index.html#member">সদস্য</a> লগইন করুন। উপরের "তাফসির" তালিকা থেকে সংক্ষিপ্ত তাফসির বেছে নিলে সবাই পড়তে পারবেন।';return}
  try{const r=await getJ(`${QC}/tafsirs/${T.id}/by_ayah/${key}`);const t=String(r.tafsir&&r.tafsir.text||'').replace(/<(?!\/?(p|br|b|strong|i|em|h\d)\b)[^>]+>/g,'');d.innerHTML=`<h4>${esc(T.n)}</h4><div${['ur','ar'].includes(T.l)?' dir="rtl"':''}>${t||'এই আয়াতের তাফসির পাওয়া যায়নি।'}</div>`}catch(e){d.textContent='তাফসির লোড করা যায়নি।'}}
 document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){loadSurah(+s.dataset.s);return}
+ const vb=e.target.closest('.vw button');if(vb){S.view=vb.dataset.v;save();loadSurah(CUR);return}
+ const mv=e.target.closest('[data-av]');if(mv){S.view='trans';save();const a=+mv.dataset.av;loadSurah(CUR,a).then(()=>{const el=document.getElementById('a'+a);if(el){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2500)}});return}
  const j=e.target.closest('[data-j]');if(j){getJ(`${QC}/juzs`).then(d=>{const z=d.juzs.find(x=>x.juz_number===+j.dataset.j);const k=Object.keys(z.verse_mapping)[0];loadSurah(+k,+z.verse_mapping[k].split('-')[0])});return}
  const t=e.target.closest('[data-tf]');if(t){showTafsir(t,t.dataset.tf);return}
  const b=e.target.closest('[data-bm]');if(b){ls('bm',b.dataset.bm);b.textContent='✓ চিহ্নিত';return}
