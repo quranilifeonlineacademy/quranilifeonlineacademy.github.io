@@ -12,3 +12,31 @@ window.QL_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbwnx9SsNd
     toggle: function () { return this.set(cur() === 'dark' ? 'light' : 'dark'); } };
   apply(); setInterval(apply, 60000);
 })();
+/* soft sounds + vibration; one switch (ql-sound) turns both off */
+(function () {
+  var K = 'ql-sound', ctx = null;
+  function on() { try { return localStorage.getItem(K) !== 'off'; } catch (e) { return true; } }
+  function ac() { if (!ctx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); } if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+  function tone(f1, f2, dur, vol, type, lp) {
+    var c = ac(); if (!c) return; var t = c.currentTime, o = c.createOscillator(), g = c.createGain(), fl = c.createBiquadFilter();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    fl.type = 'lowpass'; fl.frequency.value = lp || 2600;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(fl); fl.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function knock(vol, freq) { /* short filtered noise: wooden bead */
+    var c = ac(); if (!c) return; var t = c.currentTime, n = Math.floor(c.sampleRate * 0.05), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+    var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq || 1800; f.Q.value = 3; g.gain.value = vol;
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start(t);
+  }
+  function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} }
+  window.QL_SFX = {
+    on: on,
+    set: function (v) { try { localStorage.setItem(K, v ? 'on' : 'off'); } catch (e) {} document.dispatchEvent(new CustomEvent('qlsound', { detail: v })); },
+    toggle: function () { this.set(!on()); return on(); },
+    bead: function (round) { if (!on()) return; var j = 1 + (Math.random() - .5) * .08; knock(.55, 1500 * j); tone(520 * j, 380 * j, .09, .07, 'sine', 1800); if (round) { setTimeout(function () { tone(880, 860, .5, .06, 'sine', 3000); tone(1320, 1300, .4, .025, 'sine', 3000); }, 60); vib([40, 50, 40]); } else vib(10); },
+    tick: function (up) { if (!on()) return; knock(.35, up ? 2400 : 1700); tone(up ? 700 : 520, up ? 900 : 440, .07, .05, 'sine', 2400); vib(8); },
+    soft: function () { if (!on()) return; tone(660, 600, .12, .04, 'sine', 2000); }
+  };
+})();
