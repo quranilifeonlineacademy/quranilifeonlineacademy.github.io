@@ -2,6 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
+<link rel="canonical" href="https://quranilifeonlineacademy.github.io/dua.html">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>দোয়া A–Z · জন্ম থেকে মৃত্যু · Qurani Life Online Academy</title>
 <meta name="description" content="জন্ম থেকে মৃত্যু পর্যন্ত প্রতিদিনের মাসনুন দোয়া: আরবি, উচ্চারণ, অর্থ ও সহিহ রেফারেন্সসহ। বড়দের ও শিশুদের আলাদা ভার্সন।">
@@ -52,6 +53,9 @@ html[data-ql=dark] .pr,.dk .pr{color:#7FD3A6}
 .acts{position:absolute;top:14px;right:14px;display:flex;gap:6px}
 .ib{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .ib svg{width:16px;height:16px}
+.card,.card *{overflow-wrap:anywhere;word-break:normal}.ar{overflow-wrap:normal;word-break:normal}
+.scene{display:none;height:150px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.55);margin:-4px -2px 2px}.scene svg{width:100%;height:100%;display:block}.kids .scene{display:block}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.scene .fl{animation:fl 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.scene .fl{animation:none}}
 .empty{padding:40px;text-align:center;color:var(--muted)}
 /* kids */
 body.kids{background:light-dark(#FFF8EC,#14120D)}
@@ -63,7 +67,7 @@ body.kids{background:light-dark(#FFF8EC,#14120D)}
 .kids .pr{color:#0B5D33}
 .kids .mn{color:#2A3A31}
 .kids .ref{background:rgba(255,255,255,.75);color:#0B5D33}
-.kids .ib{background:rgba(255,255,255,.75);border:0;color:#1F2A24}
+.kids .ib{background:rgba(255,255,255,.85);border:0;color:#1F2A24}.kids .acts{top:22px;right:22px}.kids .card h3{padding-right:0}
 .kids .cat{font-family:"Baloo Da 2","Hind Siliguri";font-weight:800}
 .star{position:absolute;bottom:14px;right:16px;border:0;background:rgba(255,255,255,.8);border-radius:999px;padding:5px 12px;font:700 13px "Hind Siliguri";cursor:pointer;display:none;gap:6px;align-items:center;color:#1F2A24}
 .kids .star{display:flex}
@@ -77,11 +81,14 @@ body.kids{background:light-dark(#FFF8EC,#14120D)}
 .note{margin:26px 0 8px;font-size:14px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:12px 14px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14221B;color:#fff;padding:8px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none}
 .toast.on{opacity:1}
-@media (max-width:560px){.hd .t small{display:none}.hd .t b{white-space:nowrap}.hd .hb{padding:5px 9px;font-size:12px}.hd .hb[href="index.html"]{display:none}.grid,.kids .grid{grid-template-columns:1fr}}
+@media (max-width:560px){.card{padding:14px}.card h3{font-size:17px}.kids .card{padding:16px 14px 56px}.kids .card h3{font-size:20px}.kids .ar{font-size:calc(var(--ar) - 2px);padding:6px 10px}.tools{gap:10px}.tools input[type=range]{width:90px}.hin{padding:20px 14px 18px}.seg button{padding:7px 12px}.srch{flex-basis:100%}.hd .t small{display:none}.hd .t b{white-space:nowrap}.hd .hb{padding:5px 9px;font-size:12px}.hd .hb[href="index.html"]{display:none}.grid,.kids .grid{grid-template-columns:1fr}}
+html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:light}
+.hb.th{min-width:38px;font-size:16px;padding:5px 10px}
 </style>
+<script src="config.js"></script>
 </head>
 <body>
-<header><div class="hd"><img src="logo.png" alt=""><div class="t"><b data-i="title">দোয়া A–Z</b><small>Qurani Life Online Academy</small></div><span class="sp"></span><button class="hb" id="lang" type="button">English</button><a class="hb" href="amal.html" data-i="tools">আমল ও টুলস</a><a class="hb" href="index.html" data-i="site">ওয়েবসাইট</a></div></header>
+<header><div class="hd"><img src="logo.png" alt=""><div class="t"><b data-i="title">দোয়া A–Z</b><small>Qurani Life Online Academy</small></div><span class="sp"></span><button class="hb th" id="thm" type="button" aria-label="Day / night">☾</button><button class="hb" id="lang" type="button">English</button><a class="hb" href="amal.html" data-i="tools">আমল ও টুলস</a><a class="hb" href="index.html" data-i="site">ওয়েবসাইট</a></div></header>
 <section class="hero"><div class="hin">
  <h1 data-i="h1">জন্ম থেকে মৃত্যু: <span>প্রতিদিনের মাসনুন দোয়া</span></h1>
  <p data-i="sub">আরবি, সহজ উচ্চারণ, অর্থ আর সহিহ রেফারেন্স একসাথে। পরিবারের সবার জন্য।</p>
@@ -114,7 +121,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setT
 function i18n(){document.documentElement.lang=L;const t=T[L];document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(v!=null)e.innerHTML=v});$('#q').placeholder=t.search;$('#lang').textContent=L==='bn'?'English':'বাংলা';document.title=(L==='bn'?'দোয়া A–Z · জন্ম থেকে মৃত্যু':'Dua A–Z · from birth to death')+' · Qurani Life Online Academy'}
 function life(){const t=T[L];$('#life').innerHTML=`<button class="chip" data-c="all" aria-pressed="${cat==='all'}" type="button">${t.all}</button>`+CATS.map(c=>`<button class="chip" data-c="${c.id}" aria-pressed="${cat===c.id}" type="button"><i style="background:${c.c}"></i>${esc(L==='bn'?c.bn:c.en)}</button>`).join('')}
 function card(d){const c=CATS.find(x=>x.id===d.c),t=T[L],m=!!mem[d.i];
- return `<article class="card" style="--kc:${c.c}" data-i2="${d.i}"><h3>${esc(L==='bn'?d.bn:d.en)}</h3><div class="acts"><button class="ib" data-a="copy" title="Copy" type="button">${ICO.copy}</button><button class="ib" data-a="share" title="Share" type="button">${ICO.share}</button></div>
+ return `<article class="card" style="--kc:${c.c}" data-i2="${d.i}"><div class="scene" aria-hidden="true">${(window.QL_DUA_SC||{})[d.sc]||''}</div><h3>${esc(L==='bn'?d.bn:d.en)}</h3><div class="acts"><button class="ib" data-a="copy" title="Copy" type="button">${ICO.copy}</button><button class="ib" data-a="share" title="Share" type="button">${ICO.share}</button></div>
  <div class="ar" lang="ar">${esc(d.ar)}</div><div class="pr">${esc(L==='bn'?d.pb:d.pe)}</div><div class="mn">${esc(L==='bn'?d.mb:d.me)}</div><span class="ref">${esc(L==='bn'?d.rb:d.re)}</span>
  <button class="star${m?' on':''}" data-a="star" type="button">${ICO.star}<span>${m?t.done:t.learn}</span></button></article>`}
 function render(){const q=$('#q').value.trim().toLowerCase();let list=D.filter(d=>(!kids||d.k)&&(cat==='all'||d.c===cat)&&(!q||[d.bn,d.en,d.mb,d.me,d.pb,d.pe,d.rb,d.re].join(' ').toLowerCase().includes(q)));
@@ -139,6 +146,7 @@ $('#out').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;co
  if(b.dataset.a==='star'){mem[d.i]=!mem[d.i];sv('mem',mem);render();return}
  if(b.dataset.a==='share'&&navigator.share){try{await navigator.share({text:txt})}catch(x){}return}
  try{await navigator.clipboard.writeText(txt);toast(T[L].copied)}catch(x){}};
+const thIcon=()=>{$('#thm').textContent=(window.QL_THEME&&QL_THEME.get()==='dark')?'☀':'☾'};$('#thm').onclick=()=>{if(window.QL_THEME)QL_THEME.toggle();thIcon()};document.addEventListener('qltheme',thIcon);thIcon();
 all();
 })();
 </script>
