@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hind Siligur
 a{color:inherit}
 header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
 .hd{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px}
-.hd img{width:40px;height:40px;border-radius:10px;background:#fff;padding:3px}
+.hd img{height:46px;width:auto;aspect-ratio:400/345;object-fit:contain;flex:none;border-radius:10px;background:#fff;padding:3px;box-sizing:content-box}
 .hd .t b{display:block;font-size:15px;line-height:1.2}.hd .t small{color:#F2C832;font-weight:600}
 .sp{flex:1}
 .hb{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font:600 13px "Hind Siliguri";cursor:pointer;text-decoration:none;white-space:nowrap}
@@ -54,29 +54,29 @@ html[data-ql=dark] .pr,.dk .pr{color:#7FD3A6}
 .ib{width:30px;height:30px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .ib svg{width:16px;height:16px}
 .card,.card *{overflow-wrap:anywhere;word-break:normal}.ar{overflow-wrap:normal;word-break:normal}
-.scene{display:none;height:150px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.55);margin:-4px -2px 2px}.scene svg{width:100%;height:100%;display:block}.kids .scene{display:block}
+.scene{display:none;aspect-ratio:4/3;max-height:240px;width:100%;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.55);margin:-4px auto 2px}.scene svg{width:100%;height:100%;display:block}.ar:empty{display:none}.kids .scene{display:block}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.scene .fl{animation:fl 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.scene .fl{animation:none}}
 .card{cursor:zoom-in}.card .ib,.card .star{cursor:pointer}
 .adb{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}.adb small{font-weight:700;color:var(--muted)}.ref.weak{background:light-dark(#FFF3D6,rgba(224,180,21,.14));color:light-dark(#7A5A00,#F2C832)}
 .fs{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column}.fs[hidden]{display:none}
-.kids .fs{background:linear-gradient(180deg,var(--kc),#FFF8EC 60%)}.kids .fsb,.kids .fsb h2{color:#1F2A24}.kids .fsb .mn,.kids .fsb .fscat,.kids .fsb .adb small{color:#2A3A31}.kids .fsb .pr{color:#0B5D33}.kids .fsb .adb{border-color:rgba(0,0,0,.15)}
+.kids .fs{background:linear-gradient(180deg,var(--kc),#FFFBF0 55%)}.kids .fsb,.kids .fsb h2{color:#1F2A24}.kids .fsb .mn,.kids .fsb .fscat,.kids .fsb .adb small{color:#2A3A31}.kids .fsb .pr{color:#0B5D33}.kids .fsb .adb{border-color:rgba(0,0,0,.15)}
 .fsbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper)}.fsbar .sp{flex:1}
 .fsbar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;min-width:44px;height:40px;font:700 16px "Hind Siliguri";cursor:pointer}
 .fsb{flex:1;overflow:auto;padding:22px max(16px,calc(50vw - 420px)) 30px;display:flex;flex-direction:column;gap:16px}
 .fsb h2{margin:0;font-size:clamp(20px,3.4vw,30px);line-height:1.35}.fscat{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);font-weight:600}.fscat i{width:12px;height:12px;border-radius:4px}
-.fsb .ar{font-size:calc(var(--ar) * 1.35);line-height:2}.fsb .pr,.fsb .mn{font-size:calc(var(--tx) * 1.15)}.fsb .fsc{display:block;height:min(32vh,220px)}
+.fsb .ar{font-size:calc(var(--ar) * 1.35);line-height:2}.fsb .pr,.fsb .mn{font-size:calc(var(--tx) * 1.15)}.fsb .fsc{display:block;height:min(30vh,240px);width:auto;max-width:100%;aspect-ratio:4/3;margin:0 auto 6px}
 .kids .fsb .ar{background:rgba(255,255,255,.75);border-radius:18px;padding:10px 16px;color:#1F2A24}
 .fsnav{display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
 .fsnav button{flex:1;height:48px;border-radius:14px;border:0;background:var(--deep);color:#fff;font:700 16px "Hind Siliguri";cursor:pointer}.fsnav button:disabled{opacity:.35;cursor:default}
 .empty{padding:40px;text-align:center;color:var(--muted)}
 /* kids */
-body.kids{background:light-dark(#FFF8EC,#14120D)}
-.kids .hero{background:linear-gradient(135deg,#FF7E5F,#FF9F43 50%,#2FB57B)}.kids .hero h1 span{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+body.kids{color-scheme:light;background:#FFFBF0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cpath fill='none' stroke='%23C9A227' stroke-opacity='.18' d='M45 8l11 26 26 11-26 11-11 26-11-26L8 45l26-11z'/%3E%3C/svg%3E");color:#1F2A24}body.kids .note,body.kids .empty{color:#2A3A31}
+.kids .hero{background:linear-gradient(135deg,#00552C,#0B7A44 55%,#C9A227)}.kids .hero h1 span{color:#F6D365;text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .kids .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.kids .card{border:0;border-radius:28px;background:var(--kc);color:#1F2A24;box-shadow:0 10px 0 -2px rgba(0,0,0,.12);padding:20px 18px 16px}
+.kids .card{border:2px solid rgba(201,162,39,.45);border-radius:28px;background:var(--kc);color:#1F2A24;box-shadow:0 10px 0 -2px rgba(0,85,44,.18);padding:20px 18px 16px}
 .kids .card h3{font-family:"Baloo Da 2","Hind Siliguri";font-size:22px;font-weight:800}
 .kids .ar{background:rgba(255,255,255,.7);border-radius:18px;padding:8px 14px;color:#1F2A24;font-size:calc(var(--ar) + 4px)}
-.kids .pr{color:#0B5D33}
+html body.kids .pr{color:#0B5D33}html body.kids .mn{color:#2A3A31}
 .kids .mn{color:#2A3A31}
 .kids .ref{background:rgba(255,255,255,.75);color:#0B5D33}
 .kids .ib{background:rgba(255,255,255,.85);border:0;color:#1F2A24}.kids .acts{top:22px;right:22px}.kids .card h3{padding-right:0}
@@ -96,6 +96,8 @@ body.kids{background:light-dark(#FFF8EC,#14120D)}
 @media (max-width:560px){.card{padding:14px}.card h3{font-size:17px}.kids .card{padding:16px 14px 56px}.kids .card h3{font-size:20px}.kids .ar{font-size:calc(var(--ar) - 2px);padding:6px 10px}.tools{gap:10px}.tools input[type=range]{width:90px}.hin{padding:20px 14px 18px}.seg button{padding:7px 12px}.srch{flex-basis:100%}.hd .t small{display:none}.hd .t b{white-space:nowrap}.hd .hb{padding:5px 9px;font-size:12px}.hd .hb[href="index.html"]{display:none}.grid,.kids .grid{grid-template-columns:1fr}}
 html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:light}
 .hb.th{min-width:38px;font-size:16px;padding:5px 10px}
+@media (max-width:560px){.hd{gap:6px}.hd .t{flex:1 1 auto;min-width:0}.hd .t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hd .sp{display:none}.hd .hb{padding:5px 8px;flex:none}.hd img{height:40px}}
+.xl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}.xl a{text-decoration:none;border:1px solid var(--line);background:linear-gradient(160deg,var(--mint),var(--paper) 70%);border-radius:16px;padding:10px 14px;display:flex;flex-direction:column}.xl b{font-size:16px;color:var(--ink)}.xl small{color:var(--muted);font-size:13px}.xl a:hover{border-color:var(--gold)}
 </style>
 <script src="config.js"></script>
 </head>
@@ -110,6 +112,7 @@ html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:ligh
  <div class="prog" id="prog"><span data-i="memo">মুখস্থ</span><b><i id="pbar"></i></b><span id="pnum">0/0</span></div>
 </div></section>
 <div class="wrap">
+ <nav class="xl"><a href="hadith.html"><b data-i="xh">হাদিস সংকলন</b><small data-i="xhs">৬৫টি নির্বাচিত হাদিস</small></a><a href="masail.html"><b data-i="xm">জরুরি মাসআলা</b><small data-i="xms">অজু, নামাজ, জানাজা, যাকাত</small></a></nav>
  <div class="life" id="life"></div>
  <div class="tools"><label><span data-i="arsz">আরবি</span><input type="range" id="sA" min="24" max="60" value="34"></label><label><span data-i="txsz">লেখা</span><input type="range" id="sT" min="14" max="26" value="17"></label></div>
  <div id="out"></div>
@@ -123,8 +126,8 @@ html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:ligh
 const $=s=>document.querySelector(s);
 const st=k=>{try{return JSON.parse(localStorage.getItem('qld:'+k))}catch(e){return null}};
 const sv=(k,v)=>{try{localStorage.setItem('qld:'+k,JSON.stringify(v))}catch(e){}};
-const T={bn:{title:'দোয়া ও যিকির',tools:'আমল ও টুলস',site:'ওয়েবসাইট',h1:'দৈনন্দিন <span>দোয়া ও যিকির</span>',sub:'কুরআন ও সহিহ সুন্নাহ থেকে সংকলিত। আরবি, সহজ উচ্চারণ, অর্থ ও রেফারেন্সসহ।',full:'ফুল স্ক্রিনে পড়ুন',add:'অনেকে এর সাথে পড়েন',prev:'আগের',next:'পরের',close:'বন্ধ',adult:'বড়দের',kids:'শিশুদের',search:'দোয়া খুঁজুন: খাবার, ঘুম, সফর...',memo:'মুখস্থ',arsz:'আরবি',txsz:'লেখা',note:'প্রতিটি দোয়ার নিচে কুরআন বা হাদিসের রেফারেন্স দেওয়া আছে। কোনো প্রশ্ন থাকলে আপনার শিক্ষক বা নির্ভরযোগ্য আলেমের সাথে মিলিয়ে নিন।',all:'সব',done:'মুখস্থ হয়েছে',learn:'মুখস্থ করো',copied:'কপি হয়েছে',none:'কিছু পাওয়া যায়নি'},
- en:{title:'Duas & Adhkar',tools:'Amal & tools',site:'Website',h1:'Daily <span>Duas &amp; Adhkar</span>',sub:'From the Qur\'an and authentic Sunnah, with Arabic, transliteration, meaning and references.',full:'Read full screen',add:'Many also add',prev:'Previous',next:'Next',close:'Close',adult:'Adults',kids:'Kids',search:'Search duas: food, sleep, travel...',memo:'Memorised',arsz:'Arabic',txsz:'Text',note:'Each dua shows its Qur\'an or hadith reference. If in doubt, check with your teacher or a trusted scholar.',all:'All',done:'Memorised',learn:'Learn it',copied:'Copied',none:'Nothing found'}};
+const T={bn:{title:'দোয়া ও যিকির',tools:'আমল ও টুলস',site:'ওয়েবসাইট',h1:'দৈনন্দিন <span>দোয়া ও যিকির</span>',sub:'কুরআন ও সহিহ সুন্নাহ থেকে সংকলিত। আরবি, সহজ উচ্চারণ, অর্থ ও রেফারেন্সসহ।',full:'ফুল স্ক্রিনে পড়ুন',add:'অনেকে এর সাথে পড়েন',prev:'আগের',next:'পরের',close:'বন্ধ',adult:'বড়দের',kids:'শিশুদের',search:'দোয়া খুঁজুন: খাবার, ঘুম, সফর...',memo:'মুখস্থ',arsz:'আরবি',txsz:'লেখা',note:'প্রতিটি দোয়ার নিচে কুরআন বা হাদিসের রেফারেন্স দেওয়া আছে। কোনো প্রশ্ন থাকলে আপনার শিক্ষক বা নির্ভরযোগ্য আলেমের সাথে মিলিয়ে নিন।',all:'সব',done:'মুখস্থ হয়েছে',learn:'মুখস্থ করো',copied:'কপি হয়েছে',none:'কিছু পাওয়া যায়নি',xh:'হাদিস সংকলন',xhs:'৬৫টি নির্বাচিত হাদিস',xm:'জরুরি মাসআলা',xms:'অজু, নামাজ, জানাজা, যাকাত'},
+ en:{title:'Duas & Adhkar',tools:'Amal & tools',site:'Website',h1:'Daily <span>Duas &amp; Adhkar</span>',sub:'From the Qur\'an and authentic Sunnah, with Arabic, transliteration, meaning and references.',full:'Read full screen',add:'Many also add',prev:'Previous',next:'Next',close:'Close',adult:'Adults',kids:'Kids',search:'Search duas: food, sleep, travel...',memo:'Memorised',arsz:'Arabic',txsz:'Text',note:'Each dua shows its Qur\'an or hadith reference. If in doubt, check with your teacher or a trusted scholar.',all:'All',done:'Memorised',learn:'Learn it',copied:'Copied',none:'Nothing found',xh:'Hadith collection',xhs:'65 selected hadith',xm:'Essential rulings',xms:'Wudu, salah, janazah, zakat'}};
 let L=st('lang')||(function(){let s='';try{s=localStorage.getItem('qlLang')||''}catch(e){}if(s)return s==='bn'?'bn':'en';const n=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();if(/\bbn/.test(n))return 'bn';try{if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Dhaka')return 'bn'}catch(e){}return 'en'})();
 let kids=!!st('kids'),cat=st('cat')||'all',mem=st('mem')||{};
 const CATS=window.QL_DUA_CATS,D=window.QL_DUAS.map((d,i)=>Object.assign({i},d));
@@ -147,11 +150,11 @@ function card(d){const c=CATS.find(x=>x.id===d.c),t=T[L],m=!!mem[d.i];
  return `<article class="card" style="--kc:${c.c}" data-i2="${d.i}"><div class="scene" aria-hidden="true">${(window.QL_DUA_SC||{})[d.sc]||''}</div><h3>${esc(L==='bn'?d.bn:d.en)}</h3><div class="acts"><button class="ib" data-a="copy" title="Copy" type="button">${ICO.copy}</button><button class="ib" data-a="share" title="Share" type="button">${ICO.share}</button><button class="ib" data-a="full" title="${t.full}" aria-label="${t.full}" type="button">${ICO.full}</button></div>
  <div class="ar" lang="ar">${esc(d.ar)}</div><div class="pr">${esc(L==='bn'?d.pb:d.pe)}</div><div class="mn">${esc(L==='bn'?d.mb:d.me)}</div><span class="ref">${esc(L==='bn'?d.rb:d.re)}</span>${addH(d)}
  <button class="star${m?' on':''}" data-a="star" type="button">${ICO.star}<span>${m?t.done:t.learn}</span></button></article>`}
-function render(){const q=$('#q').value.trim().toLowerCase();let list=D.filter(d=>(!kids||d.k)&&(cat==='all'||d.c===cat)&&(!q||[d.bn,d.en,d.mb,d.me,d.pb,d.pe,d.rb,d.re].join(' ').toLowerCase().includes(q)));
+function render(){const q=$('#q').value.trim().toLowerCase();let list=D.filter(d=>(cat==='all'||d.c===cat)&&(!q||[d.bn,d.en,d.mb,d.me,d.pb,d.pe,d.rb,d.re].join(' ').toLowerCase().includes(q)));
  const t=T[L];let h='';
  CATS.forEach(c=>{const g=list.filter(d=>d.c===c.id);if(g.length)h+=`<h2 class="cat"><i style="background:${c.c}"></i>${esc(L==='bn'?c.bn:c.en)}</h2><div class="grid">${g.map(card).join('')}</div>`});
  LIST=[];CATS.forEach(c=>list.filter(d=>d.c===c.id).forEach(d=>LIST.push(d)));$('#out').innerHTML=h||`<div class="empty">${t.none}</div>`;
- const kd=D.filter(d=>d.k),n=kd.filter(d=>mem[d.i]).length;$('#pnum').textContent=(L==='bn'?n.toLocaleString('bn'):n)+'/'+(L==='bn'?kd.length.toLocaleString('bn'):kd.length);$('#pbar').style.width=(100*n/kd.length)+'%'}
+ const kd=D,n=kd.filter(d=>mem[d.i]).length;$('#pnum').textContent=(L==='bn'?n.toLocaleString('bn'):n)+'/'+(L==='bn'?kd.length.toLocaleString('bn'):kd.length);$('#pbar').style.width=(100*n/kd.length)+'%'}
 function mode(){document.body.classList.toggle('kids',kids);$('#mA').setAttribute('aria-pressed',!kids);$('#mK').setAttribute('aria-pressed',kids)}
 function all(){i18n();life();mode();render()}
 $('#lang').onclick=()=>{L=L==='bn'?'en':'bn';sv('lang',L);all()};
