@@ -40,3 +40,39 @@ window.QL_CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbwnx9SsNd
     soft: function () { if (!on()) return; tone(660, 600, .12, .04, 'sine', 2000); }
   };
 })();
+/* floating cards: 4-side border, soft shadow underneath, border lights up on hover / when centred on a phone, cards rise one after another */
+(function () {
+  var SEL = '.bcard,.plate,.pt-w,.tcard,.course,.ctype,.svc,.clk,.step,.pbox,.qv,.tm,.soc,.mbox,.card,.box,a.q,.bk,.mcard,.mitem,.pcard';
+  var css = '.qlfx{border:1.5px solid rgba(0,112,58,.20)!important;box-shadow:0 18px 30px -18px rgba(0,55,28,.55),0 4px 10px -4px rgba(0,55,28,.16)!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s!important}' +
+    'html[data-theme=dark] .qlfx{border-color:rgba(255,255,255,.14)!important;box-shadow:0 18px 30px -16px rgba(0,0,0,.75),0 4px 10px -4px rgba(0,0,0,.4)!important}' +
+    '.qlfx.qlon,.qlfx:focus-within{border-color:#E0B415!important;box-shadow:0 0 0 3px rgba(224,180,21,.22),0 26px 40px -20px rgba(0,55,28,.6)!important;transform:translateY(-5px)}' +
+    '@media(hover:hover){.qlfx:hover{border-color:#E0B415!important;box-shadow:0 0 0 3px rgba(224,180,21,.22),0 26px 40px -20px rgba(0,55,28,.6)!important;transform:translateY(-5px)}}' +
+    '.qlrv{opacity:0;translate:0 22px}.qlrv.qlin{opacity:1;translate:0 0;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1),transform .28s,box-shadow .28s,border-color .28s;transition-delay:var(--qd,0ms)}' +
+    '@media(prefers-reduced-motion:reduce){.qlrv{opacity:1;translate:none}.qlfx{transform:none!important}}';
+  function boot() {
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var touch = !window.matchMedia || !matchMedia('(hover:hover)').matches;
+    var batch = [], bt = 0;
+    var rev = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { batch.push(e.target); rev.unobserve(e.target); } });
+      clearTimeout(bt); bt = setTimeout(function () { batch.forEach(function (el, i) { el.style.setProperty('--qd', Math.min(i, 8) * 90 + 'ms'); el.classList.add('qlin'); }); batch = []; }, 16);
+    }, { rootMargin: '0px 0px -6% 0px' }) : null;
+    var mid = touch && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('qlon', e.isIntersecting); });
+    }, { rootMargin: '-42% 0px -42% 0px' }) : null;
+    function tag(root) {
+      var list = [];
+      if (root.matches && root.matches(SEL)) list.push(root);
+      if (root.querySelectorAll) list = list.concat([].slice.call(root.querySelectorAll(SEL)));
+      list.forEach(function (el) {
+        if (el.qlfx || el.closest('header,nav,.modal,.ov,[role=dialog]')) return; el.qlfx = 1;
+        el.classList.add('qlfx');
+        if (rev && !el.classList.contains('rv')) { var r = el.getBoundingClientRect(); if (r.top > innerHeight * 0.92) { el.classList.add('qlrv'); rev.observe(el); } }
+        if (mid) mid.observe(el);
+      });
+    }
+    tag(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) tag(n); }); }); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
