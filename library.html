@@ -174,7 +174,7 @@ async function renderPages(){const host=$('#pages');host.innerHTML='';if(!PDFDOC
 $('#zi').onclick=()=>{ZOOM=Math.min(2.2,ZOOM+.2);renderPages()};$('#zo').onclick=()=>{ZOOM=Math.max(.6,ZOOM-.2);renderPages()};
 /* protection: no copying, saving, printing; hide pages when the window loses focus */
 ['contextmenu','dragstart','selectstart','copy','cut'].forEach(ev=>document.addEventListener(ev,e=>{if(!$('#rd').hidden||e.target.closest('.cov'))e.preventDefault()}));
-document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['s','p','c','u','a'].includes(k)){e.preventDefault();toast('এই বই কপি, সেভ বা প্রিন্ট করা যাবে না।')}
+document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if((e.ctrlKey||e.metaKey)&&['s','p','c','u','a'].includes(k)){e.preventDefault();toast('এই বই কপি, সেভ বা প্রিন্ট করা যাবে না।')}
  if(k==='printscreen'||(e.metaKey&&e.shiftKey)){veil(true);try{navigator.clipboard.writeText('')}catch(x){}setTimeout(()=>veil(false),2500)}
  if(e.key==='Escape'&&!$('#rd').hidden)closeRd()});
 document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'){try{navigator.clipboard.writeText('')}catch(x){}}});
