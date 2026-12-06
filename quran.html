@@ -137,6 +137,8 @@ details.tb .tx{padding:0 16px 16px;font-size:var(--tr);line-height:1.8}
 .tj-q{color:#DD0008}.tj-c,.tj-f{color:#D500B7}.tj-w{color:#58B800}.tj-i{color:#26BFFD}.tj-a{color:#169777}.tj-u{color:#169200}.tj-d,.tj-b{color:#A1A1A1}.tj-g{color:#FF7E1E}
 html[data-ql=dark] .tj-m,html[data-theme=dark] .tj-m{color:#7F8BFF}html[data-ql=dark] .tj-p,html[data-theme=dark] .tj-p{color:#8A95FF}
 .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#111;color:#fff;padding:9px 16px;border-radius:12px;z-index:60;font-size:14px}
+.pgbar{position:sticky;top:var(--hh,60px);z-index:30;display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 4px;margin:0 0 6px;background:var(--bg);scrollbar-width:thin}.pgbar span{flex:none;font-weight:700;color:var(--muted);font-size:14px}.pgbar button{flex:none;min-width:42px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px "Hind Siliguri";cursor:pointer}.pgbar button.on{background:var(--green,#00703A);color:#fff;border-color:transparent}
+.ex .exw{cursor:pointer;border-bottom:2px dotted currentColor;padding:0 4px}.ex .exw:hover{opacity:.75}.ex .exw.pl{background:rgba(201,162,39,.25);border-radius:8px}
 </style>
 <script src="config.js"></script>
 </head>
@@ -202,7 +204,7 @@ const save=()=>ls('set',S);
 const root=document.documentElement;
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
 const sfx=k=>{try{window.QL_SFX&&QL_SFX[k]&&QL_SFX[k]()}catch(e){}};
-function apply(){if(!(FONTS[S.script]||[]).some(f=>f[0]===S.font))S.font=FONTS[S.script][0][0];root.style.setProperty('--ar',S.ar+'px');root.style.setProperty('--tr',S.trs+'px');root.style.setProperty('--af','"'+(S.tj?'Scheherazade New':S.font)+'"');$('#bTj').classList.toggle('on',S.tj);$('#bTr').classList.toggle('on',S.tr)}
+function apply(){if(!(FONTS[S.script]||[]).some(f=>f[0]===S.font))S.font=FONTS[S.script][0][0];root.style.setProperty('--ar',S.ar+'px');root.style.setProperty('--tr',S.trs+'px');root.style.setProperty('--af','"'+S.font+'"');$('#bTj').classList.toggle('on',S.tj);$('#bTr').classList.toggle('on',S.tr)}
 const cache={};const getJ=u=>cache[u]||(cache[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete cache[u];throw e}));
 let FULL=false;
 async function checkAccess(){if(!API)return false;for(const k of ['qlTok','qlStuTok','qlMemTok']){let tk='';try{tk=localStorage.getItem(k)||''}catch(e){}if(!tk)continue;try{if(sessionStorage.getItem('qlq:ok')===tk)return true;const r=await fetch(API,{method:'POST',body:new URLSearchParams({action:'me',token:tk})}).then(r=>r.json());if(r.ok){sessionStorage.setItem('qlq:ok',tk);return true}}catch(e){}}return false}
@@ -228,16 +230,27 @@ const trIds=()=>S.langs.map(l=>LANGS[l]&&LANGS[l].tr).filter(Boolean);
 const TJC=['h','s','l','n','p','m','q','o','c','f','w','i','a','u','d','b','g'];
 const tajHTML=t=>esc(t).replace(/\[([a-z])(?::\d+)?\[([^\]]*)\]/g,(m,k,x)=>`<span class="tj-${TJC.includes(k)?k:'x'}">${x}</span>`);
 const clean=t=>String(t||'').replace(/[۝]/g,'').replace(/\s*[٠-٩۰-۹]+\s*$/,'').trim();
-function arOf(v){const k=v.verse_key;let t=TJ&&TJ[k];if(t){if(v.verse_number===1&&![1,9].includes(v.chapter_id)&&/^بِسْمِ/.test(t))t=t.split(' ').slice(4).join(' ');return tajHTML(t)}return esc(clean(S.script==='uthmani'?v.text_uthmani:v.text_indopak))}
+const TJM={ham_wasl:'h',slnt:'s',laam_shamsiyah:'l',madda_normal:'n',madda_permissible:'p',madda_necessary:'m',madda_obligatory:'o',qalaqah:'q',ikhafa:'f',ikhafa_shafawi:'c',idgham_shafawi:'w',iqlab:'i',idgham_ghunnah:'a',idgham_wo_ghunnah:'u',idgham_mutajanisayn:'d',idgham_mutaqaribayn:'b',ghunnah:'g'};
+const isL=c=>/[ء-غف-يٱ-ۓە]/.test(c);
+const nL=c=>({'ٱ':'ا','أ':'ا','إ':'ا','آ':'ا','ٲ':'ا','ٳ':'ا','ی':'ي','ى':'ي','ے':'ي','ۍ':'ي','ک':'ك','ہ':'ه','ھ':'ه','ۀ':'ه','ۃ':'ة','ۓ':'ي'}[c]||c);
+function tjParse(h){const out=[];h=String(h).replace(/<span class=end>.*?<\/span>/g,'');const re=/<tajweed class=([a-z_]+)>(.*?)<\/tajweed>|<[^>]+>|([^<])/gs;let m;while((m=re.exec(h))){if(m[1]){const hl=[...m[2]].some(isL);for(const ch of m[2])out.push([ch,TJM[m[1]]||'x',hl])}else if(m[3])out.push([m[3],null])}return out}
+function tjUth(h){return tjParse(h).map(([c,k])=>k?`<span class="tj-${k}">${esc(c)}</span>`:esc(c)).join('').replace(/<\/span><span class="tj-([a-z])">/g,(m,k)=>m).trim()}
+function tjProject(h,txt){const P=tjParse(h);const U=[];let cur=null;for(const [c,k,hl] of P){if(isL(c)){cur={n:nL(c),k};U.push(cur)}else if(k&&!hl&&cur&&!cur.k)cur.k=k}
+ const cl=[];let b=null;for(const ch of txt){if(isL(ch)){b={t:ch,n:nL(ch)};cl.push(b)}else if(b&&!/\s/.test(ch)&&!/[ۖ-ۜ۞۩؀-؅]/.test(ch))b.t+=ch;else{b=null;cl.push({t:ch})}}
+ const A=cl.filter(x=>x.n),n=U.length,m=A.length;if(!n||!m)return esc(txt);
+ const W=m+1,D=new Uint16Array((n+1)*W);for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i*W+j]=U[i].n===A[j].n?D[(i+1)*W+j+1]+1:Math.max(D[(i+1)*W+j],D[i*W+j+1]);
+ let i=0,j=0;while(i<n&&j<m){if(U[i].n===A[j].n){A[j].k=U[i].k;i++;j++}else if(D[(i+1)*W+j]>=D[i*W+j+1])i++;else j++}
+ return cl.map(x=>x.k?`<span class="tj-${x.k}">${esc(x.t)}</span>`:esc(x.t)).join('')}
+function arOf(v){let base=S.script==='uthmani'?v.text_uthmani:v.text_indopak;if(S.script!=='uthmani'&&S.font!=='QL IndoPak')base=String(base||'').replace(/\u06E1/g,'\u0652');if(S.tj&&v.text_uthmani_tajweed){try{return S.script==='uthmani'?tjUth(v.text_uthmani_tajweed):tjProject(v.text_uthmani_tajweed,clean(base))}catch(e){}}return esc(clean(base))}
 const trHTML=v=>(v.translations||[]).map(t=>{const lg=Object.keys(LANGS).find(k=>LANGS[k].tr===t.resource_id);const rtl=['ur','fa'].includes(lg);return `<p${rtl?' dir="rtl"':''}>${String(t.text).replace(/<sup[^>]*>.*?<\/sup>/g,'').replace(/<(?!\/?(i|b|em|strong)\b)[^>]+>/g,'')}${S.langs.length>1?`<small>${esc(LANGS[lg]?LANGS[lg].n:'')}</small>`:''}</p>`}).join('');
-async function openRead(t,n,key){const g=++GEN;stopAudio(true);CUR={t,n};V=[];PAGE=0;TOT=1;LASTP=0;LASTC=0;TJ=null;FLOW=null;BUSY=false;
+async function openRead(t,n,key){const g=++GEN;document.getElementById('pgbar')?.remove();stopAudio(true);CUR={t,n};V=[];PAGE=0;TOT=1;LASTP=0;LASTC=0;TJ=null;FLOW=null;BUSY=false;
  show('read');$('#read').innerHTML='';$('#nav2').innerHTML='';$('#sent').textContent='লোড হচ্ছে...';scrollTo({top:0});
  if(t==='s'){const c=chap(n);$('#ttl').textContent=c.bn||c.name_simple||('সূরা '+bnN(n));$('#sub').textContent=`সূরা ${bnN(n)} · ${bnN(c.verses_count||'')} আয়াত`}else{$('#ttl').textContent='পারা '+bnN(n);$('#sub').textContent=JUZ[n-1]}
- if(S.tj){try{const d=await getJ(`${AQ}/${t==='s'?'surah':'juz'}/${n}/quran-tajweed`);if(g!==GEN)return;TJ={};d.data.ayahs.forEach(a=>{const s=t==='s'?d.data.number:a.surah.number;TJ[s+':'+a.numberInSurah]=a.text})}catch(e){TJ=null;toast('তাজবিদ রঙ লোড করা যায়নি')}}
- await more(g);if(key){await ensure(key,g);const el=document.getElementById('v'+key.replace(':','-'));if(el){el.scrollIntoView({block:'center'});el.classList.add('sel');setTimeout(()=>el.classList.remove('sel'),2200)}}
+ if(false){try{const d=await getJ(`${AQ}/${t==='s'?'surah':'juz'}/${n}/quran-tajweed`);if(g!==GEN)return;TJ={};d.data.ayahs.forEach(a=>{const s=t==='s'?d.data.number:a.surah.number;TJ[s+':'+a.numberInSurah]=a.text})}catch(e){TJ=null;toast('তাজবিদ রঙ লোড করা যায়নি')}}
+ await more(g);buildPgBar(g);if(key){await ensure(key,g);const el=document.getElementById('v'+key.replace(':','-'));if(el){el.scrollIntoView({block:'center'});el.classList.add('sel');setTimeout(()=>el.classList.remove('sel'),2200)}}
  io.disconnect();io.observe($('#sent'))}
 async function more(g){if(BUSY||PAGE>=TOT||g!==GEN)return;BUSY=true;const p=PAGE+1;
- try{const u=`${QD}/verses/by_${CUR.t==='s'?'chapter':'juz'}/${CUR.n}?per_page=50&page=${p}&words=false&mushaf=6&fields=text_indopak,text_uthmani,page_number,juz_number,chapter_id${trIds().length?'&translations='+trIds().join(','):''}`;
+ try{const u=`${QD}/verses/by_${CUR.t==='s'?'chapter':'juz'}/${CUR.n}?per_page=50&page=${p}&words=false&mushaf=6&fields=text_indopak,text_uthmani,text_uthmani_tajweed,page_number,juz_number,chapter_id${trIds().length?'&translations='+trIds().join(','):''}`;
   const d=await getJ(u);if(g!==GEN)return;TOT=d.pagination?d.pagination.total_pages:1;PAGE=p;const batch=d.verses.map(v=>({...v,chapter_id:v.chapter_id||+v.verse_key.split(':')[0]}));V=V.concat(batch);render(batch);
   if(PAGE>=TOT){$('#sent').textContent='';navEnd()}else $('#sent').textContent='আরও লোড হচ্ছে...';
  }catch(e){$('#sent').innerHTML='লোড করা যায়নি। <button class="btn ln" type="button" id="retry">আবার চেষ্টা</button>'}finally{BUSY=false}
@@ -247,7 +260,7 @@ async function ensure(key,g){const [s,a]=key.split(':').map(Number);let guard=0;
 function render(batch){const R=$('#read');let h='';const flush=()=>{if(FLOW!==null){h+=`<div class="flow" lang="ar">${FLOW}</div>`;FLOW=null}};
  for(const v of batch){const c=v.chapter_id;
   if(c!==LASTC){flush();if(v.verse_number===1||!LASTC){const ch=chap(c);h+=`<div class="shead"><div class="an">سُوْرَةُ ${esc(ch.name_arabic||'')}</div><h2>${bnN(c)}. ${esc(ch.bn||ch.name_simple)}</h2><p>${esc(ch.translated_name?ch.translated_name.name:'')} · ${bnN(ch.verses_count||'')} আয়াত · ${ch.revelation_place==='makkah'?'মাক্কী':'মাদানী'}</p></div>`;if(v.verse_number===1&&c!==1&&c!==9)h+=`<div class="bism">بِسۡمِ اللّٰهِ الرَّحۡمٰنِ الرَّحِيۡمِ</div>`}LASTC=c}
-  if(v.page_number!==LASTP){flush();h+=`<div class="pgs"><button type="button" data-pa="${v.verse_key}" aria-label="এই পাতা থেকে শুনুন">▶</button><span>পারা ${bnN(v.juz_number)}</span><span>পাতা ${bnN(v.page_number)}</span><span class="sp"></span><span>${bnN(v.page_number)}</span></div>`;LASTP=v.page_number}
+  if(v.page_number!==LASTP){flush();h+=`<div class="pgs" data-pg="${v.page_number}"><button type="button" data-pa="${v.verse_key}" aria-label="এই পাতা থেকে শুনুন">▶</button><span>পারা ${bnN(v.juz_number)}</span><span>পাতা ${bnN(v.page_number)}</span><span class="sp"></span><span>${bnN(v.page_number)}</span></div>`;LASTP=v.page_number}
   const id='v'+v.verse_key.replace(':','-'),end=`<span class="end">${bnN(v.verse_number)}</span>`;
   if(S.tr){flush();h+=`<div class="ay v" id="${id}" data-k="${v.verse_key}"><div class="flow" lang="ar">${arOf(v)} ${end}</div><div class="trs">${trHTML(v)}</div></div>`}
   else{FLOW=(FLOW||'')+`<span class="v" id="${id}" data-k="${v.verse_key}">${arOf(v)} ${end}</span> `}}
@@ -283,7 +296,7 @@ function ayahSheet(k){const v=getV(k);if(!v)return;const el=document.getElementB
   if(a==='sh'){const url=location.origin+location.pathname+'#'+k;try{if(navigator.share)await navigator.share({title:sName(v.chapter_id)+' '+k,text:txt(),url});else{await navigator.clipboard.writeText(txt()+'\n'+url);toast('লিংকসহ কপি হয়েছে')}}catch(x){}}})}
 /* tafsir full view */
 async function tafsir(k){const [s,a]=k.split(':').map(Number);const c=chap(s);
- let v=getV(k);if(!v){try{const d=await getJ(`${QD}/verses/by_key/${k}?words=false&fields=text_indopak,text_uthmani,chapter_id${trIds().length?'&translations='+trIds().join(','):''}`);v={...d.verse,chapter_id:s}}catch(e){toast('লোড করা যায়নি');return}}
+ let v=getV(k);if(!v){try{const d=await getJ(`${QD}/verses/by_key/${k}?words=false&mushaf=6&fields=text_indopak,text_uthmani,text_uthmani_tajweed,page_number,juz_number,chapter_id${trIds().length?'&translations='+trIds().join(','):''}`);v={...d.verse,chapter_id:s}}catch(e){toast('লোড করা যায়নি');return}}
  $$('.fv').forEach(x=>x.remove());const f=document.createElement('div');f.className='fv';
  const L=[...new Set(['bn'].concat(S.langs))].filter(l=>TAFS.some(t=>t.l===l));const list=TAFS.filter(t=>L.includes(t.l)).sort((x,y)=>(y.p||0)-(x.p||0));
  f.innerHTML=`<div class="fh"><button type="button" data-f="x" aria-label="ফিরে যান">←</button><b>${esc(c.bn||c.name_simple)}, আয়াতঃ ${bnN(a)}<small>তাফসীর</small></b><button type="button" data-f="sh" aria-label="শেয়ার">↗</button></div><div class="fb">
@@ -314,11 +327,11 @@ function settings(){const o=sheet(`<h3>সেটিংস</h3>
  <div class="fld">অটো স্ক্রলের গতি<input type="range" id="stSp" min="1" max="8"></div>
  <button class="btn full" type="button" id="stOk">ঠিক আছে</button>`);
  const sf=()=>{$('#stFont').innerHTML=FONTS[S.script].map(f=>`<option value="${esc(f[0])}">${esc(f[1])}</option>`).join('');$('#stFont').value=S.font};
- $('#stScript').value=S.script;sf();$('#stAr').value=S.ar;$('#stTr').value=S.trs;$('#stTj').checked=S.tj;$('#stTrO').checked=S.tr;$('#stSp').value=S.spd;$('#stScript').disabled=S.tj;
+ $('#stScript').value=S.script;sf();$('#stAr').value=S.ar;$('#stTr').value=S.trs;$('#stTj').checked=S.tj;$('#stTrO').checked=S.tr;$('#stSp').value=S.spd;$('#stScript').disabled=false;
  let dirty=false;const mark=()=>{dirty=true;save();apply()};
- $('#stScript').onchange=e=>{S.script=e.target.value;S.font=FONTS[S.script][0][0];sf();mark()};$('#stFont').onchange=e=>{S.font=e.target.value;save();apply()};
+ $('#stScript').onchange=e=>{S.script=e.target.value;S.font=FONTS[S.script][0][0];sf();mark()};$('#stFont').onchange=e=>{S.font=e.target.value;mark()};
  $('#stAr').oninput=e=>{S.ar=+e.target.value;save();apply()};$('#stTr').oninput=e=>{S.trs=+e.target.value;save();apply()};$('#stSp').oninput=e=>{S.spd=+e.target.value;save()};
- $('#stTj').onchange=e=>{S.tj=e.target.checked;$('#stScript').disabled=S.tj;mark()};$('#stTrO').onchange=e=>{S.tr=e.target.checked;mark()};
+ $('#stTj').onchange=e=>{S.tj=e.target.checked;$('#stScript').disabled=false;mark()};$('#stTrO').onchange=e=>{S.tr=e.target.checked;mark()};
  $('#stDk').checked=!!(window.QL_THEME&&QL_THEME.get()==='dark');$('#stDk').onchange=()=>{if(window.QL_THEME)QL_THEME.toggle();thIcon()};
  $('#stLangs').onchange=e=>{let L=[...o.querySelectorAll('#stLangs input:checked')].map(x=>x.value);if(L.length>3){e.target.checked=false;L=L.filter(x=>x!==e.target.value);toast('সর্বোচ্চ ৩টি ভাষা')}S.langs=L;mark()};
  const done=()=>{close(o);if(dirty&&VIEW==='read')reopen()};$('#stOk').onclick=done;o.addEventListener('click',e=>{if(e.target===o&&dirty&&VIEW==='read')reopen()})}
@@ -359,28 +372,35 @@ let AS=0,asLast=0,asAcc=0;function asStep(t){if(!AS)return;if(asLast){asAcc+=(t-
 function stopAS(){if(AS)cancelAnimationFrame(AS);AS=0;asLast=0;$('#bAs')&&$('#bAs').classList.remove('on')}
 $('#bAs').onclick=()=>{if(AS){stopAS();return}$('#bAs').classList.add('on');AS=requestAnimationFrame(asStep);toast('অটো স্ক্রল চালু · গতি ⚙ সেটিংসে')};
 addEventListener('touchstart',()=>{if(AS)stopAS()},{passive:true});
+const JEND=['2:141','2:252','3:92','4:23','4:147','5:81','6:110','7:87','8:40','9:92','11:5','12:52','14:52','16:128','18:74','20:135','22:78','25:20','27:55','29:45','33:30','36:27','39:31','41:46','45:37','51:30','57:29','66:12','77:50','114:6'];
+async function buildPgBar(g){const first=V[0]&&V[0].page_number;if(!first)return;const lk=CUR.t==='s'?`${CUR.n}:${chap(CUR.n).verses_count}`:JEND[CUR.n-1];let last=first;try{const d=await getJ(`${QD}/verses/by_key/${lk}?words=false&mushaf=6&fields=page_number`);last=d.verse.page_number||first}catch(e){}
+ if(g!==GEN||last<=first)return;const hh=document.querySelector('header');if(hh)document.documentElement.style.setProperty('--hh',hh.offsetHeight+'px');const bar=document.createElement('div');bar.id='pgbar';bar.className='pgbar';let h='<span>পাতা:</span>';for(let p=first;p<=last;p++)h+=`<button type="button" data-jp="${p}">${bnN(p)}</button>`;bar.innerHTML=h;$('#read').before(bar)}
+async function jumpPage(p){const g=GEN;let guard=0;while(!V.some(v=>v.page_number>=p)&&PAGE<TOT&&g===GEN&&guard++<80)await more(g);const el=[...document.querySelectorAll('.pgs')].find(x=>+x.dataset.pg>=p);if(el){const y=el.getBoundingClientRect().top+scrollY-((document.querySelector('header')||{}).offsetHeight||0)-60;scrollTo({top:y,behavior:'smooth'})}document.querySelectorAll('#pgbar button').forEach(b=>b.classList.toggle('on',+b.dataset.jp===p))}
+let EXA=null;function playEx(el){const refs=el.dataset.w.split(' ');if(EXA){EXA.pause();document.querySelectorAll('.exw.pl').forEach(x=>x.classList.remove('pl'))}let i=0;el.classList.add('pl');const nx=()=>{if(i>=refs.length){el.classList.remove('pl');return}const [a,b,c]=refs[i++].split(':').map(Number);const pad=n=>String(n).padStart(3,'0');EXA=new Audio(`https://audio.qurancdn.com/wbw/${pad(a)}_${pad(b)}_${pad(c)}.mp3`);EXA.onended=nx;EXA.onerror=nx;EXA.play().catch(()=>{el.classList.remove('pl');toast('অডিও চালানো যায়নি')})};nx()}
 /* ---------- tajweed rules ---------- */
-function drawRules(){const R=[['#FF7E1E','গুন্নাহ','তাশদীদযুক্ত নূন (نّ) ও মীম (مّ) নাকের বাঁশিতে আওয়াজ নিয়ে প্রায় দুই আলিফ পরিমাণ টেনে পড়তে হয়।','اِنَّ · ثُمَّ'],
- ['#D500B7','ইখফা','নূন সাকিন বা তানবীনের পর ইখফার ১৫টি হরফের কোনো একটি এলে নূনকে নাকে লুকিয়ে হালকা গুন্নাহসহ পড়তে হয়।','مِنْ شَرِّ · اَنْفُسَكُمْ'],
- ['#D500B7','ইখফা শাফাবী (মীম সাকিন)','মীম সাকিনের পর ب এলে মীমকে ঠোঁট আলতো রেখে গুন্নাহসহ পড়তে হয়।','تَرْمِيْهِمْ بِحِجَارَةٍ'],
- ['#169777','ইদগাম (গুন্নাহসহ)','নূন সাকিন বা তানবীনের পর ي ن م و এলে পরের হরফের সাথে মিলিয়ে গুন্নাহসহ পড়তে হয়।','مَنْ يَّقُوْلُ · مِنْ وَّالٍ'],
- ['#169200','ইদগাম (গুন্নাহ ছাড়া)','নূন সাকিন বা তানবীনের পর ل বা ر এলে গুন্নাহ ছাড়া মিলিয়ে পড়তে হয়।','مِنْ رَّبِّهِمْ · هُدًى لِّلْمُتَّقِيْنَ'],
- ['#58B800','ইদগাম শাফাবী (মীম সাকিন)','মীম সাকিনের পর আরেকটি م এলে দুই মীম মিলিয়ে গুন্নাহসহ পড়তে হয়।','لَهُمْ مَّا'],
- ['#26BFFD','ইকলাব','নূন সাকিন বা তানবীনের পর ب এলে নূনকে মীমে বদলে গুন্নাহসহ পড়তে হয়।','مِنْۢ بَعْدِ · سَمِيْعٌۢ بَصِيْرٌ'],
- ['#DD0008','কলকলা','ق ط ب ج د এই পাঁচ হরফে সাকিন থাকলে বা এগুলোতে থামলে ধাক্কা দিয়ে প্রতিধ্বনির মতো পড়তে হয়।','لَمْ يَلِدْ · اَحَدٌ'],
- ['#537FFF','মাদ্দে তবয়ী (২ হরকত)','খাড়া যবর, খাড়া যের, উল্টা পেশ বা মাদের হরফের কারণে স্বাভাবিক এক আলিফ টেনে পড়া।','قَالَ · قِيْلَ · يَقُوْلُ'],
- ['#4050FF','মাদ্দে মুনফাসিল (২/৪/৫)','মাদের হরফের পর আলাদা শব্দে হামযা এলে প্রয়োজনমতো টেনে পড়া যায়।','بِمَآ اُنْزِلَ'],
- ['#2144C1','মাদ্দে মুত্তাসিল (৪/৫)','মাদের হরফের পর একই শব্দে হামযা এলে অবশ্যই টেনে পড়তে হয়।','جَآءَ · السَّمَآءِ'],
- ['#000EBC','মাদ্দে লাযিম (৬)','মাদের পর একই শব্দে স্থায়ী সাকিন বা তাশদীদ এলে তিন আলিফ পরিমাণ টেনে পড়তে হয়।','وَلَا الضَّآلِّيْنَ · الٓمّٓ'],
- ['#9AA5A0','যা উচ্চারিত হয় না','হামযাতুল ওয়াসল, শামসী লাম ও কিছু নীরব হরফ লেখা থাকলেও পড়ার সময় উচ্চারণ হয় না।','وَالشَّمْسِ · قَالُوْا']];
+function drawRules(){const R=[['#FF7E1E','গুন্নাহ','তাশদীদযুক্ত নূন (نّ) ও মীম (مّ) নাকের বাঁশিতে আওয়াজ নিয়ে প্রায় দুই আলিফ পরিমাণ টেনে পড়তে হয়।',[['اِنَّآ','108:1:1'],['ثُمَّ','102:7:1']]],
+ ['#D500B7','ইখফা','নূন সাকিন বা তানবীনের পর ইখফার ১৫টি হরফের কোনো একটি এলে নূনকে নাকে লুকিয়ে হালকা গুন্নাহসহ পড়তে হয়।',[['مِنْ شَرِّ','113:2:1 113:2:2'],['اَنْزَلْنٰهُ','97:1:2']]],
+ ['#D500B7','ইখফা শাফাবী (মীম সাকিন)','মীম সাকিনের পর ب এলে মীমকে ঠোঁট আলতো রেখে গুন্নাহসহ পড়তে হয়।',[['تَرْمِيْهِمْ بِحِجَارَةٍ','105:4:1 105:4:2']]],
+ ['#169777','ইদগাম (গুন্নাহসহ)','নূন সাকিন বা তানবীনের পর ي ن م و এলে পরের হরফের সাথে মিলিয়ে গুন্নাহসহ পড়তে হয়।',[['هُدًى مِّنْ','2:5:3 2:5:4'],['خَيْرًا يَّرَهٗ','99:7:5 99:7:6']]],
+ ['#169200','ইদগাম (গুন্নাহ ছাড়া)','নূন সাকিন বা তানবীনের পর ل বা ر এলে গুন্নাহ ছাড়া মিলিয়ে পড়তে হয়।',[['مِّنْ رَّبِّهِمْ','2:5:4 2:5:5'],['وَيْلٌ لِّكُلِّ','104:1:1 104:1:2']]],
+ ['#58B800','ইদগাম শাফাবী (মীম সাকিন)','মীম সাকিনের পর আরেকটি م এলে দুই মীম মিলিয়ে গুন্নাহসহ পড়তে হয়।',[['عَلَيْهِمْ مُّؤْصَدَةٌ','104:8:2 104:8:3']]],
+ ['#26BFFD','ইকলাব','নূন সাকিন বা তানবীনের পর ب এলে নূনকে মীমে বদলে গুন্নাহসহ পড়তে হয়।',[['مِنْۢ بَعْدِ','98:4:7 98:4:8'],['لَيُنْۢبَذَنَّ','104:4:2']]],
+ ['#DD0008','কলকলা','ق ط ب ج د এই পাঁচ হরফে সাকিন থাকলে বা এগুলোতে থামলে ধাক্কা দিয়ে প্রতিধ্বনির মতো পড়তে হয়।',[['لَمْ يَلِدْ','112:3:1 112:3:2'],['اَحَدٌ','112:1:4']]],
+ ['#537FFF','মাদ্দে তবয়ী (২ হরকত)','খাড়া যবর, খাড়া যের, উল্টা পেশ বা মাদের হরফের কারণে স্বাভাবিক এক আলিফ টেনে পড়া।',[['يَقُوْلُ','89:24:1'],['الْفِيْلِ','105:1:7']]],
+ ['#4050FF','মাদ্দে মুনফাসিল (২/৪/৫)','মাদের হরফের পর আলাদা শব্দে হামযা এলে প্রয়োজনমতো টেনে পড়া যায়।',[['بِمَآ اُنْزِلَ','2:4:3 2:4:4'],['اِنَّآ اَعْطَيْنٰكَ','108:1:1 108:1:2']]],
+ ['#2144C1','মাদ্দে মুত্তাসিল (৪/৫)','মাদের হরফের পর একই শব্দে হামযা এলে অবশ্যই টেনে পড়তে হয়।',[['جَآءَ','110:1:2'],['وَالسَّمَآءِ','86:1:1']]],
+ ['#000EBC','মাদ্দে লাযিম (৬)','মাদের পর একই শব্দে স্থায়ী সাকিন বা তাশদীদ এলে তিন আলিফ পরিমাণ টেনে পড়তে হয়।',[['وَلَا الضَّآلِّيْنَ','1:7:8 1:7:9'],['الٓمّٓ','2:1:1']]],
+ ['#9AA5A0','যা উচ্চারিত হয় না','হামযাতুল ওয়াসল, শামসী লাম ও কিছু নীরব হরফ লেখা থাকলেও পড়ার সময় উচ্চারণ হয় না।',[['وَالشَّمْسِ','91:1:1'],['قَالُوْٓا','2:11:8']]]];
  const W=[['#C62828','م','অবশ্যই থামতে হবে (ওয়াকফে লাযিম)'],['#E65100','ط','থামা উত্তম (ওয়াকফে মুতলাক)'],['#EF8C00','ج','থামা ভালো, মিলিয়েও পড়া যায়'],['#E0A800','∴ ∴','দুই চিহ্নের যেকোনো একটিতে থামুন'],['#9E9D24','س','শ্বাস না ছেড়ে সামান্য থামুন (সাকতা)'],['#7CB342','ز','না থামা উত্তম'],['#43A047','صلى','মিলিয়ে পড়া উত্তম'],['#2E7D32','قلى','থামা উত্তম'],['#1B5E20','لا','থামবেন না (আয়াতের শেষে হলে থামা যায়)'],['#00695C','۝','আয়াতের শেষ, এখানে থামা সুন্নত']];
  $('#vRules').innerHTML=`<h2 style="margin:6px 0 2px">তাজবীদের নিয়ম</h2><p style="color:var(--muted);margin:0 0 8px">⚙ সেটিংস বা নিচের "তাজবীদ" বাটনে রঙ চালু করলে কুরআনের লেখায় এই রঙগুলো দেখাবে।</p>
  <div class="sec">থামার চিহ্ন</div><div class="wq">${W.map(w=>`<div><b style="background:${w[0]}">${w[1]}</b><span>${esc(w[2])}</span></div>`).join('')}</div>
  <div class="sec">তানবীন</div><div class="rule"><p>দুই যবর (ـً), দুই যের (ـٍ) ও দুই পেশ (ـٌ)-কে তানবীন বলে। এটি শব্দের শেষে একটি অতিরিক্ত নূন সাকিনের মতো উচ্চারিত হয়, যা লেখা হয় না।</p></div>
- <div class="sec">রঙের নিয়ম</div>${R.map(r=>`<div class="rule"><h3><i style="background:${r[0]}"></i>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="ex" style="color:${r[0]}">${r[3]}</div></div>`).join('')}
+ <div class="sec">রঙের নিয়ম</div>${R.map(r=>`<div class="rule"><h3><i style="background:${r[0]}"></i>${esc(r[1])}</h3><p>${esc(r[2])}</p><div class="ex" style="color:${r[0]}">${r[3].map(x=>`<span class="exw" data-w="${x[1]}" title="শুনুন">${x[0]}</span>`).join(' · ')}</div><small style="color:var(--muted)">▶ উদাহরণে চাপ দিলে তিলাওয়াত শোনা যাবে</small></div>`).join('')}
  <p class="note">শুদ্ধ উচ্চারণ ও মাখরাজ শিখতে আমাদের শিক্ষকের সাথে ক্লাস করুন।</p>`}
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{let b;
+ if((b=e.target.closest('[data-jp]'))){jumpPage(+b.dataset.jp);return}
+ if((b=e.target.closest('.exw'))){playEx(b);return}
  if((b=e.target.closest('[data-unbm]'))){e.stopPropagation();ls('bm',(ls('bm')||[]).filter(x=>x!==b.dataset.unbm));drawList();return}
  if((b=e.target.closest('[data-go]'))){sfx('soft');go(b.dataset.go);return}
  if((b=e.target.closest('[data-qk]'))){QK=b.dataset.qk;qrow();return}
