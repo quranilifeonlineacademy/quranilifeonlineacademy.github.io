@@ -56,6 +56,22 @@ html[data-ql=dark] .pr,.dk .pr{color:#7FD3A6}
 .card,.card *{overflow-wrap:anywhere;word-break:normal}.ar{overflow-wrap:normal;word-break:normal}
 .scene{display:none;aspect-ratio:4/3;max-height:240px;width:100%;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.55);margin:-4px auto 2px}.scene svg{width:100%;height:100%;display:block}.ar:empty{display:none}.kids .scene{display:block}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.scene .fl{animation:fl 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.scene .fl{animation:none}}
+.scene svg g{transform-box:fill-box;transform-origin:center}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.04)}}
+@keyframes sw{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes dr{0%,100%{transform:translateX(-6px)}50%{transform:translateX(8px)}}
+@keyframes fl2{0%{transform:translateY(6px);opacity:.2}50%{opacity:.9}100%{transform:translateY(-10px);opacity:.2}}
+@keyframes shd{0%,100%{transform:scaleX(1);opacity:.14}50%{transform:scaleX(.86);opacity:.09}}
+.scene .bob{animation:bob 3.2s ease-in-out infinite}.scene .sw{animation:sw 3.6s ease-in-out infinite;transform-origin:50% 90%}.scene .pl{animation:pl 2.6s ease-in-out infinite}.scene .sp{animation:sp 18s linear infinite}.scene .tw{animation:tw 2.2s ease-in-out infinite}.scene .dr{animation:dr 6s ease-in-out infinite}.scene .fl2{animation:fl2 4s ease-in-out infinite}.scene .shd{animation:shd 3.2s ease-in-out infinite}
+.kids .scene{box-shadow:inset 0 -10px 24px rgba(0,0,0,.06),0 10px 22px -12px rgba(0,60,30,.45);transform:perspective(700px) rotateX(5deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.kids .card{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.kids .card:hover{transform:perspective(900px) rotateX(3deg) translateY(-6px);box-shadow:0 22px 30px -14px rgba(0,85,44,.35)}.kids .card:hover .scene{transform:perspective(700px) rotateX(0deg) scale(1.02)}
+.chsc{display:none}.kids .chsc{display:block;aspect-ratio:4/3;border-radius:16px;overflow:hidden;margin:-4px -4px 4px;box-shadow:0 8px 16px -10px rgba(0,60,30,.5)}.kids .chsc svg{width:100%;height:100%;display:block}
+.kids .chp{background:var(--kc)!important;border:2px solid rgba(201,162,39,.4)!important;border-radius:24px;box-shadow:0 8px 0 -2px rgba(0,85,44,.16);transition:transform .35s}.kids .chp:hover{transform:translateY(-5px) rotate(-.6deg)}.kids .chp b,.kids .chp small{color:#1F2A24}.kids .chp .no{background:#0B7A44}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important}}
 .card{cursor:zoom-in}.card .ib,.card .star{cursor:pointer}
 .adb{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}.adb small{font-weight:700;color:var(--muted)}.ref.weak{background:light-dark(#FFF3D6,rgba(224,180,21,.14));color:light-dark(#7A5A00,#F2C832)}
 .fs{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column}.fs[hidden]{display:none}
@@ -130,8 +146,9 @@ html[data-theme=dark]{color-scheme:dark}html[data-theme=light]{color-scheme:ligh
 </div>
 <div class="fs" id="fs" hidden role="dialog" aria-modal="true"><div class="fsbar"><button class="fsx" id="fsX" type="button">✕</button><span class="sp"></span><button class="fsz" id="fsM" type="button" aria-label="A-">A−</button><button class="fsz" id="fsL" type="button" aria-label="A+">A+</button></div><div class="fsb" id="fsb"></div><div class="fsnav"><button id="fsP" type="button"></button><button id="fsN" type="button"></button></div></div>
 <div class="toast" id="toast"></div>
-<script src="duas-mb.js"></script>
-<script src="duas.js"></script>
+<script src="duas-mb.js?v=20261206"></script>
+<script src="duas.js?v=20261206"></script>
+<script src="kids-sc.js?v=20261206"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s);
@@ -142,10 +159,16 @@ const T={bn:{title:'দোয়া ও যিকির',tools:'আমল ও �
 let L=st('lang')||(function(){let s='';try{s=localStorage.getItem('qlLang')||''}catch(e){}if(s)return s==='bn'?'bn':'en';const n=(navigator.languages||[navigator.language||'']).join(',').toLowerCase();if(/\bbn/.test(n))return 'bn';try{if(Intl.DateTimeFormat().resolvedOptions().timeZone==='Asia/Dhaka')return 'bn'}catch(e){}return 'en'})();
 let kids=!!st('kids'),cat=st('cat')||'all',mem=st('mem')||{};
 const OC=window.QL_DUA_CATS,OD=window.QL_DUAS.map((d,i)=>Object.assign({i},d)),MBD=window.QL_MB,MD=MBD?MBD.duas.map((d,i)=>Object.assign({i},d)):[];
-let CATS,D;function data(){if(!kids&&MBD){CATS=MBD.cats;D=MD}else{CATS=OC;D=OD}if(cat!=='all'&&!CATS.some(c=>c.id===cat))cat='all'}
+MD.forEach((d,i)=>d.oi=i);
+const KPAL=['#FFE8C2','#D7F2DF','#DCEBFF','#FFE0EA','#EADFFF','#D4F4F0','#FFF1B8','#FCE2D2','#E3F5CC','#E0E7FF','#FFE5F3','#D9F1FF'];
+const ADLT=/বিবাহ|বিয়ে|স্ত্রী|স্বামী|সহবাস|দাম্পত্য|ঋণ|দেনা|ব্যবসা|শাসক|জালিম|শত্রু|যুদ্ধ|জিহাদ|জানাযা|জানাজা|মাইয়্যেত|মৃতের|কবর|গর্ভ|কাফের|কাফির|কুনুত|হজ্জ|উমরা|কুরবানি|কুরবানী|আকীকা|আকিকা|নবজাতক|মুনাজাতে মাকবুল/;
+let KC=null,MDK=null;function kidsData(){if(MDK)return;KC=MBD.cats.map((c,i)=>Object.assign({},c,{c:KPAL[i%KPAL.length],dc:c.c}));const out=[];KC.forEach(c=>{const g=MD.filter(d=>d.c===c.id).map(d=>Object.assign({cn:c.bn},d));g.sort((a,b)=>((ADLT.test(a.bn+' '+a.mb)?1:0)-(ADLT.test(b.bn+' '+b.mb)?1:0))||((a.ar||'').length-(b.ar||'').length));g.forEach(d=>out.push(d))});out.forEach((d,i)=>d.i=i);if(window.QL_KSC)QL_KSC.assign(out);MDK=out}
+const isMB=()=>MBD&&(D===MD||D===MDK);
+let CATS,D;function data(){if(MBD){if(kids){kidsData();CATS=KC;D=MDK}else{CATS=MBD.cats;D=MD}}else{CATS=OC;D=OD}if(cat!=='all'&&!CATS.some(c=>c.id===cat&&(c.n==null||c.n>0)))cat='all'}
+const KS=d=>window.QL_KSC&&d.km?QL_KSC.scene(d):((window.QL_DUA_SC||{})[d.sc]||'');
 const SU={};const arH=d=>d.su?`<div class="ar sura" lang="ar" data-su="${d.su}">${SU[d.su]?esc(SU[d.su]):'…'}</div><a class="qlink" href="quran.html#${String(d.su).split(':')[0]}">${L==='bn'?'ডিজিটাল কুরআনে পড়ুন ও শুনুন →':'Read & listen in the Digital Qur\'an →'}</a>`:`<div class="ar" lang="ar">${esc(d.ar)}</div>`;
 async function suraFill(){const els=[...document.querySelectorAll('[data-su]')];for(const el of els){const k=el.dataset.su;if(SU[k]===undefined){const [ns,rg]=String(k).split(':');const n=+ns;let a=1,b=999;if(rg){const q=rg.split('-');a=+q[0];b=+(q[1]||q[0])}try{let all=[],p=Math.max(1,Math.ceil(a/50)),tp=1;do{const r=await fetch(`https://api.qurancdn.com/api/qdc/verses/by_chapter/${n}?per_page=50&page=${p}&words=false&fields=text_indopak`).then(r=>r.json());r.verses.forEach(v=>{if(v.verse_number>=a&&v.verse_number<=b)all.push((v.text_indopak||'').trim()+' ﴿'+v.verse_number.toLocaleString('ar-EG')+'﴾')});tp=r.pagination.total_pages;p++}while(p<=tp&&(p-1)*50<b);SU[k]=(!rg&&n!==9&&n!==1?'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ\n':'')+all.join(' ')}catch(e){SU[k]='';el.textContent='';continue}}el.textContent=SU[k]}}
-const mk=d=>(D===MD?'b':'')+d.i;const fzH=d=>d.fz?`<div class="fz"><b>${L==='bn'?'ফজিলত ও প্রেক্ষাপট':'Virtue & context'}</b>${esc(d.fz)}</div>`:'';
+const mk=d=>(d.oi!=null?'b'+d.oi:''+d.i);const fzH=d=>d.fz?`<div class="fz"><b>${L==='bn'?'ফজিলত ও প্রেক্ষাপট':'Virtue & context'}</b>${esc(d.fz)}</div>`:'';
 const ICO={full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18.3 5.5 22l1.7-7.4-5.7-5 7.5-.7z"/></svg>'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1400)}
@@ -155,21 +178,21 @@ function addH(d){const a=d.ad;if(!a)return '';return `<div class="adb"><small>${
 let LIST=[],FI=-1;
 function openFS(i){FI=i;const d=LIST[i];if(!d)return;const t=T[L];const c=CATS.find(x=>x.id===d.c);
  $('#fs').style.setProperty('--kc',c.c);
- $('#fsb').innerHTML=`<div class="fscat"><i style="background:${c.c}"></i>${esc(L==='bn'?c.bn:c.en)} · ${L==='bn'?bnN(i+1)+' / '+bnN(LIST.length):(i+1)+' / '+LIST.length}</div>${kids&&d.sc?`<div class="scene fsc" aria-hidden="true">${window.QL_DUA_SC[d.sc]||''}</div>`:''}<h2>${esc(L==='bn'?d.bn:d.en)}</h2>${arH(d)}<div class="pr">${esc(L==='bn'?d.pb:d.pe)}</div><div class="mn">${esc(L==='bn'?d.mb:d.me)}</div><span class="ref">${esc(L==='bn'?d.rb:d.re)}</span>${fzH(d)}${addH(d)}`;suraFill();
+ $('#fsb').innerHTML=`<div class="fscat"><i style="background:${c.c}"></i>${esc(L==='bn'?c.bn:c.en)} · ${L==='bn'?bnN(i+1)+' / '+bnN(LIST.length):(i+1)+' / '+LIST.length}</div>${kids?`<div class="scene fsc" aria-hidden="true">${KS(d)}</div>`:''}<h2>${esc(L==='bn'?d.bn:d.en)}</h2>${arH(d)}<div class="pr">${esc(L==='bn'?d.pb:d.pe)}</div><div class="mn">${esc(L==='bn'?d.mb:d.me)}</div><span class="ref">${esc(L==='bn'?d.rb:d.re)}</span>${fzH(d)}${addH(d)}`;suraFill();
  $('#fsP').disabled=i<=0;$('#fsN').disabled=i>=LIST.length-1;$('#fsP').textContent='‹ '+t.prev;$('#fsN').textContent=t.next+' ›';$('#fsX').setAttribute('aria-label',t.close);
  const fs=$('#fs');if(fs.hidden){fs.hidden=false;document.body.style.overflow='hidden';try{if(fs.requestFullscreen&&matchMedia('(pointer:coarse)').matches)fs.requestFullscreen().catch(()=>{})}catch(x){}}
  $('#fsb').scrollTop=0}
 function closeFS(){$('#fs').hidden=true;document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(x){}}
 const bnN=n=>String(n).replace(/\d/g,x=>'০১২৩৪৫৬৭৮৯'[x]);
 function card(d){const c=CATS.find(x=>x.id===d.c),t=T[L],m=!!mem[mk(d)];
- return `<article class="card" style="--kc:${c.c}" data-i2="${d.i}"><div class="scene" aria-hidden="true">${(window.QL_DUA_SC||{})[d.sc]||''}</div><h3>${esc(L==='bn'?d.bn:d.en)}</h3><div class="acts"><button class="ib" data-a="copy" title="Copy" type="button">${ICO.copy}</button><button class="ib" data-a="share" title="Share" type="button">${ICO.share}</button><button class="ib" data-a="full" title="${t.full}" aria-label="${t.full}" type="button">${ICO.full}</button></div>
+ return `<article class="card" style="--kc:${c.c}" data-i2="${d.i}">${kids?`<div class="scene" aria-hidden="true">${KS(d)}</div>`:''}<h3>${esc(L==='bn'?d.bn:d.en)}</h3><div class="acts"><button class="ib" data-a="copy" title="Copy" type="button">${ICO.copy}</button><button class="ib" data-a="share" title="Share" type="button">${ICO.share}</button><button class="ib" data-a="full" title="${t.full}" aria-label="${t.full}" type="button">${ICO.full}</button></div>
  ${arH(d)}<div class="pr">${esc(L==='bn'?d.pb:d.pe)}</div><div class="mn">${esc(L==='bn'?d.mb:d.me)}</div><span class="ref">${esc(L==='bn'?d.rb:d.re)}</span>${fzH(d)}${addH(d)}
  <button class="star${m?' on':''}" data-a="star" type="button">${ICO.star}<span>${m?t.done:t.learn}</span></button></article>`}
 function render(){const q=$('#q').value.trim().toLowerCase();
- if(D===MD&&cat==='all'&&!q){LIST=[];const t=T[L];$('#out').innerHTML=`<h2 class="cat">${L==='bn'?'দোয়ার বিষয়সমূহ ('+bnN(CATS.length)+'টি)':'Dua topics ('+CATS.length+')'}</h2><div class="chgrid">${CATS.map(c=>`<button class="card chp${c.n?'':' soon'}" data-ch="${c.id}" type="button" style="--kc:${c.c}"><span class="no">${L==='bn'?bnN(c.no):c.no}</span><b>${esc(L==='bn'?c.bn:c.en)}</b><small>${c.n?(L==='bn'?bnN(c.n)+'টি দোয়া':c.n+' duas'):(L==='bn'?'শীঘ্রই যুক্ত হচ্ছে':'Coming soon')}</small></button>`).join('')}</div>`;const n=MD.filter(d=>mem[mk(d)]).length;$('#pnum').textContent=(L==='bn'?bnN(n):n)+'/'+(L==='bn'?bnN(MD.length):MD.length);$('#pbar').style.width=(MD.length?100*n/MD.length:0)+'%';return}let list=D.filter(d=>(cat==='all'||d.c===cat)&&(!q||[d.bn,d.en,d.mb,d.me,d.pb,d.pe,d.rb,d.re].join(' ').toLowerCase().includes(q)));
+ if(isMB()&&cat==='all'&&!q){LIST=[];const t=T[L];$('#out').innerHTML=`<h2 class="cat">${L==='bn'?'দোয়ার বিষয়সমূহ ('+bnN(CATS.length)+'টি)':'Dua topics ('+CATS.length+')'}</h2><div class="chgrid">${CATS.map(c=>`<button class="card chp${c.n?'':' soon'}" data-ch="${c.id}" type="button" style="--kc:${c.c}">${kids?`<span class="chsc" aria-hidden="true">${KS(D.find(d=>d.c===c.id)||{})}</span>`:''}<span class="no">${L==='bn'?bnN(c.no):c.no}</span><b>${esc(L==='bn'?c.bn:c.en)}</b><small>${c.n?(L==='bn'?bnN(c.n)+'টি দোয়া':c.n+' duas'):(L==='bn'?'শীঘ্রই যুক্ত হচ্ছে':'Coming soon')}</small></button>`).join('')}</div>`;const n=D.filter(d=>mem[mk(d)]).length;$('#pnum').textContent=(L==='bn'?bnN(n):n)+'/'+(L==='bn'?bnN(D.length):D.length);$('#pbar').style.width=(D.length?100*n/D.length:0)+'%';return}let list=D.filter(d=>(cat==='all'||d.c===cat)&&(!q||[d.bn,d.en,d.mb,d.me,d.pb,d.pe,d.rb,d.re].join(' ').toLowerCase().includes(q)));
  const t=T[L];let h='';
  CATS.forEach(c=>{const g=list.filter(d=>d.c===c.id);if(g.length)h+=`<h2 class="cat"><i style="background:${c.c}"></i>${esc(L==='bn'?c.bn:c.en)}</h2><div class="grid">${g.map(card).join('')}</div>`});
- LIST=[];CATS.forEach(c=>list.filter(d=>d.c===c.id).forEach(d=>LIST.push(d)));setTimeout(suraFill,50);$('#out').innerHTML=(D===MD&&cat!=='all'?`<button class="backch" data-back="1" type="button">← ${L==='bn'?'সব বিষয়':'All topics'}</button>`:'')+(h||`<div class="empty">${t.none}</div>`);
+ LIST=[];CATS.forEach(c=>list.filter(d=>d.c===c.id).forEach(d=>LIST.push(d)));setTimeout(suraFill,50);$('#out').innerHTML=(isMB()&&cat!=='all'?`<button class="backch" data-back="1" type="button">← ${L==='bn'?'সব বিষয়':'All topics'}</button>`:'')+(h||`<div class="empty">${t.none}</div>`);
  const kd=D,n=kd.filter(d=>mem[mk(d)]).length;$('#pnum').textContent=(L==='bn'?n.toLocaleString('bn'):n)+'/'+(L==='bn'?kd.length.toLocaleString('bn'):kd.length);$('#pbar').style.width=(100*n/kd.length)+'%'}
 function mode(){data();life();document.body.classList.toggle('kids',kids);$('#mA').setAttribute('aria-pressed',!kids);$('#mK').setAttribute('aria-pressed',kids)}
 function all(){i18n();mode();render()}
