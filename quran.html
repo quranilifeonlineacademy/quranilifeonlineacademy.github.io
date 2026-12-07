@@ -58,13 +58,13 @@ header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:40;box-sh
 .pgs button{border:0;background:var(--paper);color:inherit;border-radius:10px;width:36px;height:34px;cursor:pointer;font-size:15px}
 .pgs span{background:var(--paper);border-radius:10px;padding:3px 12px;font-size:14px}
 .pgs .sp{flex:1;background:none;padding:0}
-.flow{direction:rtl;text-align:justify;text-align-last:right;font-size:var(--ar);line-height:2.3;font-family:var(--af),"QL IndoPak","Noto Naskh Arabic",serif;color:light-dark(#102018,#F3F7F4);padding:0 4px}
+.flow{direction:rtl;text-align:right;text-align-last:auto;word-spacing:.08em;font-size:var(--ar);line-height:2.3;font-family:var(--af),"QL IndoPak","Noto Naskh Arabic",serif;color:light-dark(#102018,#F3F7F4);padding:0 4px}
 .flow .v{cursor:pointer;border-radius:10px;transition:background .15s}
 .flow .v:hover{background:light-dark(rgba(0,112,58,.06),rgba(159,224,188,.08))}
 .v.sel,.v.play{background:light-dark(#E4E8E2,#22342A)!important;box-shadow:0 0 0 4px light-dark(#E4E8E2,#22342A)}
 .v.play{background:light-dark(#FFF4CC,#3A3216)!important;box-shadow:0 0 0 4px light-dark(#FFF4CC,#3A3216)}
 .end{display:inline-grid;place-items:center;min-width:2.1em;height:2.1em;border:2px solid #C9A227;outline:1.5px solid light-dark(#0B7A44,#7FB394);outline-offset:2px;background:radial-gradient(circle at 35% 30%,light-dark(#FFFFFF,#2A4A37),light-dark(#E6F4EC,#16281E));border-radius:50%;font:700 .5em/1 "Hind Siliguri",sans-serif;color:light-dark(#00552C,#E8F5EC);margin:0 .3em;padding:0 .15em;vertical-align:.25em;direction:ltr;box-shadow:0 2px 6px -2px rgba(0,60,30,.35)}
-.nq{font-size:.5em;vertical-align:.1em;margin:0 .08em;color:light-dark(#00552C,#9FE0B8);font-weight:400}
+.nq{font-size:.55em;vertical-align:-.55em;margin:0 -.1em 0 .05em;color:light-dark(#00552C,#9FE0B8);font-weight:400}
 .flow{padding-inline:.45em!important;overflow:visible}
 .rule .ex{text-align:center!important}.rule{text-align:center}.rule p{text-align:left}
 .ay{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0;cursor:pointer}
@@ -251,8 +251,8 @@ function tjProject(h,txt){const P=tjParse(h);const U=[];let cur=null;for(const [
  const W=m+1,D=new Uint16Array((n+1)*W);for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)D[i*W+j]=U[i].n===A[j].n?D[(i+1)*W+j+1]+1:Math.max(D[(i+1)*W+j],D[i*W+j+1]);
  let i=0,j=0;while(i<n&&j<m){if(U[i].n===A[j].n){A[j].k=U[i].k;i++;j++}else if(D[(i+1)*W+j]>=D[i*W+j+1])i++;else j++}
  return cl.map(x=>x.k?`<span class="tj-${x.k}">${esc(x.t)}</span>`:esc(x.t)).join('')}
-function fixIP(s){return String(s||'').replace(/\u0640/g,'').replace(/[\u200B\u200C\u00A0]/g,' ').replace(/ +([\u06E2])/g,'$1').replace(/(^|\s)(\u0648\u064E)\s+(?=[\u0621-\u064A])/g,'$1$2').replace(/  +/g,' ')}
-const NQ=h=>h.replace(/\u0627\u06E8/g,'<span class="nq">\u0646\u0650</span>\u0627');
+function fixIP(s){return String(s||'').replace(/[\u200B\u200C\u00A0]/g,' ').replace(/ +([\u06E2])/g,'$1').replace(/(^|\s)(\u0648\u064E)\s+(?=[\u0621-\u064A])/g,'$1$2').replace(/  +/g,' ')}
+const NQ=h=>h.replace(/\u0627\u06E8/g,'<span class="nq">\u0646\u0650</span>\u0627').replace(/\s?\u06E8/g,' <span class="nq">\u0646\u0650</span>');
 function arOf(v){return NQ(arOf0(v))}
 function arOf0(v){let base=S.script==='uthmani'?v.text_uthmani:fixIP(v.text_indopak);if(S.script!=='uthmani'&&S.font!=='QL IndoPak')base=String(base||'').replace(/\u06E1/g,'\u0652');if(S.tj&&v.text_uthmani_tajweed){try{return S.script==='uthmani'?tjUth(v.text_uthmani_tajweed):tjProject(v.text_uthmani_tajweed,clean(base))}catch(e){}}return esc(clean(base))}
 const trHTML=v=>(v.translations||[]).map(t=>{const lg=Object.keys(LANGS).find(k=>LANGS[k].tr===t.resource_id);const rtl=['ur','fa'].includes(lg);return `<p${rtl?' dir="rtl"':''}>${String(t.text).replace(/<sup[^>]*>.*?<\/sup>/g,'').replace(/<(?!\/?(i|b|em|strong)\b)[^>]+>/g,'')}${S.langs.length>1?`<small>${esc(LANGS[lg]?LANGS[lg].n:'')}</small>`:''}</p>`}).join('');
