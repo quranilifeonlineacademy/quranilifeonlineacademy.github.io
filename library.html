@@ -54,7 +54,7 @@ input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:
 .rd .pages{flex:1;overflow:auto;padding:16px 8px 40px;display:flex;flex-direction:column;align-items:center;gap:14px}
 .pg{position:relative;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:100%}
 .pg canvas,.pg img{display:block;width:100%;height:auto;pointer-events:none}
-.pg .wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.16;color:#00552C;font:700 15px/1 Inter,sans-serif}
+.pg .wm{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.06;color:#00552C;font:600 13px/1 Inter,sans-serif}
 .pg .wm span{position:absolute;white-space:nowrap;transform:rotate(-28deg)}
 .rd .lock{max-width:560px;width:100%;background:#fff;color:#16211b;border-radius:18px;padding:22px;text-align:center}
 .rd .lock p{color:#5e6b63}
@@ -62,6 +62,7 @@ input{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:
 .load{color:#cfe1d6;padding:40px;text-align:center}
 @media print{body *{display:none!important}body::after{content:"এই বই প্রিন্ট করা যাবে না। Qurani Life Online Academy";display:block!important;padding:40px;font-size:20px}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16211B;color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+html,body{overflow-x:clip;max-width:100%}
 </style>
 </head>
 <body>
@@ -107,7 +108,7 @@ const img=(id,w)=>/^https?:/.test(id)?id:'https://lh3.googleusercontent.com/d/'+
 const post=o=>fetch(API,{method:'POST',body:new URLSearchParams(o)}).then(r=>r.json());
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
 let TOK='',ROLE='',ME=null,ITEMS=[],CAT='';
-function pickTok(){const s=st.get('qlStuTok'),m=st.get('qlMemTok');if(s){TOK=s;ROLE='student'}else if(m){TOK=m;ROLE='member'}else{TOK='';ROLE=''}}
+let NOADM=false;function pickTok(){const a=NOADM?'':st.get('qlTok'),s=st.get('qlStuTok'),m=st.get('qlMemTok');if(a){TOK=a;ROLE='admin'}else if(s){TOK=s;ROLE='student'}else if(m){TOK=m;ROLE='member'}else{TOK='';ROLE=''}}
 const STATE={full:['পড়ার অনুমতি আছে',''],preview:['প্রিভিউ',''],pending:['অনুমতির অপেক্ষায়','p'],closed:['অনুমতি দেওয়া হয়নি','c']};
 function card(b){const s=b.state||'preview',pv=(b.preview||[])[0];
  return `<article class="bk"><div class="cov">${pv?`<img src="${esc(img(pv,500))}" alt="" loading="lazy" draggable="false">`:`<div class="ph">﷽<br><small style="font-size:18px">${esc(b.title)}</small></div>`}${TOK?`<span class="st ${STATE[s][1]}">${STATE[s][0]}</span>`:''}</div>
@@ -121,7 +122,7 @@ async function boot(){pickTok();$('#auth').hidden=!!TOK;$('#out').hidden=!TOK;
  if(!API){$('#grid').innerHTML='<div class="empty">এই মুহূর্তে লাইব্রেরি খোলা যাচ্ছে না।</div>';return}
  try{
   if(TOK){const r=await post({action:'libList',token:TOK});
-   if(!r.ok){st.set(ROLE==='student'?'qlStuTok':'qlMemTok',null);return boot()}
+   if(!r.ok){if(ROLE==='admin'){NOADM=true}else st.set(ROLE==='student'?'qlStuTok':'qlMemTok',null);return boot()}
    ME={name:r.name,id:r.id};ITEMS=r.items;$('#who').hidden=false;$('#who').innerHTML=`<b>${esc(r.name)}</b>${esc(r.id)} · ${ROLE==='student'?'শিক্ষার্থী':'সদস্য'}`;
   }else{const d=await fetch(API).then(r=>r.json());ITEMS=(d.library||[]).map(b=>({...b,state:'preview'}));$('#who').hidden=true}
   draw();const q=new URLSearchParams(location.search).get('book');if(q){const b=ITEMS.find(x=>x.id===q);if(b)b.state==='full'?read(b.id):preview(b.id)}
@@ -151,7 +152,7 @@ document.addEventListener('click',async e=>{let b;
 /* reader */
 let ZOOM=1,PDFDOC=null;
 const wmText=()=>ME?`${ME.name} · ${ME.id} · Qurani Life`:'Qurani Life Online Academy · প্রিভিউ';
-function wm(){let h='';for(let y=-10;y<120;y+=18)for(let x=-20;x<110;x+=45)h+=`<span style="left:${x}%;top:${y}%">${esc(wmText())}</span>`;return `<div class="wm">${h}</div>`}
+function wm(){let h='';for(let y=-6;y<120;y+=34)for(let x=-24;x<110;x+=72)h+=`<span style="left:${x}%;top:${y}%">${esc(wmText())}</span>`;return `<div class="wm">${h}</div>`}
 function openRd(t){$('#rdt').textContent=t;$('#pages').innerHTML='<div class="load">লোড হচ্ছে...</div>';$('#rd').hidden=false;document.body.style.overflow='hidden';ZOOM=1}
 function closeRd(){$('#rd').hidden=true;$('#pages').innerHTML='';document.body.style.overflow='';if(PDFDOC){PDFDOC.destroy();PDFDOC=null}}
 $('#rdx').onclick=closeRd;

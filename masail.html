@@ -79,6 +79,7 @@ html[data-theme=dark] .ref{color:#7FD3A6}
 .mfsb .mrows{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper)}
 .mfsnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px;border-top:1px solid var(--line);background:var(--paper)}.mfsnav button{height:46px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px "Hind Siliguri";cursor:pointer}.mfsnav button:disabled{opacity:.4}
 @media(max-width:560px){.shd{padding:12px 14px}.shd b{font-size:18px}.mrow{padding:10px 12px;gap:10px}.fsbtn{padding:0 10px;font-size:14px}}
+html,body{overflow-x:clip;max-width:100%}
 </style>
 <script src="config.js"></script>
 </head>
@@ -93,7 +94,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"]
 const bnN=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 let L=localStorage.getItem('ql_lang')==='en'?'en':'bn';
 const thIcon=()=>{$('#thm').textContent=(window.QL_THEME&&QL_THEME.get()==='dark')?'☀':'☾'};$('#thm').onclick=()=>{if(window.QL_THEME)QL_THEME.toggle();thIcon()};document.addEventListener('qltheme',thIcon);thIcon();
-const T={bn:{title:'জরুরি মাসআলা',h1:'জরুরি <span>মাসআলা-মাসায়েল</span>',sub:'ঈমান, পবিত্রতা, অজু, নামাজ, জানাজা ও যাকাতের প্রয়োজনীয় মাসআলা, সহজ ভাষায়। "নূরানী পদ্ধতিতে কুরআন শিক্ষা" বই থেকে।',dua:'দোয়া',site:'ওয়েবসাইট',foot:'হানাফী মাযহাব অনুযায়ী। বিস্তারিত জানতে বা কোনো প্রশ্ন থাকলে শিক্ষক বা নির্ভরযোগ্য আলেমের সাথে মিলিয়ে নিন।',lg:'ফ = ফরয · ওয়া = ওয়াজিব · সু = সুন্নত · মু = মুস্তাহাব'},
+const T={bn:{title:'জরুরি মাসআলা',h1:'জরুরি <span>মাসআলা-মাসায়েল</span>',sub:'ঈমান, পবিত্রতা, অজু, নামাজ, জানাজা ও যাকাতের প্রয়োজনীয় মাসআলা, সহজ ভাষায়।',dua:'দোয়া',site:'ওয়েবসাইট',foot:'হানাফী মাযহাব অনুযায়ী। বিস্তারিত জানতে বা কোনো প্রশ্ন থাকলে শিক্ষক বা নির্ভরযোগ্য আলেমের সাথে মিলিয়ে নিন।',lg:'ফ = ফরয · ওয়া = ওয়াজিব · সু = সুন্নত · মু = মুস্তাহাব'},
 en:{title:'Essential rulings',h1:'Essential <span>Islamic rulings</span>',sub:'Faith, purity, wudu, salah, janazah and zakat in simple words (content in Bangla).',dua:'Duas',site:'Website',foot:'According to the Hanafi school. For details, confirm with your teacher or a trusted scholar.',lg:'F = fard · W = wajib · S = sunnah · M = mustahab'}};
 const TG={'ফ':'f','ওয়া':'w','সু':'s','মু':'m'},TN={bn:{'ফ':'ফরজ','ওয়া':'ওয়াজিব','সু':'সুন্নত','মু':'মুস্তাহাব'},en:{'ফ':'Fard','ওয়া':'Wajib','সু':'Sunnah','মু':'Mustahab'}};
 const pill=k=>`<span class="tg ${TG[k]}">${TN[L][k]}</span>`;
