@@ -43,7 +43,7 @@ const T=(id,html,attrs)=>{const e=document.createElement(id);if(html!=null)e.inn
 /* trigger button lives in the page header; nothing floats until it is pressed */
 const fab=T('button','✏️',{id:'qmTrig',type:'button',title:'মার্কার / বোর্ড / স্ক্রিনশট'});
 function placeTrig(){const h=document.querySelector('header');if(!h){fab.classList.add('fl');document.body.appendChild(fab);return}
- const btn=h.querySelector('.hb,button,a.btn');const box=btn?btn.parentElement:h;
+ const bs=h.querySelectorAll('.hb,button,a.btn');const btn=bs[bs.length-1];const box=btn?btn.parentElement:h;
  const bg=getComputedStyle(h).backgroundColor;const m=bg.match(/\d+/g);if(m&&(+m[0]+ +m[1]+ +m[2])>600)fab.classList.add('lite');
  box.insertBefore(fab,btn&&btn.parentElement===box?btn:null)}
 const board=T('div',null,{id:'qmBoard',hidden:true});
