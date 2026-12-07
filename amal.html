@@ -146,7 +146,8 @@ html,body{overflow-x:clip;max-width:100%}
   <section class="box c4" id="qibla"><h2><i id="i5"></i><span data-i="qibla">কিবলা কম্পাস</span></h2>
    <div class="qb"><div class="dial"><div class="rose" id="rose"><span>N</span></div><div class="arrow" id="arrow"><svg viewBox="0 0 190 190"><path d="M95 22l14 70H81z" fill="var(--green)"/><rect x="83" y="12" width="24" height="18" rx="3" fill="#14221B"/><rect x="83" y="16" width="24" height="3" fill="#E0B415"/><circle cx="95" cy="95" r="7" fill="var(--gold)"/></svg></div></div>
    <button class="btn" id="qbtn" type="button" data-i="find">কিবলা খুঁজুন</button><div class="small" id="qinfo" data-i="qhelp">লোকেশন অনুমতি দিন। মোবাইল সমতল রেখে ঘোরান।</div></div></section>
-  <section class="box c8" id="names"><h2><i id="i6"></i><span data-i="names">আল্লাহর ৯৯ নাম (আসমাউল হুসনা)</span></h2>
+  <section class="box c12" id="cal"><h2 style="margin:0 0 4px">🗓️ ইসলামিক ক্যালেন্ডার ও গুরুত্বপূর্ণ দিন</h2><p class="calnote">তারিখ উম্মুল কুরা হিসাবে, উপরের হিজরি তারিখ যতটা ঠিক করা আছে সেই অনুযায়ী। বাংলাদেশে চাঁদ দেখার ওপর ১ দিন আগে-পরে হতে পারে।</p><div id="calMonth"></div><h3 class="calh">সামনের গুরুত্বপূর্ণ দিন</h3><div id="calList" class="callist"></div></section>
+<section class="box c8" id="names"><h2><i id="i6"></i><span data-i="names">আল্লাহর ৯৯ নাম (আসমাউল হুসনা)</span></h2>
    <div class="nm-top"><input id="nq" type="search" placeholder="খুঁজুন: রহমান, দয়ালু, The Light..."><span class="small" data-i="nref">তিরমিযি ৩৫০৭-এর তালিকা অনুযায়ী</span></div>
    <div class="nflow" id="nfl" dir="rtl" lang="ar"></div><div class="ndet" id="ndet"></div></section>
  </div>
@@ -245,10 +246,38 @@ all();
 })();
 </script>
 <script>
-(function(){const G={tracker:['tracker','tasbih'],tasbih:['tracker','tasbih'],names:['names','qibla'],qibla:['names','qibla']};
+(function(){const G={tracker:['tracker','tasbih'],tasbih:['tracker','tasbih'],names:['names','qibla','cal'],qibla:['names','qibla','cal'],cal:['names','qibla','cal']};
 function f(){const h=location.hash.slice(1),g=G[h],b=document.querySelector('.bento');if(!b)return;[...b.children].forEach(e=>{e.style.display=g&&!g.includes(e.id)?'none':''});let k=document.getElementById('allT');if(g){if(!k){k=document.createElement('a');k.id='allT';k.href='amal.html';k.className='alltools';k.textContent=(document.documentElement.lang==='en'?'See all amal & tools →':'সব আমল ও টুলস দেখুন →');k.onclick=e=>{e.preventDefault();history.replaceState(null,'','amal.html');f()};b.after(k)}}else if(k)k.remove()}
 f();})();
 </script>
 <style>.alltools{display:block;width:max-content;margin:18px auto 0;padding:12px 22px;border-radius:999px;background:#00703A;color:#fff;font-weight:700;text-decoration:none}</style>
+<script>
+(function(){const HM=['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমযান','শাওয়াল','যিলকদ','যিলহজ্জ'];
+const BM=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];const BD=['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'];
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const EV=[[1,1,'ইসলামি নববর্ষ','হিজরি নতুন বছরের শুরু'],[1,9,'তাসুআ','আশুরার আগের দিন, রোযা রাখা মুস্তাহাব'],[1,10,'আশুরা','রোযা রাখা সুন্নাত; বিগত এক বছরের গুনাহ মাফের আশা (সহীহ মুসলিম)'],[7,27,'শবে মেরাজ (প্রচলিত তারিখ)','২৭ রজবের রাত'],[8,15,'শবে বরাত','১৪ শাবানের দিবাগত রাত; ১৫ শাবানের রোযা'],[9,1,'রমযান শুরু','রোযার মাস, কুরআন নাযিলের মাস'],[9,21,'শেষ দশকের বেজোড় রাত শুরু','লাইলাতুল কদর অন্বেষণ (২১, ২৩, ২৫, ২৭, ২৯ রাত)'],[9,27,'২৭ রমযানের রাত','লাইলাতুল কদরের সম্ভাব্য রাত'],[10,1,'ঈদুল ফিতর','ঈদের নামায ও সাদাকাতুল ফিতর'],[10,2,'শাওয়ালের ৬ রোযা শুরু','পুরো বছর রোযার সওয়াব (সহীহ মুসলিম)'],[12,1,'যিলহজ্জের প্রথম ১০ দিন','বছরের শ্রেষ্ঠ দিন; বেশি বেশি যিকির ও নেক আমল'],[12,9,'আরাফার দিন','রোযা রাখা সুন্নাত; তাকবীরে তাশরীক শুরু (ফজর থেকে)'],[12,10,'ঈদুল আযহা','ঈদের নামায ও কুরবানি'],[12,13,'তাকবীরে তাশরীক শেষ','১৩ যিলহজ্জ আসর পর্যন্ত']];
+const fmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+function H(d){const adj=(typeof hAdj!=='undefined'?+hAdj||0:0);const p=fmt.formatToParts(new Date(d.getTime()+adj*864e5));const g=t=>+(p.find(x=>x.type===t)||{}).value;return {d:g('day'),m:g('month'),y:g('year')}}
+function draw(){const t0=new Date();t0.setHours(12,0,0,0);const h0=H(t0);
+ // month grid
+ let start=new Date(t0);start.setDate(start.getDate()-(h0.d-1));let g=`<div class="calmh"><b>${HM[h0.m-1]} ${bn(h0.y)} হিজরি</b></div><div class="calgrid">`+BD.map(x=>`<span class="cw">${x}</span>`).join('');
+ for(let i=0;i<start.getDay();i++)g+='<span></span>';
+ for(let i=0;i<30;i++){const d=new Date(start);d.setDate(start.getDate()+i);const h=H(d);if(h.m!==h0.m)break;const ev=EV.find(e=>e[0]===h.m&&e[1]===h.d);const bid=h.d>=13&&h.d<=15;const today=d.toDateString()===t0.toDateString();
+  g+=`<span class="cd${today?' td':''}${ev?' ev':''}${bid?' bid':''}" title="${ev?ev[2]:bid?'আইয়ামে বীয':''}"><b>${bn(h.d)}</b><small>${bn(d.getDate())} ${BM[d.getMonth()].slice(0,3)}</small></span>`}
+ g+='</div><p class="calleg"><span class="lg ev"></span> গুরুত্বপূর্ণ দিন <span class="lg bid"></span> আইয়ামে বীয (১৩, ১৪, ১৫ তারিখের রোযা) <span class="lg td"></span> আজ</p>';
+ document.getElementById('calMonth').innerHTML=g;
+ // upcoming list
+ const out=[];for(let i=0;i<400&&out.length<10;i++){const d=new Date(t0);d.setDate(t0.getDate()+i);const h=H(d);EV.forEach(e=>{if(e[0]===h.m&&e[1]===h.d)out.push([d,h,e,i])})}
+ document.getElementById('calList').innerHTML=out.map(([d,h,e,i])=>`<div class="ci"><div class="cdt"><b>${bn(h.d)}</b><small>${HM[h.m-1]}</small></div><div class="ctx"><b>${e[2]}</b><small>${e[3]}</small><em>${BD[d.getDay()]}বার, ${bn(d.getDate())} ${BM[d.getMonth()]} ${bn(d.getFullYear())}</em></div><span class="cleft">${i===0?'আজ':i===1?'আগামীকাল':bn(i)+' দিন বাকি'}</span></div>`).join('')}
+draw();['hm','hp'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>setTimeout(draw,50))})})();
+</script>
+<style>.c12{grid-column:1/-1}.calnote{color:var(--muted);font-size:13px;margin:0 0 12px}.calmh{text-align:center;font-size:18px;margin:6px 0 10px;color:var(--deep,#00552C)}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:640px;margin:0 auto}.calgrid .cw{text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.calgrid .cd{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 2px;border-radius:12px;border:1px solid var(--line);background:var(--paper);min-height:50px}.calgrid .cd b{font-size:17px}.calgrid .cd small{font-size:10px;color:var(--muted)}
+.calgrid .ev{background:#FFF3C4;border-color:#E0B415}.calgrid .bid{background:#E3F4EA;border-color:#7BC59A}.calgrid .td{outline:2.5px solid #00703A;outline-offset:1px}
+.calleg{text-align:center;font-size:12px;color:var(--muted);margin:10px 0 0}.calleg .lg{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin:0 3px 0 10px}.lg.ev{background:#FFF3C4;border:1px solid #E0B415}.lg.bid{background:#E3F4EA;border:1px solid #7BC59A}.lg.td{border:2px solid #00703A}
+.calh{margin:18px 0 8px}.callist{display:grid;gap:8px}.ci{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.cdt{min-width:62px;text-align:center;background:linear-gradient(160deg,#00703A,#00552C);color:#fff;border-radius:12px;padding:6px 4px}.cdt b{display:block;font-size:20px;line-height:1.1}.cdt small{font-size:11px}
+.ctx{flex:1;display:flex;flex-direction:column}.ctx small{color:var(--muted);font-size:12.5px}.ctx em{font-style:normal;font-size:12px;color:var(--deep,#00552C);font-weight:600}.cleft{font-size:12px;font-weight:700;color:#8A6A00;background:#FFF3C4;border-radius:999px;padding:4px 10px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.calgrid .ev{background:#3a3210}.calgrid .bid{background:#173126}}</style>
 </body>
 </html>
