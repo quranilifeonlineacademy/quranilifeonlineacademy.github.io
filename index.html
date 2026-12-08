@@ -756,6 +756,15 @@ details.sent{width:100%;max-width:460px;text-align:left}details.sent summary{cur
 #slotCustom{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px;font-weight:600}#slotCustom[hidden]{display:none}
 #slotCustom input,#slotCustom select{min-height:42px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:inherit;font:600 15px var(--body);padding:0 10px}
 html,body{overflow-x:clip;max-width:100%}
+   /* ডেস্কটপে মেনু লিংক হেডারে সরাসরি দেখানো */
+@media(min-width:1200px) and (max-width:1360px){
+.bar .wrap{max-width:100%;padding:8px 14px;gap:8px}
+.nav:not(.open){display:flex!important;position:static;flex-direction:row;flex-wrap:nowrap;padding:0;background:none;gap:0}
+.nav:not(.open) a{padding:7px 6px;font-size:13px;white-space:nowrap}
+.nav:not(.open) a.navstu{display:none!important}
+.tool.lang>svg{display:none}
+.lang{margin-left:0}
+}
 </style>
 </head>
 <body>
