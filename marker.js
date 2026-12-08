@@ -1,4 +1,4 @@
-/* Qurani Life · on-page marker, whiteboard & blackboard (v3) */
+/* Qurani Life · on-page marker, whiteboard & blackboard (v4 side-bar) */
 (function(){
 if(window.QL_MARK)return;
 const css=`
@@ -12,23 +12,39 @@ const css=`
 #qmBoard{position:fixed;inset:0;z-index:2147482980}
 #qmBoard.w{background:#FDFDF8;background-image:linear-gradient(rgba(0,85,44,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,85,44,.06) 1px,transparent 1px);background-size:32px 32px}
 #qmBoard.b{background:#1E3A2B;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:6px 6px;box-shadow:inset 0 0 0 14px #6B4A2B,inset 0 0 0 18px #4a3320}
-#qmBar{position:fixed;z-index:2147483001;background:rgba(255,255,255,.98);border:1px solid #DCE8E0;border-radius:18px;padding:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);font:600 12px "Hind Siliguri",sans-serif;color:#14221B;user-select:none;-webkit-user-select:none}
-#qmBar .hd{display:flex;align-items:center;gap:4px;margin-bottom:5px}
-#qmBar .drag{flex:1;min-width:26px;height:34px;border-radius:10px;background:repeating-linear-gradient(90deg,#c9d6cd 0 2px,transparent 2px 6px) center/22px 14px no-repeat,#F1F6F2;cursor:grab;touch-action:none}
+#qmBar{position:fixed;z-index:2147483001;display:flex;flex-direction:column;align-items:center;gap:4px;width:46px;box-sizing:border-box;padding:4px 5px 6px;background:rgba(30,31,32,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 10px 28px -12px rgba(0,0,0,.55);font:600 12px "Hind Siliguri",sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+#qmBar .drag{flex:none;width:32px;height:14px;display:grid;place-items:center;cursor:grab;touch-action:none}
+#qmBar .drag:before{content:"";width:26px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}
 #qmBar .drag:active{cursor:grabbing}
-#qmBar button{border:0;background:#F1F6F2;color:#14221B;width:36px;height:36px;border-radius:10px;font:inherit;font-size:17px;cursor:pointer;display:grid;place-items:center;padding:0}
-#qmBar button.on{background:#00703A;color:#fff}
-#qmBar .g{display:grid;grid-template-columns:repeat(5,36px);gap:4px}
-#qmBar .cols{display:flex;gap:6px;justify-content:space-between;padding:7px 3px}
-#qmBar .col{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #c9d6cd}
-#qmBar .col.on{box-shadow:0 0 0 2.5px #00703A}
-#qmBar .wr{display:flex;align-items:center;gap:6px;padding:0 3px 6px}
-#qmBar input[type=range]{flex:1;min-width:60px;accent-color:#00703A}
-#qmBar .sep{width:1px;align-self:stretch;background:#DCE8E0;margin:2px}
-#qmBar.dk{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
-#qmBar.dk .hd,#qmBar.dk .g,#qmBar.dk .cols,#qmBar.dk .wr{display:flex;margin:0;padding:0 2px;gap:4px;align-items:center}
-#qmBar.dk .drag{flex:none;width:26px}
-#qmBar.dk input[type=range]{width:90px;flex:none}
+#qmBar button,#qmFly button{position:relative;flex:none;border:0;background:rgba(255,255,255,.12);color:#fff;width:34px;height:34px;border-radius:50%;font:inherit;font-size:16px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+#qmBar button:hover,#qmFly button:hover{background:rgba(255,255,255,.26)}
+#qmBar button.on,#qmFly button.on{background:#00A65A;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+#qmBar button.grp::after{content:"";position:absolute;right:4px;bottom:4px;border:2.5px solid transparent;border-right-color:#fff;border-bottom-color:#fff;opacity:.7}
+#qmBar .sep{width:24px;height:1px;flex:none;background:rgba(255,255,255,.2)}
+#qmBar .cur{display:block;border-radius:50%;border:2px solid #fff}
+#qmBar.c{width:40px;padding:3px 3px 5px;gap:3px}
+#qmBar.c button{width:31px;height:31px;font-size:15px}
+#qmBar.p{display:grid;grid-template-columns:repeat(5,31px);width:auto;gap:5px;padding:2px 8px 8px;border-radius:20px}
+#qmBar.p .drag{grid-column:1/-1;justify-self:center}
+#qmBar.p .sep{display:none}
+#qmBar.p button{width:31px;height:31px;font-size:15px}
+#qmFly{position:fixed;z-index:2147483004;display:flex;flex-direction:column;gap:8px;padding:9px;background:rgba(30,31,32,.97);border-radius:18px;box-shadow:0 14px 34px -14px rgba(0,0,0,.6);font:600 12px "Hind Siliguri",sans-serif;color:#fff;max-width:calc(100vw - 16px);box-sizing:border-box}
+#qmFly .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#qmFly .col{width:28px;height:28px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+#qmFly .col.on{box-shadow:0 0 0 2px #1e1f20,0 0 0 4px #fff}
+#qmFly .rb{width:30px;height:30px;border-radius:50%;background:conic-gradient(#2F80ED,#8E2DE2,#F2994A,#F2C94C,#56CC9D,#2F80ED);display:grid;place-items:center}
+#qmFly .rb i{width:16px;height:16px;border-radius:50%;border:2px solid #1e1f20;display:block}
+#qmFly .ok{background:transparent;font-size:20px}
+#qmFly .grid{display:grid;gap:0;grid-template-columns:repeat(10,1fr);border-radius:10px;overflow:hidden;width:min(260px,calc(100vw - 34px))}
+#qmFly .grid b{height:26px;width:100%;margin:0;cursor:pointer;display:block}
+#qmFly .grid b.on{box-shadow:inset 0 0 0 2px #fff}
+#qmFly .tp{position:relative;height:30px;display:flex;align-items:center}
+#qmFly .tp:before{content:"";position:absolute;left:0;right:0;top:3px;bottom:3px;background:#3a3b3d;clip-path:polygon(0 44%,100% 0,100% 100%,0 56%);border-radius:0 12px 12px 0}
+#qmFly .tp input{position:relative;width:100%;margin:0;-webkit-appearance:none;appearance:none;background:transparent;height:30px}
+#qmFly .tp input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+#qmFly .tp input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}
+#qmFly .tp input::-webkit-slider-runnable-track,#qmFly .tp input::-moz-range-track{background:transparent}
+#qmFly[hidden]{display:none}
 #qmDot{position:fixed;z-index:2147483001;width:50px;height:50px;border-radius:50%;border:0;background:linear-gradient(150deg,#00703A,#00552C);color:#fff;font-size:22px;box-shadow:0 10px 24px -8px rgba(0,60,30,.7);cursor:pointer;touch-action:none;display:grid;place-items:center}
 #qmShot{position:fixed;z-index:2147483004;background:#fff;border:1px solid #DCE8E0;border-radius:16px;padding:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:4px;font:600 14px "Hind Siliguri",sans-serif;max-width:92vw}
 #qmShot button{border:0;background:#F1F6F2;border-radius:12px;padding:10px 14px;text-align:left;font:inherit;cursor:pointer;color:#14221B}
@@ -49,15 +65,18 @@ function placeTrig(){const h=document.querySelector('header');if(!h){fab.classLi
 const board=T('div',null,{id:'qmBoard',hidden:true});
 const cv=T('canvas',null,{id:'qmCv',hidden:true});
 const bar=T('div',null,{id:'qmBar',hidden:true});
+const fly=T('div',null,{id:'qmFly',hidden:true});
 const dot=T('button','✏️',{id:'qmDot',type:'button',hidden:true,title:'টুলস খুলুন'});
 const canScreen=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
 const menu=T('div',`<button type="button" data-s="area">✂️ নির্দিষ্ট জায়গা</button><button type="button" data-s="view">🖥️ যতটুকু স্ক্রিনে দেখা যাচ্ছে</button><button type="button" data-s="full">📄 পুরো পেজ (উপর থেকে নিচ)</button><button type="button" data-s="screen" ${canScreen?'':'disabled'}>💻 পুরো কম্পিউটার স্ক্রিন (টাস্কবার, ট্যাবসহ)${canScreen?'':' · শুধু কম্পিউটারে'}</button>`,{id:'qmShot',hidden:true});
 const tip=T('div','',{className:'qmTip'});
-document.body.append(board,cv,bar,dot,menu,tip);
+document.body.append(board,cv,bar,fly,dot,menu,tip);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placeTrig);else placeTrig();
 const ctx=cv.getContext('2d');
-const COLS=['#E53935','#FFB300','#1E88E5','#00A65A','#8E24AA','#111111','#FFFFFF'];
-const S={tool:'pen',col:COLS[0],w:4,board:'',mini:false};const DK=()=>innerWidth>=760;
+const COLS=['#FFFFFF','#111111','#E25544','#F4C343','#66AC5B','#4EA6EC','#8C6CF2'];
+const GRID=(()=>{const a=[],L=[16,30,46,60,76,90],H=[355,18,40,110,178,212,240,270,322];L.forEach((l,r)=>{a.push(`hsl(0,0%,${[0,16,36,64,85,100][r]}%)`);H.forEach(h=>a.push(`hsl(${h},${l>80?90:82}%,${l}%)`))});return a})();
+const S={tool:'pen',col:COLS[2],grid:false,w:4,board:'',mini:false,fly:null,flyW:false,last:{pen:'pen',shape:'rect'}};const PH=()=>!DK(),CP=()=>PH()||innerHeight<700;
+const GRP=()=>CP()?{pen:['pen','hl','erase'],shape:['line','arrow','rect','circ','text']}:{shape:['line','arrow','rect','circ']};const DK=()=>innerWidth>=760;
 let ops=[],redo=[],cur=null,DPR=1;
 const TOOLS=[['hand','✋','সরান / স্ক্রল'],['pen','✏️','কলম'],['hl','🖍️','হাইলাইটার'],['line','／','সোজা দাগ'],['arrow','➜','তীর'],['rect','▭','চারকোনা'],['circ','◯','বৃত্ত'],['text','T','লেখা'],['erase','🧽','মুছুন']];
 /* cursors drawn for each tool */
@@ -67,26 +86,41 @@ function cursor(){const c=S.col;const m={
  hl:svgCur(`<svg xmlns='http://www.w3.org/2000/svg' width='30' height='30'><rect x='10' y='2' width='10' height='18' rx='2' fill='${c}' stroke='#222' stroke-width='1.5' transform='rotate(35 15 11)'/><path d='M4 27l4-8 6 4z' fill='${c}' stroke='#222'/></svg>`,4,27,'crosshair'),
  erase:svgCur(`<svg xmlns='http://www.w3.org/2000/svg' width='${S.w*4+4}' height='${S.w*4+4}'><circle cx='${S.w*2+2}' cy='${S.w*2+2}' r='${S.w*2}' fill='rgba(255,255,255,.6)' stroke='#222' stroke-width='1.5'/></svg>`,S.w*2+2,S.w*2+2,'cell'),
  text:'text',hand:'grab'};cv.style.cursor=m[S.tool]||'crosshair'}
-function ui(){const B=(a,i,t,on)=>`<button type="button" ${a} title="${t}" aria-label="${t}" class="${on?'on':''}">${i}</button>`;
- const hd=`<div class="hd"><span class="drag" title="ধরে টেনে সরান"></span>${B('data-a="undo"','↶','আগের ধাপে যান')}${B('data-a="redo"','↷','পরের ধাপে যান')}${B('data-a="min"','▾','ছোট করুন')}${B('data-a="close"','✕','মার্কার বন্ধ')}</div>`;
- const tools=`<div class="g">${TOOLS.map(([k,i,t])=>B(`data-t="${k}"`,i,t,S.tool===k)).join('')}${B('data-a="clear"','🗑️','সব মুছুন')}</div>`;
- const cols=`<div class="cols">${COLS.map(c=>`<button type="button" class="col ${S.col===c?'on':''}" data-c="${c}" style="background:${c}" title="রং" aria-label="রং"></button>`).join('')}</div>`;
- const wr=`<div class="wr"><span>মোটা</span><input type="range" min="2" max="24" value="${S.w}" id="qmW"></div>`;
- const act=`<div class="g">${B('data-a="wb"','⬜','হোয়াইট বোর্ড',S.board==='w')}${B('data-a="bb"','⬛','ব্ল্যাক বোর্ড',S.board==='b')}${B('data-a="shot"','📸','স্ক্রিনশট')}</div>`;
- const dk=DK();bar.classList.toggle('dk',dk);
- bar.innerHTML=dk?hd+'<span class="sep"></span>'+tools+'<span class="sep"></span>'+cols+'<span class="sep"></span>'+wr+'<span class="sep"></span>'+act:hd+tools+cols+wr+act;
- bar.querySelector('#qmW').oninput=e=>{S.w=+e.target.value;cursor()};
- bar.hidden=cv.hidden||S.mini;dot.hidden=cv.hidden||!S.mini;dot.textContent=(TOOLS.find(t=>t[0]===S.tool)||[,'✏️'])[1];
- requestAnimationFrame(()=>{place(bar,'b');place(dot,'d')})}
+const ic=k=>(TOOLS.find(t=>t[0]===k)||[])[1],tt=k=>(TOOLS.find(t=>t[0]===k)||[])[2];
+const B=(a,i,t,on,cl)=>`<button type="button" ${a} title="${t}" aria-label="${t}" class="${on?'on':''} ${cl||''}">${i}</button>`;
+function ui(){const C=CP(),G=GRP();
+ const grp=(g,t)=>{const k=G[g].includes(S.tool)?S.tool:(G[g].includes(S.last[g])?S.last[g]:G[g][0]);return B(`data-g="${g}"`,ic(k),t,G[g].includes(S.tool),'grp')};
+ const T1=k=>B(`data-t="${k}"`,ic(k),tt(k),S.tool===k);
+ const d=Math.min(20,6+S.w);const colB=B('data-g="col"',`<i class="cur" style="background:${S.col};width:${d}px;height:${d}px"></i>`,'রং ও মোটা / চিকন',S.fly==='col','grp');
+ let h=`<span class="drag" title="ধরে টেনে সরান"></span>${B('data-a="undo"','↶','আগের ধাপে যান')}${B('data-a="redo"','↷','পরের ধাপে যান')}<span class="sep"></span>`;
+ const bd=B('data-g="board"',S.board==='b'?'🟩':'⬜','হোয়াইট / ব্ল্যাক বোর্ড',!!S.board,'grp'),UR=B('data-a="undo"','↶','আগের ধাপে যান')+B('data-a="redo"','↷','পরের ধাপে যান'),MC=B('data-a="min"','▾','ছোট করুন')+B('data-a="close"','✕','মার্কার বন্ধ');
+ if(PH()){bar.innerHTML='<span class="drag" title="ধরে টেনে সরান"></span>'+grp('pen','কলম / হাইলাইটার / মুছুন')+grp('shape','দাগ / তীর / চারকোনা / বৃত্ত / লেখা')+colB+T1('hand')+bd+B('data-a="shot"','📸','স্ক্রিনশট')+UR+MC;bar.className='p'}else{
+ if(C)h+=grp('pen','কলম / হাইলাইটার / মুছুন')+grp('shape','দাগ / তীর / চারকোনা / বৃত্ত / লেখা')+colB+T1('hand')+bd+B('data-a="shot"','📸','স্ক্রিনশট');
+ else h+=T1('hand')+T1('pen')+T1('hl')+T1('erase')+grp('shape','দাগ / তীর / চারকোনা / বৃত্ত')+T1('text')+colB+'<span class="sep"></span>'+B('data-a="wb"','⬜','হোয়াইট বোর্ড',S.board==='w')+B('data-a="bb"','🟩','ব্ল্যাক বোর্ড',S.board==='b')+B('data-a="shot"','📸','স্ক্রিনশট')+B('data-a="clear"','🗑️','সব মুছুন');
+ h+='<span class="sep"></span>'+B('data-a="min"','▾','ছোট করুন')+B('data-a="close"','✕','মার্কার বন্ধ');
+ bar.innerHTML=h;bar.className=C?'c':''}
+ bar.hidden=cv.hidden||S.mini;dot.hidden=cv.hidden||!S.mini;dot.textContent=ic(S.tool)||'✏️';
+ requestAnimationFrame(()=>{place(bar,'b');place(dot,'d');flyR()})}
+/* small pop-out beside the bar: colours then thickness, grouped tools, boards */
+function beside(el,anchor){const r=bar.getBoundingClientRect(),a=(anchor||bar).getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;
+ if(bar.classList.contains('p')){el.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';el.style.top=(r.top>h+14?r.top-h-8:Math.min(innerHeight-h-6,r.bottom+8))+'px';return}
+ let x=r.left+r.width/2>innerWidth/2?r.left-w-8:r.right+8;x=Math.max(6,Math.min(innerWidth-w-6,x));el.style.left=x+'px';el.style.top=Math.max(6,Math.min(innerHeight-h-6,a.top-6))+'px'}
+function flyR(){const g=S.fly;if(!g||bar.hidden){fly.hidden=true;return}let h='';
+ if(g==='col'){h=`<div class="row">${COLS.map(c=>`<button type="button" class="col ${S.col===c?'on':''}" data-c="${c}" style="background:${c}" title="রং" aria-label="রং"></button>`).join('')}<button type="button" class="rb ${S.grid?'on':''}" data-a="grid" title="আরও রং" aria-label="আরও রং"><i style="background:${S.col}"></i></button><button type="button" class="ok" data-a="ok" title="ঠিক আছে" aria-label="ঠিক আছে">✓</button></div>`;
+  if(S.grid)h+=`<div class="grid">${GRID.map(c=>`<b data-c="${c}" style="background:${c}" class="${S.col===c?'on':''}"></b>`).join('')}</div>`;
+  if(S.flyW)h+=`<div class="tp" title="মোটা / চিকন"><input type="range" min="2" max="24" value="${S.w}" aria-label="মোটা / চিকন"></div>`}
+ else if(g==='board')h=`<div class="row">${B('data-a="wb"','⬜','হোয়াইট বোর্ড',S.board==='w')}${B('data-a="bb"','⬛','ব্ল্যাক বোর্ড',S.board==='b')}</div>`;
+ else{const L=GRP()[g]||[];h=`<div class="row">${L.map(k=>B(`data-t="${k}"`,ic(k),tt(k),S.tool===k)).join('')}${g==='pen'?B('data-a="clear"','🗑️','সব মুছুন'):''}</div>`}
+ fly.innerHTML=h;fly.hidden=false;const rg=fly.querySelector('.tp input');if(rg)rg.oninput=e=>{S.w=+e.target.value;cursor();const c=bar.querySelector('.cur');if(c){const d=Math.min(20,6+S.w);c.style.width=c.style.height=d+'px'}};beside(fly,bar.querySelector(`[data-g="${g}"]`))}
 /* draggable panel and mini button; position remembered per device size */
-const PK=k=>'qm_pos_'+k+(DK()?'_d':'_m');
+const PK=k=>'qm2_pos_'+k+(DK()?'_d':'_m');
 function place(el,k){if(el.hidden)return;let p=null;try{p=JSON.parse(localStorage.getItem(PK(k)))}catch(x){}
- const w=el.offsetWidth,h=el.offsetHeight;if(!p)p=k==='b'?(DK()?{x:(innerWidth-w)/2,y:innerHeight-h-18}:{x:innerWidth-w-10,y:innerHeight-h-90}):{x:innerWidth-62,y:innerHeight-150};
+ const w=el.offsetWidth,h=el.offsetHeight;if(!p)p=k==='b'?{x:innerWidth-w-6,y:PH()?innerHeight-h-80:(innerHeight-h)/2}:{x:innerWidth-62,y:innerHeight-150};
  p.x=Math.max(4,Math.min(innerWidth-w-4,p.x));p.y=Math.max(4,Math.min(innerHeight-h-4,p.y));el.style.left=p.x+'px';el.style.top=p.y+'px'}
 function drag(el,k,handle,onTap){let d=null;handle.addEventListener('pointerdown',e=>{if(handle===bar&&e.target.closest('button,input'))return;d={sx:e.clientX,sy:e.clientY,x:el.offsetLeft,y:el.offsetTop,m:false};try{handle.setPointerCapture(e.pointerId)}catch(x){}});
- handle.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(Math.abs(dx)+Math.abs(dy)>5)d.m=true;if(!d.m)return;e.preventDefault();
+ handle.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(Math.abs(dx)+Math.abs(dy)>5)d.m=true;if(!d.m)return;e.preventDefault();if(S.fly||!menu.hidden){S.fly=null;fly.hidden=true;menu.hidden=true}
   const x=Math.max(4,Math.min(innerWidth-el.offsetWidth-4,d.x+dx)),y=Math.max(4,Math.min(innerHeight-el.offsetHeight-4,d.y+dy));el.style.left=x+'px';el.style.top=y+'px'});
- const end=()=>{if(!d)return;if(d.m){try{localStorage.setItem(PK(k),JSON.stringify({x:el.offsetLeft,y:el.offsetTop}))}catch(x){}}else if(onTap)onTap();d=null};
+ const end=()=>{if(!d)return;if(d.m){if(el===bar){const w=el.offsetWidth;el.style.left=(el.offsetLeft+w/2<innerWidth/2?6:innerWidth-w-6)+'px'}try{localStorage.setItem(PK(k),JSON.stringify({x:el.offsetLeft,y:el.offsetTop}))}catch(x){}}else if(onTap)onTap();d=null};
  handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',()=>{d=null})}
 drag(bar,'b',bar);drag(dot,'d',dot,()=>{S.mini=false;ui()});
 /* page coordinates: marks stay with the text while scrolling; on a board they stay on screen */
@@ -107,7 +141,7 @@ addEventListener('scroll',()=>{if(!cv.hidden&&!S.board)draw()},{passive:true});
 const pt=e=>[e.clientX+ox(),e.clientY+oy()];
 /* touch: one finger draws, two fingers scroll */
 const TP=new Map();let pan=null;
-cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(S.fly){S.fly=null;fly.hidden=true;ui()}menu.hidden=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}
  if(e.pointerType==='touch'){TP.set(e.pointerId,[e.clientX,e.clientY]);if(TP.size>=2){cur=null;draw();pan=avg();return}}
  if(S.tool==='text'){addText(e.clientX,e.clientY);return}
  const col=S.board==='b'&&S.col==='#111111'?'#FFFFFF':S.col;cur={t:S.tool,col,w:S.w,p:[pt(e)],b:S.board};draw()});
@@ -123,7 +157,7 @@ function addText(x,y){const t=T('div','',{id:'qmTxt',contentEditable:true});t.st
 /* screenshots: area, visible screen, whole page — only the page, never the browser or taskbar */
 function lib(){return window.htmlToImage?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';s.onload=ok;s.onerror=()=>no(new Error('লাইব্রেরি লোড হয়নি'));document.head.appendChild(s)})}
 function save(c){c.toBlob(bl=>{const u=URL.createObjectURL(bl);const a=document.createElement('a');a.download='qurani-life-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.png';a.href=u;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say('স্ক্রিনশট ডাউনলোড হয়েছে')},'image/png')}
-const UI=()=>[bar,dot,menu,tip,cv,board,fab];
+const UI=()=>[bar,fly,dot,menu,tip,cv,board,fab];
 async function shot(kind,rect){menu.hidden=true;const hide=[bar,dot,menu,tip];hide.forEach(e=>e.style.visibility='hidden');
  try{let W=document.documentElement.clientWidth,H=innerHeight,X=scrollX,Y=scrollY;let base,sc=DPR;
   if(S.board){base=document.createElement('canvas');base.width=W*sc;base.height=H*sc;const b=base.getContext('2d');b.fillStyle=S.board==='b'?'#1E3A2B':'#FDFDF8';b.fillRect(0,0,base.width,base.height);b.setTransform(sc,0,0,sc,0,0);vis().forEach(o=>one(b,o));X=0;Y=0}
@@ -148,12 +182,18 @@ async function screenShot(){menu.hidden=true;if(!canScreen){say('ফোনে �
  st.getTracks().forEach(t=>t.stop());hide.forEach(e=>e.style.visibility='')}
 menu.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;if(k==='area')pickArea();else if(k==='screen')screenShot();else setTimeout(()=>shot(k),60)});
 function setTool(t){S.tool=t;cv.classList.toggle('hand',t==='hand');cursor()}
-bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){setTool(b.dataset.t);say(b.title)}else if(b.dataset.c){S.col=b.dataset.c;if(S.tool==='hand'||S.tool==='erase')setTool('pen');cursor()}else{const a=b.dataset.a;
+function onBtn(e){const b=e.target.closest('button,[data-c]');if(!b)return;
+ if(b.dataset.g){const g=b.dataset.g;S.fly=S.fly===g?null:g;S.flyW=false;S.grid=false;menu.hidden=true;ui();return}
+ if(b.dataset.t){const t=b.dataset.t;setTool(t);const G=GRP();for(const g in G)if(G[g].includes(t))S.last[g]=t;S.fly=null;say(b.title)}
+ else if(b.dataset.c){S.col=b.dataset.c;if(S.tool==='hand'||S.tool==='erase')setTool('pen');cursor();S.flyW=true;ui();return}
+ else if(b.dataset.w){S.w=+b.dataset.w;cursor();S.fly=null}
+ else{const a=b.dataset.a;if(a==='grid'){S.grid=!S.grid;S.flyW=true;flyR();return}if(a==='ok'){S.fly=null;ui();return}
  if(a==='undo'){const v=vis();if(v.length){const o=v[v.length-1];ops.splice(ops.lastIndexOf(o),1);redo.push(o)}}else if(a==='redo'){if(redo.length)ops.push(redo.pop())}else if(a==='clear'){if(vis().length&&confirmClear()){const v=vis();ops=ops.filter(o=>!v.includes(o));redo=[]}}
- else if(a==='wb'||a==='bb'){const k=a==='wb'?'w':'b';S.board=S.board===k?'':k;board.className=S.board;board.hidden=!S.board;if(S.board==='b'&&S.col==='#111111')S.col='#FFFFFF';if(S.board==='w'&&S.col==='#FFFFFF')S.col='#111111';if(S.board&&S.tool==='hand')setTool('pen');say(S.board?(k==='w'?'হোয়াইট বোর্ড':'ব্ল্যাক বোর্ড'):'বোর্ড বন্ধ, পেজের দাগ আবার দেখা যাবে')}
- else if(a==='shot'){menu.hidden=!menu.hidden;if(!menu.hidden){const r=bar.getBoundingClientRect();const mw=menu.offsetWidth,mh=menu.offsetHeight;menu.style.left=Math.max(6,Math.min(innerWidth-mw-6,r.left))+'px';menu.style.top=(r.top>mh+12?r.top-mh-8:Math.min(innerHeight-mh-6,r.bottom+8))+'px'}return}else if(a==='min'){S.mini=true;menu.hidden=true}else if(a==='close'){toggle(false);return}}draw();ui()});
+ else if(a==='wb'||a==='bb'){S.fly=null;const k=a==='wb'?'w':'b';S.board=S.board===k?'':k;board.className=S.board;board.hidden=!S.board;if(S.board==='b'&&S.col==='#111111')S.col='#FFFFFF';if(S.board==='w'&&S.col==='#FFFFFF')S.col='#111111';if(S.board&&S.tool==='hand')setTool('pen');say(S.board?(k==='w'?'হোয়াইট বোর্ড':'ব্ল্যাক বোর্ড'):'বোর্ড বন্ধ, পেজের দাগ আবার দেখা যাবে')}
+ else if(a==='shot'){S.fly=null;fly.hidden=true;menu.hidden=!menu.hidden;if(!menu.hidden)beside(menu,b);ui();return}else if(a==='min'){S.mini=true;S.fly=null;menu.hidden=true}else if(a==='close'){toggle(false);return}}draw();ui()}
+bar.addEventListener('click',onBtn);fly.addEventListener('click',onBtn);
 let clearAsk=0;function confirmClear(){const n=Date.now();if(n-clearAsk<2500){clearAsk=0;return true}clearAsk=n;say('সব মুছতে আবার 🗑️ চাপুন');return false}
-function toggle(on){const o=on==null?cv.hidden:on;cv.hidden=!o;menu.hidden=true;fab.classList.toggle('on',o);fab.textContent=o?'✔':'✏️';if(o){S.mini=false;size();setTool(S.tool);ui();say('দাগ দিন · দুই আঙুলে বা মাউসের চাকায় স্ক্রল · ✋ দিয়ে সাধারণভাবে চালান · প্যানেলটা ⠿ ধরে সরাতে পারবেন')}else{bar.hidden=true;dot.hidden=true;board.hidden=true;S.board='';ops=[];redo=[];draw()}}
+function toggle(on){const o=on==null?cv.hidden:on;cv.hidden=!o;menu.hidden=true;fab.classList.toggle('on',o);fab.textContent=o?'✔':'✏️';if(o){S.mini=false;S.fly=null;size();setTool(S.tool);ui();say('দাগ দিন · দুই আঙুলে বা মাউসের চাকায় স্ক্রল · ✋ দিয়ে সাধারণভাবে চালান · প্যানেলটা ⠿ ধরে সরাতে পারবেন')}else{bar.hidden=true;dot.hidden=true;fly.hidden=true;S.fly=null;board.hidden=true;S.board='';ops=[];redo=[];draw()}}
 fab.onclick=()=>toggle();addEventListener('resize',()=>{if(!cv.hidden){size();ui()}});
 addEventListener('keydown',e=>{if(cv.hidden)return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();const v=vis();if(v.length){const o=v[v.length-1];ops.splice(ops.lastIndexOf(o),1);redo.push(o)}draw()}});
 window.QL_MARK={toggle};
