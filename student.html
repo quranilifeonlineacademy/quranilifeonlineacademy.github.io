@@ -213,6 +213,6 @@ async function bioCard(p){const box=$('#bioBox');if(!box||!window.QL_BIO||!(awai
 (async()=>{const d=window.QL_BIO&&QL_BIO.info('stu');if(!d||TOK||!(await QL_BIO.avail()))return;const b=$('#bioIn');b.hidden=false;b.onclick=async()=>{$('#lerr').textContent='';try{await QL_BIO.unlock('stu');const r=await post({action:'bioLogin',key:d.key});if(r.ok){TOK=r.token;try{localStorage.setItem('qlStuTok',TOK)}catch(x){}show(r.student)}else{QL_BIO.off('stu');b.hidden=true;$('#lerr').textContent='ফিঙ্গারপ্রিন্ট লগইনের মেয়াদ শেষ। পাসওয়ার্ড দিয়ে প্রবেশ করে আবার চালু করুন।'}}catch(e){$('#lerr').textContent='ফিঙ্গারপ্রিন্ট মেলেনি বা বাতিল হয়েছে।'}}})();
 if(TOK)post({action:'me',token:TOK}).then(r=>{if(r.ok)show(r.student);else{try{localStorage.removeItem('qlStuTok')}catch(e){}}}).catch(()=>{});
 </script>
-<script src="marker.js?v=7" defer></script>
+<script src="marker.js?v=8" defer></script>
 </body>
 </html>
