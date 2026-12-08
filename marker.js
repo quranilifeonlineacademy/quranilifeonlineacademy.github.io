@@ -45,6 +45,8 @@ const css=`
 #qmFly .tp input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff}
 #qmFly .tp input::-webkit-slider-runnable-track,#qmFly .tp input::-moz-range-track{background:transparent}
 #qmFly[hidden]{display:none}
+#qmBar{transition:opacity .35s}#qmBar.idle{opacity:.16}#qmBar.idle:hover{opacity:1}
+#qmBar button,#qmFly button,#qmFly .grid b{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #qmDot{position:fixed;z-index:2147483001;width:50px;height:50px;border-radius:50%;border:0;background:linear-gradient(150deg,#00703A,#00552C);color:#fff;font-size:22px;box-shadow:0 10px 24px -8px rgba(0,60,30,.7);cursor:pointer;touch-action:none;display:grid;place-items:center}
 #qmShot{position:fixed;z-index:2147483004;background:#fff;border:1px solid #DCE8E0;border-radius:16px;padding:6px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:4px;font:600 14px "Hind Siliguri",sans-serif;max-width:92vw}
 #qmShot button{border:0;background:#F1F6F2;border-radius:12px;padding:10px 14px;text-align:left;font:inherit;cursor:pointer;color:#14221B}
@@ -99,6 +101,7 @@ function ui(){const C=CP(),G=GRP();
  else h+=T1('hand')+T1('pen')+T1('hl')+T1('erase')+grp('shape','দাগ / তীর / চারকোনা / বৃত্ত')+T1('text')+colB+'<span class="sep"></span>'+B('data-a="wb"','⬜','হোয়াইট বোর্ড',S.board==='w')+B('data-a="bb"','🟩','ব্ল্যাক বোর্ড',S.board==='b')+B('data-a="shot"','📸','স্ক্রিনশট')+B('data-a="clear"','🗑️','সব মুছুন');
  h+='<span class="sep"></span>'+B('data-a="min"','▾','ছোট করুন')+B('data-a="close"','✕','মার্কার বন্ধ');
  bar.innerHTML=h;bar.className=C?'c':''}
+ lastMode=PH()?'p':C?'c':'d';
  bar.hidden=cv.hidden||S.mini;dot.hidden=cv.hidden||!S.mini;dot.textContent=ic(S.tool)||'✏️';
  requestAnimationFrame(()=>{place(bar,'b');place(dot,'d');flyR()})}
 /* small pop-out beside the bar: colours then thickness, grouped tools, boards */
@@ -120,7 +123,7 @@ function place(el,k){if(el.hidden)return;let p=null;try{p=JSON.parse(localStorag
 function drag(el,k,handle,onTap){let d=null;handle.addEventListener('pointerdown',e=>{if(handle===bar&&e.target.closest('button,input'))return;d={sx:e.clientX,sy:e.clientY,x:el.offsetLeft,y:el.offsetTop,m:false};try{handle.setPointerCapture(e.pointerId)}catch(x){}});
  handle.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(Math.abs(dx)+Math.abs(dy)>5)d.m=true;if(!d.m)return;e.preventDefault();if(S.fly||!menu.hidden){S.fly=null;fly.hidden=true;menu.hidden=true}
   const x=Math.max(4,Math.min(innerWidth-el.offsetWidth-4,d.x+dx)),y=Math.max(4,Math.min(innerHeight-el.offsetHeight-4,d.y+dy));el.style.left=x+'px';el.style.top=y+'px'});
- const end=()=>{if(!d)return;if(d.m){if(el===bar){const w=el.offsetWidth;el.style.left=(el.offsetLeft+w/2<innerWidth/2?6:innerWidth-w-6)+'px'}try{localStorage.setItem(PK(k),JSON.stringify({x:el.offsetLeft,y:el.offsetTop}))}catch(x){}}else if(onTap)onTap();d=null};
+ const end=()=>{if(!d)return;if(d.m){try{localStorage.setItem(PK(k),JSON.stringify({x:el.offsetLeft,y:el.offsetTop}))}catch(x){}}else if(onTap)onTap();d=null};
  handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',()=>{d=null})}
 drag(bar,'b',bar);drag(dot,'d',dot,()=>{S.mini=false;ui()});
 /* page coordinates: marks stay with the text while scrolling; on a board they stay on screen */
@@ -194,7 +197,10 @@ function onBtn(e){const b=e.target.closest('button,[data-c]');if(!b)return;
 bar.addEventListener('click',onBtn);fly.addEventListener('click',onBtn);
 let clearAsk=0;function confirmClear(){const n=Date.now();if(n-clearAsk<2500){clearAsk=0;return true}clearAsk=n;say('সব মুছতে আবার 🗑️ চাপুন');return false}
 function toggle(on){const o=on==null?cv.hidden:on;cv.hidden=!o;menu.hidden=true;fab.classList.toggle('on',o);fab.textContent=o?'✔':'✏️';if(o){S.mini=false;S.fly=null;size();setTool(S.tool);ui();say('দাগ দিন · দুই আঙুলে বা মাউসের চাকায় স্ক্রল · ✋ দিয়ে সাধারণভাবে চালান · প্যানেলটা ⠿ ধরে সরাতে পারবেন')}else{bar.hidden=true;dot.hidden=true;fly.hidden=true;S.fly=null;board.hidden=true;S.board='';ops=[];redo=[];draw()}}
-fab.onclick=()=>toggle();addEventListener('resize',()=>{if(!cv.hidden){size();ui()}});
+fab.onclick=()=>toggle();let lastMode='';addEventListener('resize',()=>{if(cv.hidden)return;size();const md=(PH()?'p':CP()?'c':'d');if(md!==lastMode){lastMode=md;ui()}else{place(bar,'b');place(dot,'d');if(S.fly)flyR()}});
+/* desktop: the bar fades into the page when the mouse leaves and comes back when the mouse returns */
+const HOV=matchMedia('(hover:hover) and (pointer:fine)');let idleT=0;const wake=()=>{clearTimeout(idleT);bar.classList.remove('idle')};const rest=()=>{clearTimeout(idleT);if(!HOV.matches)return;idleT=setTimeout(()=>{if(S.fly||!menu.hidden||bar.matches(':hover')||fly.matches(':hover')||menu.matches(':hover'))return rest();bar.classList.add('idle')},1200)};
+[bar,fly,menu].forEach(e=>{e.addEventListener('mouseenter',wake);e.addEventListener('mouseleave',rest)});cv.addEventListener('pointerdown',rest);
 addEventListener('keydown',e=>{if(cv.hidden)return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();const v=vis();if(v.length){const o=v[v.length-1];ops.splice(ops.lastIndexOf(o),1);redo.push(o)}draw()}});
 window.QL_MARK={toggle};
 })();
