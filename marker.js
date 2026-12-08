@@ -159,19 +159,38 @@ cv.addEventListener('wheel',e=>{e.preventDefault();if(!S.board)scrollBy(e.deltaX
 function addText(x,y){const t=T('div','',{id:'qmTxt',contentEditable:true});t.style.left=x+'px';t.style.top=y+'px';t.style.color=S.col;document.body.appendChild(t);setTimeout(()=>t.focus(),0);
  const done=()=>{const s=t.innerText.trim();t.remove();if(s){ops.push({t:'text',col:S.board==='b'&&S.col==='#111111'?'#FFFFFF':S.col,w:S.w,p:[[x+ox(),y+oy()]],s,b:S.board});redo=[];draw()}};t.addEventListener('blur',done);t.addEventListener('keydown',e=>{if(e.key==='Escape')t.blur()})}
 /* screenshots: area, visible screen, whole page — only the page, never the browser or taskbar */
-let FC=null;function fontCSS(){return FC||(FC=lib().then(()=>htmlToImage.getFontEmbedCSS(document.body)).catch(()=>null))}
-let warmed=0;function warm(){if(warmed)return;warmed=1;setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>{fontCSS().then(fc=>htmlToImage.toCanvas(document.body,{width:innerWidth,height:innerHeight,pixelRatio:.15,fontEmbedCSS:fc||undefined,filter:n=>!UI().includes(n),imagePlaceholder:'data:image/gif;base64,R0lGODlhAQABAAAAACw='})).catch(()=>{})}),1200)}
+let FC=null;function fontCSS(){return FC||(FC=(async()=>{await lib();let css='';for(const l of document.querySelectorAll('link[rel=stylesheet][href*="fonts.googleapis"]')){try{css+=await (await fetch(l.href)).text()}catch(e){}}
+ const keep=(css.match(/@font-face\s*{[^}]*}/g)||[]).filter(b=>{const m=b.match(/unicode-range:([^;]+)/);return !m||/U\+0000-00FF|U\+0980|U\+0600/i.test(m[1])});
+ const toData=async u=>{const bl=await (await fetch(u)).blob();return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(bl)})};
+ return (await Promise.all(keep.map(async b=>{const m=b.match(/url\(([^)]+)\)/);if(!m)return b;try{return b.replace(m[0],'url('+await toData(m[1].replace(/['"]/g,''))+')')}catch(e){return ''}}))).join('\n')})().catch(()=>''))}
+let warmed=0;function warm(){if(warmed)return;warmed=1;setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>{fontCSS()}),800)}
+const PH1='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+/* fast screenshot of what is on screen: only the parts that are visible are drawn, one by one */
+async function viewCanvas(W,H,sc,fc){const ex=UI();const parts=[];const inV=r=>r.bottom>0&&r.top<H&&r.right>0&&r.left<W&&r.width>0&&r.height>0;
+ const collect=(el,d)=>{for(const c of el.children){if(ex.includes(c)||/^(SCRIPT|STYLE|LINK|META|TEMPLATE|NOSCRIPT)$/.test(c.tagName))continue;const cs=getComputedStyle(c);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)continue;if(cs.display==='contents'){collect(c,d);continue}const r=c.getBoundingClientRect();if(!inV(r))continue;const fx=cs.position==='fixed'||cs.position==='sticky';
+  if(!fx&&r.height>H*1.3&&c.children.length&&d<7){parts.push({c,r,shell:1,cs});collect(c,d+1)}else parts.push({c,r,fx})}};collect(document.body,0);
+ const undo=[];document.querySelectorAll('svg use').forEach(u=>{const id=u.getAttribute('href')||u.getAttribute('xlink:href');if(!id||id[0]!=='#')return;const s=document.getElementById(id.slice(1));if(!s)return;const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=s.innerHTML;const sv=u.ownerSVGElement;let vb=null;if(sv&&!sv.getAttribute('viewBox')&&s.getAttribute('viewBox')){vb=sv;sv.setAttribute('viewBox',s.getAttribute('viewBox'))}u.replaceWith(g);undo.push([g,u,vb])});
+ const cv=document.createElement('canvas');cv.width=Math.round(W*sc);cv.height=Math.round(H*sc);const x=cv.getContext('2d');x.setTransform(sc,0,0,sc,0,0);const bg=getComputedStyle(document.body).backgroundColor;x.fillStyle=bg&&bg!=='rgba(0, 0, 0, 0)'?bg:'#ffffff';x.fillRect(0,0,W,H);
+ try{for(const p of [...parts.filter(p=>!p.fx),...parts.filter(p=>p.fx)]){
+  if(p.shell){if(p.cs.backgroundImage==='none'&&p.cs.backgroundColor==='rgba(0, 0, 0, 0)')continue;if(p.r.height>H*4||p.cs.backgroundImage==='none'){x.fillStyle=p.cs.backgroundColor;x.fillRect(p.r.left,p.r.top,p.r.width,p.r.height);continue}
+   const c=await htmlToImage.toCanvas(p.c,{pixelRatio:sc,imagePlaceholder:PH1,filter:()=>false,fontEmbedCSS:''});x.drawImage(c,p.r.left,p.r.top,p.r.width,p.r.height);continue}
+  const c=await htmlToImage.toCanvas(p.c,{pixelRatio:sc,imagePlaceholder:PH1,filter:n=>!ex.includes(n),fontEmbedCSS:p.c.textContent.trim()?fc:''});x.drawImage(c,p.r.left,p.r.top,p.r.width,p.r.height)}}
+ finally{undo.reverse().forEach(([g,u,vb])=>{g.replaceWith(u);if(vb)vb.removeAttribute('viewBox')})}
+ return cv}
 function lib(){return window.htmlToImage?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';s.onload=ok;s.onerror=()=>no(new Error('লাইব্রেরি লোড হয়নি'));document.head.appendChild(s)})}
 function save(c){c.toBlob(bl=>{const u=URL.createObjectURL(bl);const a=document.createElement('a');a.download='qurani-life-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.png';a.href=u;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say('স্ক্রিনশট ডাউনলোড হয়েছে')},'image/png')}
 const UI=()=>[bar,fly,dot,menu,tip,cv,board,fab];
 async function shot(kind,rect){menu.hidden=true;const hide=[bar,dot,menu,tip];hide.forEach(e=>e.style.visibility='hidden');
  try{let W=document.documentElement.clientWidth,H=innerHeight,X=scrollX,Y=scrollY;let base,sc=DPR;
   if(S.board){base=document.createElement('canvas');base.width=W*sc;base.height=H*sc;const b=base.getContext('2d');b.fillStyle=S.board==='b'?'#1E3A2B':'#FDFDF8';b.fillRect(0,0,base.width,base.height);b.setTransform(sc,0,0,sc,0,0);vis().forEach(o=>one(b,o));X=0;Y=0}
-  else{say('স্ক্রিনশট তৈরি হচ্ছে... একটু অপেক্ষা করুন');await lib();if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-   if(kind==='full'){H=document.documentElement.scrollHeight;X=0;Y=0}
-   sc=Math.max(.35,Math.min(DPR,1.5,Math.sqrt(9e6/(W*H)),15000/H));const fc=await fontCSS();
+  else{await lib();
+   const sT=setTimeout(()=>say('ছবি তৈরি হচ্ছে...'),500);const fc=await fontCSS();const t0=performance.now();
+   if(kind!=='full'){sc=Math.min(DPR,2);try{base=await viewCanvas(W,H,sc,fc)}catch(e){console.warn('[QLMark] fast view failed',e);base=null}}
+   if(!base){if(kind==='full'){H=document.documentElement.scrollHeight;X=0;Y=0;say('পুরো পেজের ছবি তৈরি হচ্ছে... বড় পেজে কয়েক সেকেন্ড লাগে')}
+   sc=Math.max(.35,Math.min(DPR,1.5,Math.sqrt(9e6/(W*H)),15000/H));
    const bg=getComputedStyle(document.body).backgroundColor;const ex=UI();
-   base=await htmlToImage.toCanvas(document.body,{width:W,height:H,pixelRatio:sc,fontEmbedCSS:fc||undefined,backgroundColor:bg&&bg!=='rgba(0, 0, 0, 0)'?bg:'#ffffff',filter:n=>!ex.includes(n),style:{transform:`translate(${-X}px,${-Y}px)`,transformOrigin:'0 0',margin:'0'},imagePlaceholder:'data:image/gif;base64,R0lGODlhAQABAAAAACw='});
+   base=await htmlToImage.toCanvas(document.body,{width:W,height:H,pixelRatio:sc,fontEmbedCSS:fc||'',backgroundColor:bg&&bg!=='rgba(0, 0, 0, 0)'?bg:'#ffffff',filter:n=>!ex.includes(n),style:{transform:`translate(${-X}px,${-Y}px)`,transformOrigin:'0 0',margin:'0'},imagePlaceholder:PH1})}
+   clearTimeout(sT);window.__qlShotMs=Math.round(performance.now()-t0);
    const b=base.getContext('2d');b.setTransform(sc,0,0,sc,-X*sc,-Y*sc);vis().forEach(o=>one(b,o))}
   let out=base;if(kind==='area'&&rect){out=document.createElement('canvas');out.width=rect.w*sc;out.height=rect.h*sc;out.getContext('2d').drawImage(base,rect.x*sc,rect.y*sc,rect.w*sc,rect.h*sc,0,0,rect.w*sc,rect.h*sc)}
   save(out)}catch(e){console.error('[QLMark]',e);say('স্ক্রিনশট নেওয়া যায়নি: '+(e&&e.message?e.message:'আবার চেষ্টা করুন'))}
