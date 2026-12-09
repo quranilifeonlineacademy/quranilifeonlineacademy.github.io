@@ -1763,7 +1763,7 @@ var started=false;function go(){if(started)return;started=true;var n=0,done=func
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'400px'});io.observe(document.getElementById('daily'))}else go();
 new MutationObserver(function(){if(started)build()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
-</script><script src="admission-menu.js" defer></script>
+</script><script src="admission-menu.js" defer></script><script src="bank-unlock.js" defer></script>
 <script src="marker.js?v=9" defer></script>
 </body>
 </html>
