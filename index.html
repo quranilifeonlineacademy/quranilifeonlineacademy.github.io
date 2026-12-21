@@ -1746,8 +1746,7 @@ const autoTag=()=>{const bn=$('#benefits');if(bn){const ks=[...bn.children].filt
 const io=()=>{autoTag();if(!('IntersectionObserver' in window)){$$('.rv').forEach(el=>el.classList.add('in'));return}obs=obs||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;t.classList.add('in');obs.unobserve(t);setTimeout(()=>t.querySelectorAll('.ln').forEach(e=>{e.classList.remove('ln')}),2200)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});$$('.rv:not(.in)').forEach(el=>obs.observe(el))};
 const rvCheck=()=>{const h=innerHeight;document.querySelectorAll('.rv:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<h*.96&&r.bottom>0)e.classList.add('in')})};addEventListener('scroll',rvCheck,{passive:true});addEventListener('resize',rvCheck);setInterval(rvCheck,1200);
 
-setLang('en');
-syncThemeIcon();
+setLang('en');syncThemeIcon();
 const savedC=store.get('ql-country');
 if(!savedC)setTimeout(()=>{modal.hidden=false},1200);else if(savedC!=='skip')$$('form[data-form] .countrySel').forEach(s=>{s.value=savedC;applyCountry(s.form,savedC)});
 setInterval(renderClocks,30000);startAuto();route();
