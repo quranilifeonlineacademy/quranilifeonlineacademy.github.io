@@ -1786,5 +1786,12 @@ new MutationObserver(function(){if(started)build()}).observe(document.documentEl
 })();
 </script><script src="admission-menu.js" defer></script><script src="bank-unlock.js" defer></script>
 <script src="marker.js?v=9" defer></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/sw.js');
+    });
+  }
+</script>
 </body>
 </html>
