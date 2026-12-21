@@ -788,6 +788,58 @@ header .brand>span{display:inline!important}
 .bar .wrap .tool.lang{width:auto!important}
 }
 </style>
+   <script>
+(function(){
+  try{
+    var standalone = window.matchMedia('(display-mode: standalone)').matches
+                     || window.navigator.standalone === true;
+    if(standalone && !sessionStorage.getItem('qlSplash')){
+      document.documentElement.classList.add('ql-splash-on');
+    }
+  }catch(e){}
+})();
+</script>
+
+<style>
+#ql-splash{display:none}
+.ql-splash-on #ql-splash{
+  display:flex; position:fixed; inset:0; z-index:99999;
+  background:#fff; flex-direction:column; align-items:center; justify-content:center;
+  transition:opacity .5s ease, visibility .5s ease;
+}
+#ql-splash.ql-hide{opacity:0; visibility:hidden}
+
+.ql-logo{
+  width:min(88vw,400px); height:auto; display:block;
+  opacity:0; transform:scale(.94);
+  clip-path:inset(0 0 100% 0);
+  animation:
+    qlReveal 1.3s .15s cubic-bezier(.4,0,.2,1) forwards,
+    qlPop 1.3s .15s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.ql-line{
+  width:120px; height:3px; border-radius:3px; background:#e8efe9;
+  overflow:hidden; margin-top:-8vw; opacity:0;
+  animation:qlFade .3s 1s forwards;
+}
+.ql-line::after{
+  content:""; display:block; height:100%; width:100%; background:#00703A;
+  transform:translateX(-100%); animation:qlLoad .8s 1.1s ease forwards;
+}
+
+@keyframes qlReveal{
+  0%{clip-path:inset(0 0 100% 0); opacity:0}
+  15%{opacity:1}
+  100%{clip-path:inset(0 0 0 0); opacity:1}
+}
+@keyframes qlPop{to{transform:scale(1)}}
+@keyframes qlFade{to{opacity:1}}
+@keyframes qlLoad{to{transform:translateX(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .ql-logo,.ql-line{animation-duration:.01s; animation-delay:0s}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
