@@ -1849,5 +1849,16 @@ new MutationObserver(function(){if(started)build()}).observe(document.documentEl
     });
   }
 </script>
+   <script>
+(function(){
+  var el = document.getElementById('ql-splash');
+  if(!el || !document.documentElement.classList.contains('ql-splash-on')) return;
+  try{ sessionStorage.setItem('qlSplash','1'); }catch(e){}
+  setTimeout(function(){
+    el.classList.add('ql-hide');
+    setTimeout(function(){ el.remove(); }, 600);
+  }, 2100);
+})();
+</script>
 </body>
 </html>
