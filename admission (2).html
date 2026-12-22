@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ভর্তি ফর্ম · Qurani Life Online Academy</title>
+<meta name="theme-color" content="#00703A">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#00703A; --green-dark:#0b3d1f; --gold:#c9a13b; --gold-soft:#f6ecd0;
+    --bg:#f3f8f4; --card:#ffffff; --text:#1d2b22; --muted:#5d6f64; --line:#d9e5dc; --danger:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  header{background:var(--green-dark);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+  header img{width:44px;height:44px;border-radius:10px;background:#fff;padding:3px}
+  header .t1{font-weight:700;font-size:17px;letter-spacing:.3px}
+  header .t2{color:var(--gold);font-size:13px}
+  header a.back{margin-left:auto;color:#fff;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.4);padding:6px 12px;border-radius:20px}
+  main{max-width:640px;margin:0 auto;padding:18px 14px 60px}
+  h1{font-size:22px;margin:6px 0 4px;color:var(--green-dark)}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+  .steps{display:flex;gap:6px;margin-bottom:16px}
+  .steps div{flex:1;text-align:center;font-size:12.5px;padding:8px 4px;border-radius:10px;background:#e3eee6;color:var(--muted);font-weight:600}
+  .steps div b{display:block;font-size:15px}
+  .steps div.on{background:var(--green);color:#fff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,60,30,.05)}
+  .card h2{margin:0 0 12px;font-size:17px;color:var(--green);display:flex;align-items:center;gap:8px}
+  .card h2 span.n{background:var(--gold);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+  label{display:block;font-weight:600;font-size:14.5px;margin:12px 0 5px}
+  label small{font-weight:400;color:var(--muted)}
+  input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--text)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,112,58,.12)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:480px){.row{grid-template-columns:1fr}}
+  .fee{margin-top:10px;background:var(--gold-soft);border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-weight:600;display:none}
+  .pay{background:#f7fbf8;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+  .pay .ttl{font-weight:700;color:var(--green-dark);margin-bottom:6px}
+  .line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .line:last-child{border-bottom:none}
+  .line .k{color:var(--muted);min-width:92px}
+  .line .v{font-weight:600;word-break:break-all;flex:1;text-align:right}
+  .copy{border:1px solid var(--green);color:var(--green);background:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+  .copy.done{background:var(--green);color:#fff}
+  .note{background:#fff8e6;border-left:4px solid var(--gold);padding:10px 12px;border-radius:8px;font-size:14px;margin:10px 0}
+  .btns{display:grid;gap:10px;margin-top:16px}
+  button.main{border:none;border-radius:12px;padding:14px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;color:#fff}
+  .b-site{background:var(--green)} .b-wa{background:#25D366}
+  button.main:disabled{opacity:.6;cursor:not-allowed}
+  .err{color:var(--danger);font-size:13.5px;margin-top:10px;min-height:18px;font-weight:600}
+  .hint{margin-top:8px;font-size:13.5px;color:#8a6a10;background:var(--gold-soft);border-radius:8px;padding:8px 10px;display:none}
+  .hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+  .success{display:none;text-align:center;padding:28px 18px}
+  .success .tick{width:70px;height:70px;border-radius:50%;background:var(--green);color:#fff;font-size:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .success a.wa{display:inline-block;margin-top:12px;background:#25D366;color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:700}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="/logo.png" alt="Qurani Life">
+  <div>
+    <div class="t1">QURANI LIFE</div>
+    <div class="t2">ONLINE ACADEMY</div>
+  </div>
+  <a class="back" href="/">← হোম</a>
+</header>
+
+<main>
+  <h1>ভর্তি ফর্ম <span style="font-size:15px;color:var(--muted);font-weight:500">/ Admission</span></h1>
+  <p class="sub">৩টি সহজ ধাপে ভর্তি সম্পন্ন করুন: তথ্য দিন → পেমেন্ট করুন → পেমেন্টের তথ্য জমা দিন।</p>
+
+  <div class="steps">
+    <div class="on"><b>১</b>তথ্য</div>
+    <div class="on"><b>২</b>পেমেন্ট</div>
+    <div class="on"><b>৩</b>জমা</div>
+  </div>
+
+  <form id="form" novalidate autocomplete="off">
+
+    <!-- স্প্যাম ঠেকানোর লুকানো ঘর -->
+    <div class="hp"><label>Website <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <!-- ধাপ ১ -->
+    <section class="card">
+      <h2><span class="n">১</span> শিক্ষার্থীর তথ্য</h2>
+
+      <label for="name">শিক্ষার্থীর নাম *</label>
+      <input id="name" type="text" placeholder="পূর্ণ নাম লিখুন">
+
+      <div class="row">
+        <div>
+          <label for="age">বয়স <small>(ঐচ্ছিক)</small></label>
+          <input id="age" type="text" maxlength="3" inputmode="numeric" placeholder="যেমন: ১০">
+        </div>
+        <div>
+          <label for="gender">ছাত্র / ছাত্রী</label>
+          <select id="gender">
+            <option value="">বাছাই করুন</option>
+            <option>ছাত্র</option>
+            <option>ছাত্রী</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="phone">মোবাইল / হোয়াটসঅ্যাপ নম্বর *</label>
+      <input id="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX">
+
+      <label for="email">ইমেইল <small>(ঐচ্ছিক, কনফার্মেশনের জন্য)</small></label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com">
+
+      <label for="location">দেশ / জেলা <small>(ঐচ্ছিক)</small></label>
+      <input id="location" type="text" placeholder="যেমন: ময়মনসিংহ, বাংলাদেশ">
+
+      <label for="course">কোর্স বাছাই করুন *</label>
+      <select id="course"></select>
+      <div class="fee" id="fee"></div>
+
+      <label for="mode">ক্লাসের ধরন *</label>
+      <select id="mode">
+        <option value="">বাছাই করুন</option>
+        <option>ব্যাচ ক্লাস</option>
+        <option>ওয়ান-টু-ওয়ান ক্লাস</option>
+      </select>
+
+      <label for="note">অতিরিক্ত কিছু জানানোর থাকলে <small>(ঐচ্ছিক)</small></label>
+      <textarea id="note" rows="2" placeholder="যেমন: ক্লাসের সুবিধাজনক সময়"></textarea>
+    </section>
+
+    <!-- ধাপ ২ -->
+    <section class="card">
+      <h2><span class="n">২</span> পেমেন্ট করুন</h2>
+      <div class="note">নিচের যেকোনো একটি মাধ্যমে টাকা পাঠান। বিকাশ/নগদ/রকেটে <b>Send Money</b> করবেন।</div>
+
+      <div class="pay">
+        <div class="ttl">📱 বিকাশ | নগদ | রকেট</div>
+        <div class="line"><span class="k">নম্বর</span><span class="v" id="mnum">01889012156</span><button type="button" class="copy" data-copy="01889012156">কপি</button></div>
+      </div>
+
+      <div class="pay">
+        <div class="ttl">🏦 ব্যাংক অ্যাকাউন্ট</div>
+        <div class="line"><span class="k">ব্যাংক</span><span class="v">Islami Bank Bangladesh PLC.</span></div>
+        <div class="line"><span class="k">অ্যাকাউন্ট নাম</span><span class="v">Md Asadul Islam</span><button type="button" class="copy" data-copy="Md Asadul Islam">কপি</button></div>
+        <div class="line"><span class="k">অ্যাকাউন্ট নম্বর</span><span class="v">20503450202363014</span><button type="button" class="copy" data-copy="20503450202363014">কপি</button></div>
+        <div class="line"><span class="k">শাখা</span><span class="v">Trishal Branch, Mymensingh-2220</span></div>
+        <div class="line"><span class="k">রাউটিং নম্বর</span><span class="v">125612357</span><button type="button" class="copy" data-copy="125612357">কপি</button></div>
+        <div class="line"><span class="k">জেলা</span><span class="v">Mymensingh</span></div>
+        <div class="line"><span class="k">SWIFT/BIC</span><span class="v">IBBLBDDH</span><button type="button" class="copy" data-copy="IBBLBDDH">কপি</button></div>
+      </div>
+    </section>
+
+    <!-- ধাপ ৩ -->
+    <section class="card">
+      <h2><span class="n">৩</span> পেমেন্টের তথ্য জমা দিন</h2>
+
+      <label for="method">কোন মাধ্যমে পাঠিয়েছেন? *</label>
+      <select id="method">
+        <option value="">বাছাই করুন</option>
+        <option>বিকাশ</option>
+        <option>নগদ</option>
+        <option>রকেট</option>
+        <option>ব্যাংক ট্রান্সফার</option>
+      </select>
+
+      <label for="amount">কত টাকা পাঠিয়েছেন? *</label>
+      <input id="amount" type="text" maxlength="7" inputmode="numeric" placeholder="টাকার পরিমাণ">
+      <div class="hint" id="amtHint"></div>
+
+      <div class="note" style="margin-top:14px">নিচের <b>দুটির যেকোনো একটি</b> দিলেই হবে। দুটো দিলে যাচাই আরও দ্রুত হয়।</div>
+
+      <label for="sender">যে নম্বর / অ্যাকাউন্ট থেকে পাঠিয়েছেন <small>(নম্বর অথবা TrxID, যেকোনো একটি দিন)</small></label>
+      <input id="sender" type="text" inputmode="numeric" placeholder="01XXXXXXXXX">
+
+      <label for="trx">ট্রানজেকশন আইডি (TrxID) <small>(নম্বর অথবা TrxID, যেকোনো একটি দিন)</small></label>
+      <input id="trx" type="text" placeholder="যেমন: 9A7B6C5D4E" style="text-transform:uppercase">
+
+      <div class="note">⚠️ কখনো আপনার বিকাশ/নগদ/রকেটের <b>PIN বা পাসওয়ার্ড</b> কাউকে বা এই ফর্মে দেবেন না।</div>
+
+      <div class="err" id="err"></div>
+
+      <div class="btns">
+        <button type="button" class="main b-site" id="btnSite">✅ ওয়েবসাইটে জমা দিন</button>
+        <button type="button" class="main b-wa" id="btnWa">💬 হোয়াটসঅ্যাপে পাঠান</button>
+      </div>
+    </section>
+  </form>
+
+  <section class="card success" id="success">
+    <div class="tick">✓</div>
+    <h2 style="justify-content:center;color:var(--green-dark)">জাযাকাল্লাহু খাইরান!</h2>
+    <p>আপনার ভর্তির তথ্য আমরা পেয়েছি। পেমেন্ট যাচাই করে <b>২৪ ঘণ্টার মধ্যে</b> আপনার সাথে যোগাযোগ করা হবে, ইনশাআল্লাহ।</p>
+    <p><b id="appId"></b></p>
+    <p id="mailed" style="display:none">✉️ আপনার ইমেইলে কনফার্মেশন পাঠানো হয়েছে।</p>
+    <a class="wa" id="waAfter" href="#" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপেও জানিয়ে দিন</a>
+  </section>
+
+  <footer>Qur'an at home, Imaan in heart</footer>
+</main>
+
+<script>
+/* ============================================================
+   ⚙️ সেটিংস: এই অংশটুকুই আপনি এডিট করবেন
+   ============================================================ */
+const CONFIG = {
+  // হোয়াটসঅ্যাপ নম্বর (দেশের কোড 88 সহ, + বা 0 ছাড়া)
+  whatsapp: "8801889012156",
+
+  // আমাদের নিজেদের পেমেন্ট নম্বর (কেউ প্রেরকের ঘরে এই নম্বর দিলে ফর্ম নেবে না)
+  academyNumbers: ["01889012156"],
+
+  // Google Apps Script এর Web App URL (সেটআপ শেষে এখানে বসাবেন)
+  scriptUrl: "https://script.google.com/macros/s/AKfycbwnx9SsNdDpU2vU9-IGdsblkjMsPP6cPPvQamXXWRrCT9TwRqIMCg990RN87I2fLxU78A/exec",
+
+  // 📚 কোর্সের তালিকা: নতুন কোর্স যোগ করতে একটা লাইন কপি করে নাম ও ফি বদলান।
+  // ফি না জানাতে চাইলে fee: "" রাখুন (তখন "ফি জানতে যোগাযোগ করুন" দেখাবে)
+  courses: [
+    { name: "নূরানী কায়দা",  fee: "" },
+    { name: "নাজেরা",         fee: "" },
+    { name: "তাজবিদ",         fee: "" },
+    { name: "হিফজ",           fee: "" },
+    { name: "তাফসীর",         fee: "" },
+    { name: "দোয়া ও মাসনুন আমল", fee: "" }
+  ]
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+
+// কোর্স ড্রপডাউন ভরা
+(function(){
+  const sel = $("course");
+  sel.innerHTML = '<option value="">কোর্স বাছাই করুন</option>';
+  CONFIG.courses.forEach((c,i)=>{
+    const o = document.createElement("option");
+    o.value = c.name; o.textContent = c.name; o.dataset.i = i;
+    sel.appendChild(o);
+  });
+  sel.addEventListener("change", ()=>{
+    const f = $("fee");
+    const c = CONFIG.courses.find(x=>x.name===sel.value);
+    if(!c){ f.style.display="none"; return; }
+    f.style.display="block";
+    f.textContent = c.fee ? ("💰 ফি: " + c.fee) : "💰 ফি জানতে আমাদের সাথে যোগাযোগ করুন";
+    if(c.fee){
+      const m = String(c.fee).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).match(/\d[\d,]*/);
+      if(m && !$("amount").value) $("amount").value = m[0].replace(/,/g,"");
+    }
+  });
+})();
+
+// অ্যাডমিন প্যানেলের খোলা ব্যাচগুলো কোর্স তালিকায় যোগ করা
+let PICKED = {};   // কোর্সের অপশন -> ব্যাচ
+(async function(){
+  try{
+    const d = await (await fetch(CONFIG.scriptUrl)).json();
+    const list = (d.batches || []).filter(b=>b && b.id && b.name);
+    if(!list.length) return;
+    const sel = $("course"), want = new URLSearchParams(location.search).get("batch");
+    const group = document.createElement("optgroup"); group.label = "নতুন / চলমান ব্যাচ";
+    list.forEach(b=>{
+      const line = [].concat(b.includes || [], String(b.desc || "").split("\n")).find(t=>/^\s*(ফি|fee)\s*[:ঃ]/i.test(t));
+      const fee = line ? line.replace(/^[^:ঃ]*[:ঃ]\s*/,"") : "";
+      const label = b.name + " (" + b.id + ")" + (b.full ? " · আসন পূর্ণ, অপেক্ষমাণ" : "");
+      PICKED[label] = b;
+      CONFIG.courses.push({ name: label, fee: fee });
+      const o = document.createElement("option"); o.value = o.textContent = label; group.appendChild(o);
+    });
+    sel.insertBefore(group, sel.options[1] || null);
+    const hit = Object.keys(PICKED).find(k=>PICKED[k].id === want);
+    if(hit && !sel.value){
+      sel.value = hit; $("mode").value = "ব্যাচ ক্লাস";
+      sel.dispatchEvent(new Event("change"));
+    }
+  }catch(e){ /* তালিকা না এলে আগের কোর্সগুলোই থাকবে */ }
+})();
+
+// কপি বাটন
+document.querySelectorAll(".copy").forEach(btn=>{
+  btn.addEventListener("click", async ()=>{
+    const text = btn.dataset.copy;
+    try{ await navigator.clipboard.writeText(text); }
+    catch(e){
+      const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t);
+      t.select(); document.execCommand("copy"); t.remove();
+    }
+    const old = btn.textContent; btn.textContent="কপি হয়েছে ✓"; btn.classList.add("done");
+    setTimeout(()=>{btn.textContent=old; btn.classList.remove("done");},1500);
+  });
+});
+
+// বাংলা সংখ্যাকে ইংরেজিতে রূপান্তর
+const toEn = s => String(s||"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).trim();
+
+// পেজ খোলার সময় (খুব দ্রুত জমা দিলে সেটা বট ধরা হবে)
+const LOADED = Date.now();
+
+// +88 / 88 বাদ দিয়ে ১১ ডিজিটের নম্বর বানায়
+const normPhone = s => toEn(s).replace(/[\s-]/g,"").replace(/^\+?88(?=01\d{9}$)/,"");
+
+// কোর্সের ফি থেকে সংখ্যাটা বের করে (না থাকলে 0)
+function feeNumber(courseName){
+  const c = CONFIG.courses.find(x=>x.name===courseName);
+  if(!c || !c.fee) return 0;
+  const m = toEn(c.fee).match(/\d[\d,]*/);
+  return m ? Number(m[0].replace(/,/g,"")) : 0;
+}
+
+function collect(){
+  const course = $("course").value;
+  return {
+    name: $("name").value.trim(),
+    age: toEn($("age").value),
+    gender: $("gender").value,
+    phone: normPhone($("phone").value),
+    location: $("location").value.trim(),
+    course: course,
+    email: $("email").value.trim(),
+    mode: $("mode").value,
+    note: $("note").value.trim(),
+    method: $("method").value,
+    amount: toEn($("amount").value),
+    expected: feeNumber(course) || "",
+    sender: normPhone($("sender").value),
+    trx: toEn($("trx").value).toUpperCase().replace(/\s/g,""),
+    website: $("website").value
+  };
+}
+
+function validate(d){
+  const isBank = d.method === "ব্যাংক ট্রান্সফার";
+  const amt = Number(d.amount);
+
+  if(d.name.length<3) return "শিক্ষার্থীর নাম লিখুন।";
+  if(!/^01[3-9]\d{8}$/.test(d.phone)) return "সঠিক মোবাইল নম্বর দিন (১১ ডিজিট, 01 দিয়ে শুরু)।";
+  if(d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return "ইমেইল ঠিকানাটি সঠিকভাবে লিখুন।";
+  if(!d.course) return "একটি কোর্স বাছাই করুন।";
+  if(!d.mode) return "ক্লাসের ধরন বাছাই করুন।";
+  if(!d.method) return "পেমেন্টের মাধ্যম বাছাই করুন।";
+  if(!amt || amt<10 || amt>200000) return "টাকার পরিমাণ সঠিকভাবে লিখুন।";
+  if(!d.sender && !d.trx) return "যে নম্বর থেকে পাঠিয়েছেন অথবা TrxID, দুটির যেকোনো একটি অবশ্যই দিন।";
+
+  if(d.sender){
+    if(CONFIG.academyNumbers.includes(d.sender))
+      return "এটি আমাদের নিজেদের নম্বর। আপনি যে নম্বর থেকে টাকা পাঠিয়েছেন সেটি লিখুন।";
+    if(isBank){
+      if(!/^\d{6,20}$/.test(d.sender)) return "আপনার ব্যাংক অ্যাকাউন্ট নম্বর সঠিকভাবে লিখুন (শুধু সংখ্যা)।";
+    } else if(!/^01[3-9]\d{8}$/.test(d.sender)){
+      return "প্রেরকের নম্বর ১১ ডিজিটের হতে হবে (01 দিয়ে শুরু)।";
+    }
+  }
+
+  if(d.trx){
+    const okShape = isBank ? /^[A-Z0-9\-]{6,25}$/.test(d.trx) : /^[A-Z0-9]{6,20}$/.test(d.trx);
+    const looksFake = /^(.)\1+$/.test(d.trx) || /^(0123456789|1234567890|123456|ABCDEF|TEST|DEMO|FAKE|XXXX)/.test(d.trx);
+    if(!okShape || looksFake)
+      return "TrxID সঠিক মনে হচ্ছে না। বিকাশ/নগদের SMS দেখে হুবহু লিখুন, অথবা TrxID খালি রেখে শুধু নম্বর দিন।";
+  }
+
+  if(Date.now() - LOADED < 6000) return "একটু সময় নিয়ে তথ্যগুলো যাচাই করে আবার বাটনে চাপুন।";
+  return "";
+}
+
+// কম টাকা লিখলে নরম সতর্কবার্তা দেখায় (আটকায় না)
+function updateAmtHint(){
+  const fee = feeNumber($("course").value);
+  const amt = Number(toEn($("amount").value));
+  const h = $("amtHint");
+  if(fee && amt && amt < fee){
+    h.style.display = "block";
+    h.textContent = "ℹ️ এই কোর্সের ফি " + fee + " টাকা। কম পাঠালে ভর্তি নিশ্চিত হতে দেরি হতে পারে।";
+  } else { h.style.display = "none"; }
+}
+$("amount").addEventListener("input", updateAmtHint);
+$("course").addEventListener("change", ()=>setTimeout(updateAmtHint,0));
+
+function waText(d){
+  return [
+    "আসসালামু আলাইকুম, আমি ভর্তি হতে চাই।",
+    "",
+    "👤 নাম: "+d.name,
+    d.age ? "🎂 বয়স: "+d.age : "",
+    d.gender ? "🚻 "+d.gender : "",
+    "📞 মোবাইল: "+d.phone,
+    d.location ? "📍 স্থান: "+d.location : "",
+    "📚 কোর্স: "+d.course,
+    "🧑‍🏫 ক্লাস: "+d.mode,
+    d.note ? "📝 নোট: "+d.note : "",
+    "",
+    "💳 পেমেন্ট মাধ্যম: "+d.method,
+    "💰 পরিমাণ: "+d.amount+" টাকা",
+    d.sender ? "📲 প্রেরকের নম্বর: "+d.sender : "",
+    d.trx ? "🔖 TrxID: "+d.trx : ""
+  ].filter(Boolean).join("\n");
+}
+const waLink = d => "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(waText(d));
+
+function showSuccess(d){
+  $("form").style.display="none";
+  $("success").style.display="block";
+  $("waAfter").href = waLink(d);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// হোয়াটসঅ্যাপে পাঠান
+$("btnWa").addEventListener("click", ()=>{
+  const d = collect(); const e = validate(d);
+  $("err").textContent = e; if(e) return;
+  if(d.website) return; // স্প্যাম
+  window.open(waLink(d), "_blank");
+});
+
+// আগের ব্যাকএন্ডের "Admission" ট্যাবের কলাম অনুযায়ী তথ্য সাজানো
+function sheetData(d){
+  const intl = n => /^01\d{9}$/.test(n) ? "+88"+n : n;          // শুরুর 0 যেন না হারায়
+  const text = v => /^\d+(E\d+)?$/.test(v) ? "'"+v : v;        // লম্বা সংখ্যা যেন না বদলায়
+  const all = {
+    "Student full name": d.name,
+    "WhatsApp": intl(d.phone),
+    "Age": d.age,
+    "Student type": d.gender === "ছাত্রী" ? "Girl" : d.gender === "ছাত্র" ? "Boy" : "",
+    "Country": d.location,
+    "Course": PICKED[d.course] ? (PICKED[d.course].course || PICKED[d.course].name) : d.course,
+    "Preferred batch": PICKED[d.course] ? PICKED[d.course].id + " · " + PICKED[d.course].name : "",
+    "Email": d.email,
+    "Class type": d.mode === "ব্যাচ ক্লাস" ? "Batch" : "One-to-one",
+    "Message": d.note,
+    "Payment method": d.method,
+    "Amount": d.amount,
+    "Payment mobile/account": d.sender.length === 11 ? intl(d.sender) : text(d.sender),
+    "TrxID": text(d.trx)
+  };
+  const body = new URLSearchParams({ form: "admission" });
+  for(const k in all) body.append(k, all[k]);
+  return body;
+}
+
+// ওয়েবসাইটে জমা দিন (Google Sheet এ যাবে)
+$("btnSite").addEventListener("click", async ()=>{
+  const d = collect(); const e = validate(d);
+  $("err").textContent = e; if(e) return;
+  if(d.website) return; // স্প্যাম
+
+  if(!CONFIG.scriptUrl){
+    $("err").textContent = "ওয়েবসাইটে জমা এখনো চালু হয়নি। অনুগ্রহ করে হোয়াটসঅ্যাপে পাঠান বাটনটি ব্যবহার করুন।";
+    return;
+  }
+  const btn = $("btnSite"); btn.disabled = true; btn.textContent = "জমা হচ্ছে...";
+  try{
+    const res = await fetch(CONFIG.scriptUrl, { method:"POST", body: sheetData(d) });
+    const result = await res.json();
+    if(!result.ok){
+      $("err").textContent = "জমা হয়নি। অনুগ্রহ করে হোয়াটসঅ্যাপে পাঠান।";
+      btn.disabled = false; btn.textContent = "✅ ওয়েবসাইটে জমা দিন";
+      return;
+    }
+    $("appId").textContent = "আপনার আবেদন নম্বর: " + result.id;
+    if(result.mailed) $("mailed").style.display = "block";
+    showSuccess(d);
+  }catch(err){
+    $("err").textContent = "জমা দিতে সমস্যা হয়েছে। ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা হোয়াটসঅ্যাপে পাঠান।";
+    btn.disabled = false; btn.textContent = "✅ ওয়েবসাইটে জমা দিন";
+  }
+});
+</script>
+</body>
+</html>
