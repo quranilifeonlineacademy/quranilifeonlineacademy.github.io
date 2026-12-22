@@ -1,6 +1,6 @@
 // Qurani Life Online Academy: service worker
 // কনটেন্ট বদলালে VERSION-এর সংখ্যা বাড়িয়ে দিন, তাহলে পুরনো ক্যাশ মুছে যাবে।
-const VERSION = 'v2';
+const VERSION = 'v1';
 const CACHE = 'qurani-' + VERSION;
 
 const PRECACHE = [

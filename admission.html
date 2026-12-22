@@ -6,7 +6,7 @@
 <title>ভর্তি ফর্ম · Qurani Life Online Academy</title>
 <meta name="theme-color" content="#00703A">
 <link rel="manifest" href="/manifest.json">
-<link rel="icon" href="/logo.png">
+<link rel="icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -64,7 +64,7 @@
 <body>
 
 <header>
-  <img src="/logo.png" alt="Qurani Life">
+  <img src="/icon-192.png" alt="Qurani Life">
   <div>
     <div class="t1">QURANI LIFE</div>
     <div class="t2">ONLINE ACADEMY</div>
@@ -111,9 +111,6 @@
 
       <label for="phone">মোবাইল / হোয়াটসঅ্যাপ নম্বর *</label>
       <input id="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX">
-
-      <label for="email">ইমেইল <small>(ব্যাচে ভর্তি হলে আবশ্যিক: গ্রুপ লিংক ইমেইলে যাবে)</small></label>
-      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com">
 
       <label for="location">দেশ / জেলা <small>(ঐচ্ছিক)</small></label>
       <input id="location" type="text" placeholder="যেমন: ময়মনসিংহ, বাংলাদেশ">
@@ -196,7 +193,6 @@
     <h2 style="justify-content:center;color:var(--green-dark)">জাযাকাল্লাহু খাইরান!</h2>
     <p>আপনার ভর্তির তথ্য আমরা পেয়েছি। পেমেন্ট যাচাই করে <b>২৪ ঘণ্টার মধ্যে</b> আপনার সাথে যোগাযোগ করা হবে, ইনশাআল্লাহ।</p>
     <p><b id="appId"></b></p>
-    <p id="mailed" style="display:none">✉️ আপনার ইমেইলে কনফার্মেশন পাঠানো হয়েছে।</p>
     <a class="wa" id="waAfter" href="#" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপেও জানিয়ে দিন</a>
   </section>
 
@@ -254,32 +250,6 @@ const $ = id => document.getElementById(id);
   });
 })();
 
-// অ্যাডমিন প্যানেলের খোলা ব্যাচগুলো কোর্স তালিকায় যোগ করা
-let PICKED = {};   // কোর্সের অপশন -> ব্যাচ
-(async function(){
-  try{
-    const d = await (await fetch(CONFIG.scriptUrl)).json();
-    const list = (d.batches || []).filter(b=>b && b.id && b.name);
-    if(!list.length) return;
-    const sel = $("course"), want = new URLSearchParams(location.search).get("batch");
-    const group = document.createElement("optgroup"); group.label = "নতুন / চলমান ব্যাচ";
-    list.forEach(b=>{
-      const line = [].concat(b.includes || [], String(b.desc || "").split("\n")).find(t=>/^\s*(ফি|fee)\s*[:ঃ]/i.test(t));
-      const fee = line ? line.replace(/^[^:ঃ]*[:ঃ]\s*/,"") : "";
-      const label = b.name + " (" + b.id + ")" + (b.full ? " · আসন পূর্ণ, অপেক্ষমাণ" : "");
-      PICKED[label] = b;
-      CONFIG.courses.push({ name: label, fee: fee });
-      const o = document.createElement("option"); o.value = o.textContent = label; group.appendChild(o);
-    });
-    sel.insertBefore(group, sel.options[1] || null);
-    const hit = Object.keys(PICKED).find(k=>PICKED[k].id === want);
-    if(hit && !sel.value){
-      sel.value = hit; $("mode").value = "ব্যাচ ক্লাস";
-      sel.dispatchEvent(new Event("change"));
-    }
-  }catch(e){ /* তালিকা না এলে আগের কোর্সগুলোই থাকবে */ }
-})();
-
 // কপি বাটন
 document.querySelectorAll(".copy").forEach(btn=>{
   btn.addEventListener("click", async ()=>{
@@ -320,7 +290,6 @@ function collect(){
     phone: normPhone($("phone").value),
     location: $("location").value.trim(),
     course: course,
-    email: $("email").value.trim(),
     mode: $("mode").value,
     note: $("note").value.trim(),
     method: $("method").value,
@@ -338,8 +307,6 @@ function validate(d){
 
   if(d.name.length<3) return "শিক্ষার্থীর নাম লিখুন।";
   if(!/^01[3-9]\d{8}$/.test(d.phone)) return "সঠিক মোবাইল নম্বর দিন (১১ ডিজিট, 01 দিয়ে শুরু)।";
-  if(d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return "ইমেইল ঠিকানাটি সঠিকভাবে লিখুন।";
-  if(PICKED[d.course] && !d.email) return "ইমেইল লিখুন, গ্রুপ লিংক ইমেইলে পাঠানো হবে।";
   if(!d.course) return "একটি কোর্স বাছাই করুন।";
   if(!d.mode) return "ক্লাসের ধরন বাছাই করুন।";
   if(!d.method) return "পেমেন্টের মাধ্যম বাছাই করুন।";
@@ -426,9 +393,7 @@ function sheetData(d){
     "Age": d.age,
     "Student type": d.gender === "ছাত্রী" ? "Girl" : d.gender === "ছাত্র" ? "Boy" : "",
     "Country": d.location,
-    "Course": PICKED[d.course] ? (PICKED[d.course].course || PICKED[d.course].name) : d.course,
-    "Preferred batch": PICKED[d.course] ? PICKED[d.course].id + " · " + PICKED[d.course].name : "",
-    "Email": d.email,
+    "Course": d.course,
     "Class type": d.mode === "ব্যাচ ক্লাস" ? "Batch" : "One-to-one",
     "Message": d.note,
     "Payment method": d.method,
@@ -461,7 +426,6 @@ $("btnSite").addEventListener("click", async ()=>{
       return;
     }
     $("appId").textContent = "আপনার আবেদন নম্বর: " + result.id;
-    if(result.mailed) $("mailed").style.display = "block";
     showSuccess(d);
   }catch(err){
     $("err").textContent = "জমা দিতে সমস্যা হয়েছে। ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা হোয়াটসঅ্যাপে পাঠান।";
