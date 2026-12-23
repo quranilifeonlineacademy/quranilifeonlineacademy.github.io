@@ -74,7 +74,7 @@
 
 <main>
   <h1>ভর্তি ফর্ম <span style="font-size:15px;color:var(--muted);font-weight:500">/ Admission</span></h1>
-  <p class="sub">৩টি সহজ ধাপে ভর্তি সম্পন্ন করুন: তথ্য দিন → পেমেন্ট করুন → পেমেন্টের তথ্য জমা দিন।</p>
+  <p class="sub">৩টি সহজ ধাপে ভর্তি সম্পন্ন করুন: তথ্য দিন → পেমেন্ট করুন → TrxID জমা দিন।</p>
 
   <div class="steps">
     <div class="on"><b>১</b>তথ্য</div>
@@ -97,7 +97,7 @@
       <div class="row">
         <div>
           <label for="age">বয়স <small>(ঐচ্ছিক)</small></label>
-          <input id="age" type="text" maxlength="3" inputmode="numeric" placeholder="যেমন: ১০">
+          <input id="age" type="number" min="3" max="99" inputmode="numeric" placeholder="যেমন: ১০">
         </div>
         <div>
           <label for="gender">ছাত্র / ছাত্রী</label>
@@ -166,7 +166,7 @@
       </select>
 
       <label for="amount">কত টাকা পাঠিয়েছেন? *</label>
-      <input id="amount" type="text" maxlength="7" inputmode="numeric" placeholder="টাকার পরিমাণ">
+      <input id="amount" type="number" min="1" inputmode="numeric" placeholder="টাকার পরিমাণ">
       <div class="hint" id="amtHint"></div>
 
       <div class="note" style="margin-top:14px">নিচের <b>দুটির যেকোনো একটি</b> দিলেই হবে। দুটো দিলে যাচাই আরও দ্রুত হয়।</div>
@@ -192,8 +192,8 @@
     <div class="tick">✓</div>
     <h2 style="justify-content:center;color:var(--green-dark)">জাযাকাল্লাহু খাইরান!</h2>
     <p>আপনার ভর্তির তথ্য আমরা পেয়েছি। পেমেন্ট যাচাই করে <b>২৪ ঘণ্টার মধ্যে</b> আপনার সাথে যোগাযোগ করা হবে, ইনশাআল্লাহ।</p>
-    <p><b id="appId"></b></p>
-    <a class="wa" id="waAfter" href="#" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপেও জানিয়ে দিন</a>
+    <a class="wa" id="waAfter" href="#" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপেও জানিয়ে দিন</a><br>
+    <a class="wa" id="groupBtn" href="#" target="_blank" rel="noopener" style="display:none;background:var(--green)">👥 কোর্সের গ্রুপে যুক্ত হোন</a>
   </section>
 
   <footer>Qur'an at home, Imaan in heart</footer>
@@ -211,17 +211,24 @@ const CONFIG = {
   academyNumbers: ["01889012156"],
 
   // Google Apps Script এর Web App URL (সেটআপ শেষে এখানে বসাবেন)
-  scriptUrl: "https://script.google.com/macros/s/AKfycbwnx9SsNdDpU2vU9-IGdsblkjMsPP6cPPvQamXXWRrCT9TwRqIMCg990RN87I2fLxU78A/exec",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbyRClDInwqCRp1oJanKHJG3Kn9RiUj5kpycgMvkrALFtob87VoaYtx6k4ngqV23zIZwhw/exec",
 
-  // 📚 কোর্সের তালিকা: নতুন কোর্স যোগ করতে একটা লাইন কপি করে নাম ও ফি বদলান।
-  // ফি না জানাতে চাইলে fee: "" রাখুন (তখন "ফি জানতে যোগাযোগ করুন" দেখাবে)
+  // 👥 হোয়াটসঅ্যাপ গ্রুপের লিঙ্ক কি ফর্ম জমা দেওয়ার সাথে সাথে ছাত্রকে দেখানো হবে?
+  // false (সুপারিশ): দেখানো হবে না। আপনি পেমেন্ট যাচাই করে নিজে লিঙ্ক পাঠাবেন।
+  // true: জমা দিলেই গ্রুপের বাটন দেখাবে (পেমেন্ট যাচাইয়ের আগেই লিঙ্ক পেয়ে যাবে, ভুয়া ফর্মেও)।
+  showGroupOnSuccess: false,
+
+  // 📚 কোর্সের তালিকা। নতুন কোর্স যোগ করতে একটা লাইন কপি করে বদলান:
+  //   name  = কোর্সের নাম
+  //   fee   = ফি (যেমন "১০০০ টাকা"); না জানাতে চাইলে "" রাখুন
+  //   group = ওই কোর্সের হোয়াটসঅ্যাপ গ্রুপের লিঙ্ক (যেমন "https://chat.whatsapp.com/XXXX"); না থাকলে ""
   courses: [
-    { name: "নূরানী কায়দা",  fee: "" },
-    { name: "নাজেরা",         fee: "" },
-    { name: "তাজবিদ",         fee: "" },
-    { name: "হিফজ",           fee: "" },
-    { name: "তাফসীর",         fee: "" },
-    { name: "দোয়া ও মাসনুন আমল", fee: "" }
+    { name: "নূরানী কায়দা",      fee: "", group: "" },
+    { name: "নাজেরা",             fee: "", group: "" },
+    { name: "তাজবীদ",             fee: "", group: "" },
+    { name: "হিফজ",               fee: "", group: "" },
+    { name: "তাফসীর",             fee: "", group: "" },
+    { name: "দোয়া ও মাসনুন আমল", fee: "", group: "" }
   ]
 };
 /* ============================================================ */
@@ -372,6 +379,10 @@ function showSuccess(d){
   $("form").style.display="none";
   $("success").style.display="block";
   $("waAfter").href = waLink(d);
+  const c = CONFIG.courses.find(x=>x.name===d.course);
+  if(CONFIG.showGroupOnSuccess && c && /^https:\/\/chat\.whatsapp\.com\//.test(c.group||"")){
+    const g = $("groupBtn"); g.href = c.group; g.style.display = "inline-block";
+  }
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -382,29 +393,6 @@ $("btnWa").addEventListener("click", ()=>{
   if(d.website) return; // স্প্যাম
   window.open(waLink(d), "_blank");
 });
-
-// আগের ব্যাকএন্ডের "Admission" ট্যাবের কলাম অনুযায়ী তথ্য সাজানো
-function sheetData(d){
-  const intl = n => /^01\d{9}$/.test(n) ? "+88"+n : n;          // শুরুর 0 যেন না হারায়
-  const text = v => /^\d+(E\d+)?$/.test(v) ? "'"+v : v;        // লম্বা সংখ্যা যেন না বদলায়
-  const all = {
-    "Student full name": d.name,
-    "WhatsApp": intl(d.phone),
-    "Age": d.age,
-    "Student type": d.gender === "ছাত্রী" ? "Girl" : d.gender === "ছাত্র" ? "Boy" : "",
-    "Country": d.location,
-    "Course": d.course,
-    "Class type": d.mode === "ব্যাচ ক্লাস" ? "Batch" : "One-to-one",
-    "Message": d.note,
-    "Payment method": d.method,
-    "Amount": d.amount,
-    "Payment mobile/account": d.sender.length === 11 ? intl(d.sender) : text(d.sender),
-    "TrxID": text(d.trx)
-  };
-  const body = new URLSearchParams({ form: "admission" });
-  for(const k in all) body.append(k, all[k]);
-  return body;
-}
 
 // ওয়েবসাইটে জমা দিন (Google Sheet এ যাবে)
 $("btnSite").addEventListener("click", async ()=>{
@@ -418,14 +406,11 @@ $("btnSite").addEventListener("click", async ()=>{
   }
   const btn = $("btnSite"); btn.disabled = true; btn.textContent = "জমা হচ্ছে...";
   try{
-    const res = await fetch(CONFIG.scriptUrl, { method:"POST", body: sheetData(d) });
-    const result = await res.json();
-    if(!result.ok){
-      $("err").textContent = "জমা হয়নি। অনুগ্রহ করে হোয়াটসঅ্যাপে পাঠান।";
-      btn.disabled = false; btn.textContent = "✅ ওয়েবসাইটে জমা দিন";
-      return;
-    }
-    $("appId").textContent = "আপনার আবেদন নম্বর: " + result.id;
+    await fetch(CONFIG.scriptUrl, {
+      method:"POST", mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify(d)
+    });
     showSuccess(d);
   }catch(err){
     $("err").textContent = "জমা দিতে সমস্যা হয়েছে। ইন্টারনেট দেখে আবার চেষ্টা করুন, অথবা হোয়াটসঅ্যাপে পাঠান।";
