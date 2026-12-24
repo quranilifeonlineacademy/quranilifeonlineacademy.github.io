@@ -1060,8 +1060,8 @@ header .brand>span{display:inline!important}
    <h1><span class="shn gw">QURANI LIFE</span><br><span class="shn ga">ONLINE ACADEMY</span></h1>
    <p class="tag" data-bn="আপনার ঘরেই জ্বলে উঠুক কুরআনের আলো">Let the light of the Qur'an shine in your home</p>
    <p class="desc" data-bn="সন্তানের কণ্ঠে শুদ্ধ তিলাওয়াত, এর চেয়ে বড় প্রশান্তি আর কী হতে পারে? অভিজ্ঞ শিক্ষকের তত্ত্বাবধানে one-to-one live class, বাংলাদেশ কিংবা প্রবাস থেকে।">What could bring more peace than pure recitation in your child's voice? One-to-one live classes with experienced teachers, from Bangladesh or abroad.</p>
-   <div class="chips" id="heroChips"></div>
-   <div class="cta"><a class="btn b-gold" href="#admission" data-bn="ভর্তি হতে চাই">Apply now</a><a class="btn b-line" href="#courses" data-bn="কোর্সগুলো দেখুন">View courses</a></div>
+   <div class="chips" id="heroChips" style="display:none"></div>
+   <div class="cta"><a class="btn b-gold" href="#admission" data-bn="ভর্তি হতে চাই">Apply now</a><a class="btn b-line" href="#trial" data-bn="ফ্রি ট্রায়াল">Free trial</a></div>
    <p class="trial"><span data-bn="ফ্রি ট্রায়াল ক্লাস চালু আছে ·">Free trial class available ·</span> <a href="https://wa.me/8801889012156">+880 1889-012156</a></p>
   </div>
   <div class="arch">
@@ -1119,7 +1119,7 @@ header .brand>span{display:inline!important}
    <div class="row"><label><span data-bn="শিক্ষার্থীর নাম">Student's name</span> <span class="req">*</span><input name="Student name" required></label><label><span data-bn="বয়স">Age</span> <span class="req">*</span><input name="Age" inputmode="numeric" required></label></div>
    <div class="row"><label><span data-bn="অভিভাবকের নাম">Guardian's name</span><input name="Guardian name"></label><label><span data-bn="বর্তমান দেশ">Country of residence</span> <span class="req">*</span><select name="Country" class="countrySel" required></select></label></div>
    <label><span data-bn="WhatsApp নম্বর">WhatsApp number</span> <span class="req">*</span><span class="hint" data-bn="কান্ট্রি কোড সহ">With country code</span><input name="WhatsApp" type="tel" inputmode="tel" required pattern="\+?[0-9 \-]{10,18}" class="phone"></label>
-   <label><span data-bn="ইমেইল">Email</span> <span class="req">*</span><span class="hint" data-bn="কনফার্মেশন, ক্লাসের আপডেট ও রিপোর্ট ইমেইলে যাবে">We will send the confirmation and updates by email</span><input name="Email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" required></label>
+   <label><span data-bn="ইমেইল">Email</span><span class="hint" data-bn="না থাকলে খালি রাখুন">Optional</span><input name="Email" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com"></label>
    <fieldset><span class="lbl"><span data-bn="শিক্ষার্থী">Student</span> <span class="req">*</span></span><div class="radios"><label><input type="radio" name="Student type" value="Boy" required><span data-bn="ছেলে">Boy</span></label><label><input type="radio" name="Student type" value="Girl"><span data-bn="মেয়ে">Girl</span></label><label><input type="radio" name="Student type" value="Adult (male)"><span data-bn="বড় (পুরুষ)">Adult (male)</span></label><label><input type="radio" name="Student type" value="Adult (female)"><span data-bn="বড় (মহিলা)">Adult (female)</span></label></div></fieldset>
    <fieldset><span class="lbl"><span data-bn="ক্লাসের ধরন">Class type</span> <span class="req">*</span></span><div class="radios"><label><input type="radio" name="Class type" value="One-to-one" required><span data-bn="One-to-one (একক)">One-to-one</span></label><label><input type="radio" name="Class type" value="Batch"><span data-bn="ব্যাচ (ছোট গ্রুপ)">Batch (small group)</span></label></div></fieldset>
    <label class="batchpick" hidden><span data-bn="কোন ব্যাচে ভর্তি হতে চান?">Which batch would you like to join?</span><select name="Preferred batch"></select></label>
@@ -1834,7 +1834,7 @@ const rvCheck=()=>{const h=innerHeight;document.querySelectorAll('.rv:not(.in)')
 
 setLang(store.get('ql-lang')||'bn');syncThemeIcon();
 const savedC=store.get('ql-country');
-if(!savedC)setTimeout(()=>{modal.hidden=false},1200);else if(savedC!=='skip')$$('form[data-form] .countrySel').forEach(s=>{s.value=savedC;applyCountry(s.form,savedC)});
+if(!savedC){const sec=$('#courses');if(sec&&'IntersectionObserver' in window){let t;const io=new IntersectionObserver(a=>{clearTimeout(t);if(a[0].isIntersecting)t=setTimeout(()=>{io.disconnect();if(!store.get('ql-country'))modal.hidden=false},3000)},{rootMargin:'-30% 0px'});io.observe(sec)}}else if(savedC!=='skip')$$('form[data-form] .countrySel').forEach(s=>{s.value=savedC;applyCountry(s.form,savedC)});
 setInterval(renderClocks,30000);startAuto();route();
 }
 </script>
