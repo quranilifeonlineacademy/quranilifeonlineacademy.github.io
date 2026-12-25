@@ -773,8 +773,10 @@ html,body{overflow-x:clip;max-width:100%}
 .brand{flex:none}
 .brand img{flex:none;width:60px;height:56px;padding:2px;border-radius:14px;background:#fff;object-fit:contain}
 header.top .bar .wrap>:not(.brand):not(.nav):not(.btn){transition:border-color .25s,box-shadow .25s,transform .25s,background .25s}
+header.top .bar .wrap>.adm>#qmTrig{transition:border-color .25s,box-shadow .25s,transform .25s,background .25s}
 @media(hover:hover){
-header.top .bar .wrap>:not(.brand):not(.nav):not(.btn):hover{border-color:#E0B415!important;box-shadow:0 0 0 3px rgba(224,180,21,.22),inset 0 0 0 1.5px #E0B415;transform:translateY(-1px)}
+header.top .bar .wrap>:not(.brand):not(.nav):not(.btn):not(.adm):hover{border-color:#E0B415!important;box-shadow:0 0 0 3px rgba(224,180,21,.22);transform:translateY(-1px)}
+header.top .bar .wrap>.adm>#qmTrig:hover{border-color:#E0B415;box-shadow:0 0 0 3px rgba(224,180,21,.22);transform:translateY(-1px)}
 }
 @media(max-width:600px){
 .bar .wrap{flex-wrap:wrap;gap:6px}
