@@ -21,10 +21,17 @@
     '.admitem b{display:block;font-size:14.5px}',
     '.admitem small{display:block;font-size:12px;opacity:.8;font-weight:500}',
     '@media(min-width:601px){.bar .lang,.bar a.tool.login,.admbtn{min-width:96px}}',
-    '@media(max-width:600px){.admbtn{padding:0 10px;gap:5px;font-size:13px}.admbtn svg{width:17px;height:17px}',
-    '.admpop{left:12px;right:12px;width:auto;padding:14px;gap:12px;border-radius:18px}',
-    '.admitem{min-height:84px;padding:12px 16px;gap:16px}.admitem svg{width:30px;height:30px}',
-    '.admitem b{font-size:18px}.admitem small{font-size:14px}}',
+    /* phones: the button never shrinks, and the menu opens as a white card in the logo colours */
+    '@media(max-width:600px){',
+    '.bar .wrap>.adm{display:flex!important;flex:0 0 auto!important;width:max-content!important;gap:6px}',
+    '.bar .wrap>.adm>#qmTrig{margin:0;flex:none}',
+    '.bar .wrap>.adm>.admbtn{flex:0 0 auto!important;min-width:max-content;padding:0 10px;gap:5px;font-size:13px;white-space:nowrap}.admbtn svg{width:17px;height:17px;flex:none}',
+    '.admpop{left:12px;right:12px;width:auto;box-sizing:border-box;padding:14px;gap:12px;border-radius:18px;background:#fff;border:2px solid #E0B415;box-shadow:0 22px 44px -16px rgba(0,0,0,.45);z-index:1000}',
+    '.admitem{min-height:80px;padding:12px 16px;gap:16px;color:#00582F;background:#F1F8F3;border:1px solid #CFE3D6}',
+    '.admitem:hover,.admitem:focus-visible{background:#FFF7DA;border-color:#E0B415}',
+    '.admitem svg{width:30px;height:30px;color:#B8900C}',
+    '.admitem b{font-size:18px;color:#00582F}.admitem small{font-size:14px;color:#47604F;opacity:1}',
+    '}',
     /* 1200-1279px: keep the old behaviour (links inside the 3-line menu), not enough room */
     '@media(min-width:1200px) and (max-width:1279px){.nav:not(.open){display:none!important}}',
     /* 1280-1360px: show the main links directly in the header */
@@ -90,7 +97,8 @@
     function setLang() {
       var isBn = document.documentElement.lang === 'bn';
       TXT.forEach(function (t) {
-        var el = d.querySelector(t[0]);
+        /* the menu can sit outside #admMenu on phones */
+        var el = d.querySelector(t[0]) || p.querySelector(t[0].replace('.admitem', '.admitem'));
         if (el) el.textContent = isBn ? t[2] : t[1];
       });
     }
@@ -106,6 +114,14 @@
     b.addEventListener('click', function (e) {
       e.stopPropagation();
       var opening = p.hidden;
+      if (opening) {
+        /* phones: put the card directly on the page so the header cannot cut it off */
+        var phone = window.matchMedia('(max-width:600px)').matches;
+        (phone ? document.body : d).appendChild(p);
+        var head = document.querySelector('header');
+        p.style.top = phone && head ? Math.max(12, head.getBoundingClientRect().bottom + 10) + 'px' : '';
+        p.style.maxHeight = phone ? 'calc(100vh - ' + p.style.top + ' - 12px)' : '';
+      }
       p.hidden = !opening;
       b.setAttribute('aria-expanded', opening ? 'true' : 'false');
     });
@@ -121,7 +137,7 @@
     });
 
     document.addEventListener('click', function (e) {
-      if (!d.contains(e.target)) close();
+      if (!d.contains(e.target) && !p.contains(e.target)) close();
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') close();
