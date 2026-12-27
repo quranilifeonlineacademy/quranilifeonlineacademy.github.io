@@ -26,12 +26,14 @@
     '.bar .wrap>.adm{display:flex!important;flex:0 0 auto!important;width:max-content!important;gap:6px}',
     '.bar .wrap>.adm>#qmTrig{margin:0;flex:none}',
     '.bar .wrap>.adm>.admbtn{flex:0 0 auto!important;min-width:max-content;padding:0 10px;gap:5px;font-size:13px;white-space:nowrap}.admbtn svg{width:17px;height:17px;flex:none}',
-    '.admpop{left:12px;right:12px;width:auto;box-sizing:border-box;padding:14px;gap:12px;border-radius:18px;background:#fff;border:2px solid #E0B415;box-shadow:0 22px 44px -16px rgba(0,0,0,.45);z-index:1000}',
+    '}',
+    /* the white card: same look on phone and computer */
+    '.admpop{width:min(360px,calc(100vw - 24px));box-sizing:border-box;padding:14px;gap:12px;border-radius:18px;background:#fff;border:2px solid #E0B415;box-shadow:0 22px 44px -16px rgba(0,0,0,.45);z-index:1000}',
     '.admitem{min-height:80px;padding:12px 16px;gap:16px;color:#00582F;background:#F1F8F3;border:1px solid #CFE3D6}',
     '.admitem:hover,.admitem:focus-visible{background:#FFF7DA;border-color:#E0B415}',
     '.admitem svg{width:30px;height:30px;color:#B8900C}',
     '.admitem b{font-size:18px;color:#00582F}.admitem small{font-size:14px;color:#47604F;opacity:1}',
-    '}',
+    '@media(max-width:600px){.admpop{left:12px;right:12px;width:auto}}',
     /* 1200-1279px: keep the old behaviour (links inside the 3-line menu), not enough room */
     '@media(min-width:1200px) and (max-width:1279px){.nav:not(.open){display:none!important}}',
     /* 1280-1360px: show the main links directly in the header */
