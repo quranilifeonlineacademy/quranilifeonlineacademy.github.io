@@ -336,6 +336,32 @@ async function tafsir(k){const [s,a]=k.split(':').map(Number);const c=chap(s);
   if(x==='n'){const nk=a<(c.verses_count||999)?`${s}:${a+1}`:`${s+1}:1`;shut();tafsir(nk)}
   if(x==='p'){const pk=a>1?`${s}:${a-1}`:`${s-1}:${chap(s-1).verses_count}`;shut();tafsir(pk)}})}
 /* settings */
+/* ---------- অফলাইন ডাউনলোড ---------- */
+const offLabel=()=>{const d=ls('offDone');return d?`✅ নামানো আছে (${bnN(new Date(d.t).toLocaleDateString('en-GB'))}) · অনুবাদ: ${d.langs.map(l=>LANGS[l]?LANGS[l].n:l).join(', ')||'ছাড়া'}. অনুবাদের ভাষা বদলালে আবার নামান।`:'একবার ওয়াইফাইতে নামিয়ে রাখলে ইন্টারনেট ছাড়াই সব সূরা ও পারা পড়া যাবে। আমপারা (পারা ৩০) আগে নামবে।'};
+let OFFB=false;
+async function offlineAll(){
+ if(OFFB)return;
+ if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller){toast('একবার পেজটা রিফ্রেশ করে আবার চেষ্টা করুন');return}
+ if(!navigator.onLine){toast('ইন্টারনেট চালু করুন');return}
+ OFFB=true;const st=$('#offSt'),btn=$('#stOff');if(btn)btn.disabled=true;
+ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+ const tr=trIds().length?'&translations='+trIds().join(','):'';
+ const U=(t,n,p)=>`${QD}/verses/by_${t}/${n}?per_page=50&page=${p}&words=false&mushaf=6&fields=text_indopak,text_indopak_nastaleeq,text_uthmani,text_uthmani_tajweed,page_number,juz_number,chapter_id${tr}`;
+ const jobs=[['juz',30],...Array.from({length:114},(_,i)=>['chapter',i+1]),...Array.from({length:29},(_,i)=>['juz',i+1])];
+ /* দোয়া ও আমল পাতার আয়াত */
+ const SU="1 101:8-11 104:4-9 105 106 107 108 109 110 111 14:15-17 14:49-50 17:110-111 19:4 20:97 21:35 22:19-22 23:115-118 29:24 2:1-5 2:163 2:255 2:255-257 2:266 2:284-286 2:285-286 35:36-37 37:1-11 37:7-10 3:18 3:181 3:190-200 3:26-27 44:43-50 55:33-40 56:51-55 59:21-24 5:37 67 67:5-9 6:128 72:1-4 72:8-9 7:54-56 85:10 8:50 92:14-16 94".split(' ');
+ const dq=new Set();SU.forEach(k=>{const [n,rg]=k.split(':');const a=rg?+rg.split('-')[0]:1;const p0=Math.max(1,Math.ceil(a/50));dq.add(n+'|'+p0);if(!rg)for(let q=2;q<=3;q++)dq.add(n+'|'+q)});
+ dq.forEach(x=>{const [n,pg]=x.split('|');jobs.push(['raw',`https://api.qurancdn.com/api/qdc/verses/by_chapter/${n}?per_page=50&page=${pg}&words=false&fields=text_indopak`])});
+ '2:152 2:153 2:186 2:201 2:286 3:139 3:185 13:28 14:7 17:24 20:114 21:87 25:63 29:69 33:41 39:53 40:60 49:10 49:13 55:13 57:4 59:22 65:3 67:2 93:5 94:5 94:6 99:7 103:3 112:1'.split(' ').forEach(k=>['161','20'].forEach(t=>jobs.push(['raw',`https://api.quran.com/api/v4/verses/by_key/${k}?translations=${t}&fields=text_uthmani`])));
+ let done=0,fail=0;const say=()=>{if(st)st.textContent=`নামছে... ${bnN(done)}/${bnN(jobs.length)}${fail?' · '+bnN(fail)+'টা বাকি':''}। পেজ বন্ধ করবেন না।`};
+ const one=async([t,n])=>{try{if(t==='raw'){const r=await fetch(n);if(!r.ok)throw 0;await r.arrayBuffer()}else{let p=1,tot=1;do{const r=await fetch(U(t,n,p));if(!r.ok)throw 0;const d=await r.json();tot=d.pagination?d.pagination.total_pages:1;p++}while(p<=tot)}}catch(e){fail++}done++;say()};
+ say();try{await fetch(`${QC}/chapters?language=bn`)}catch(e){}
+ let i=0;const w=async()=>{while(i<jobs.length)await one(jobs[i++])};await Promise.all([w(),w(),w()]);
+ OFFB=false;if(btn)btn.disabled=false;
+ if(fail){if(st)st.textContent=`${bnN(fail)}টা নামেনি। ইন্টারনেট ঠিক থাকলে আবার বোতাম চাপুন।`;toast('কিছু অংশ নামেনি, আবার চেষ্টা করুন')}
+ else{ls('offDone',{t:Date.now(),langs:[...S.langs]});if(st)st.textContent=offLabel();toast('✅ কুরআন অফলাইনের জন্য নামানো হয়েছে')}
+}
+window.addEventListener('offline',()=>toast('অফলাইন: নামানো সূরা পড়া যাবে'));
 function settings(){const o=sheet(`<h3>সেটিংস</h3>
  <div class="fld">লিপি<select id="stScript"><option value="indopak">হাফেজি (ইন্দোপাক)</option><option value="uthmani">উসমানী</option></select></div>
  <div class="fld">ফন্ট<select id="stFont"></select></div>
@@ -346,7 +372,10 @@ function settings(){const o=sheet(`<h3>সেটিংস</h3>
  <div class="sec">অনুবাদের ভাষা (সর্বোচ্চ ৩টি)</div><div class="chips" id="stLangs">${Object.entries(LANGS).map(([k,v])=>`<label><input type="checkbox" value="${k}"${S.langs.includes(k)?' checked':''}> ${esc(v.n)}</label>`).join('')}</div>
  <div class="fld">রাতের মোড (ডার্ক)<label class="tg"><input type="checkbox" id="stDk"><span></span></label></div>
  <div class="fld">অটো স্ক্রলের গতি<input type="range" id="stSp" min="1" max="8"></div>
+ <div class="sec">অফলাইনে পড়া (ইন্টারনেট ছাড়া)</div>
+ <div class="fld" style="display:block"><button class="btn full" type="button" id="stOff">📥 কুরআন ফোনে নামিয়ে রাখুন</button><div id="offSt" style="margin-top:8px;font-size:13px;opacity:.8;line-height:1.6">${esc(offLabel())}</div></div>
  <button class="btn full" type="button" id="stOk">ঠিক আছে</button>`);
+ $('#stOff').onclick=offlineAll;
  const sf=()=>{$('#stFont').innerHTML=FONTS[S.script].map(f=>`<option value="${esc(f[0])}">${esc(f[1])}</option>`).join('');$('#stFont').value=S.font};
  $('#stScript').value=S.script;sf();$('#stAr').value=S.ar;$('#stTr').value=S.trs;$('#stTj').checked=S.tj;$('#stTrO').checked=S.tr;$('#stSp').value=S.spd;$('#stScript').disabled=false;
  let dirty=false;const mark=()=>{dirty=true;save();apply()};
