@@ -13,7 +13,7 @@
     '.adm{position:relative;flex:none}',
     '.admbtn{width:auto;padding:0 12px;gap:7px;display:inline-flex;align-items:center;justify-content:center;font:700 13.5px var(--body)}',
     '.admbtn svg{width:18px;height:18px}',
-    '.admpop{position:absolute;right:0;top:calc(100% + 10px);z-index:70;width:min(290px,86vw);display:grid;gap:8px;padding:10px;background:var(--deep2);border:1px solid rgba(255,255,255,.28);border-radius:14px;box-shadow:0 24px 44px -18px rgba(0,0,0,.6)}',
+    '.admpop{position:fixed;right:14px;top:calc(var(--hdh,107px) + 10px);z-index:70;width:min(320px,calc(100vw - 24px));max-height:calc(100vh - var(--hdh,107px) - 24px);overflow:auto;display:grid;gap:8px;padding:10px;background:var(--deep2);border:1px solid rgba(255,255,255,.28);border-radius:14px;box-shadow:0 24px 44px -18px rgba(0,0,0,.6)}',
     '.admpop[hidden]{display:none}',
     '.admitem{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);color:#fff;text-decoration:none;transition:border-color .2s,background .2s,box-shadow .2s}',
     '.admitem:hover,.admitem:focus-visible{border-color:#E0B415;background:rgba(255,255,255,.1);box-shadow:0 0 0 3px rgba(224,180,21,.2)}',
@@ -21,7 +21,10 @@
     '.admitem b{display:block;font-size:14.5px}',
     '.admitem small{display:block;font-size:12px;opacity:.8;font-weight:500}',
     '@media(min-width:601px){.bar .lang,.bar a.tool.login,.admbtn{min-width:96px}}',
-    '@media(max-width:600px){.admbtn{width:38px;padding:0}.admbtn span{display:none}}',
+    '@media(max-width:600px){.admbtn{padding:0 10px;gap:5px;font-size:13px}.admbtn svg{width:17px;height:17px}',
+    '.admpop{left:12px;right:12px;width:auto;padding:14px;gap:12px;border-radius:18px}',
+    '.admitem{min-height:84px;padding:12px 16px;gap:16px}.admitem svg{width:30px;height:30px}',
+    '.admitem b{font-size:18px}.admitem small{font-size:14px}}',
     /* 1200-1279px: keep the old behaviour (links inside the 3-line menu), not enough room */
     '@media(min-width:1200px) and (max-width:1279px){.nav:not(.open){display:none!important}}',
     /* 1280-1360px: show the main links directly in the header */
@@ -75,6 +78,25 @@
 
     var b = document.getElementById('admBtn');
     var p = document.getElementById('admPop');
+
+    /* keep the words in the current language (the site's own translator does not know this menu) */
+    var TXT = [
+      ['#admBtn span', 'Admission', 'ভর্তি'],
+      ['.admitem:nth-child(1) b', 'Student admission', 'স্টুডেন্ট ভর্তি'],
+      ['.admitem:nth-child(1) small', 'Go to the admission form', 'ভর্তি ফরমে যান'],
+      ['.admitem:nth-child(2) b', 'Teacher apply', 'টিচার আবেদন'],
+      ['.admitem:nth-child(2) small', 'Go to the teacher form', 'শিক্ষক আবেদন ফরমে যান']
+    ];
+    function setLang() {
+      var isBn = document.documentElement.lang === 'bn';
+      TXT.forEach(function (t) {
+        var el = d.querySelector(t[0]);
+        if (el) el.textContent = isBn ? t[2] : t[1];
+      });
+    }
+    setLang();
+    new MutationObserver(function () { setTimeout(setLang, 0); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
     function close() {
       p.hidden = true;

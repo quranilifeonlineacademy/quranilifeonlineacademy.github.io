@@ -19,14 +19,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri
 button{font-family:inherit}
 [hidden]{display:none!important}
 header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 6px 20px -12px rgba(0,0,0,.5)}
-.hd{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
+.hd{max-width:min(1600px,100%);margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 12px}
 .hd .logo{flex:none;display:block;line-height:0}
 .hd .logo img{height:44px;width:auto;aspect-ratio:400/345;object-fit:contain;border-radius:10px;background:#fff;padding:3px;box-sizing:content-box}
 .hd .ib{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:19px;cursor:pointer;text-decoration:none}
 .hd .t{flex:1;min-width:0}.hd .t b{display:block;font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd .t small{display:block;color:#F2C832;font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd .site{flex:none;color:#fff;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);border-radius:999px;padding:7px 12px;font:600 13.5px "Hind Siliguri";text-decoration:none}
 @media(max-width:520px){.hd .site,.hd #thm{display:none}.hd .logo img{height:38px}.hd{gap:6px;padding:8px 10px}}
-.wrap{max-width:980px;margin:0 auto;padding:12px 12px 120px}
+.wrap{max-width:min(1600px,100%);margin:0 auto;padding:12px clamp(10px,2vw,32px) 120px}
 /* list view */
 .qk{display:flex;gap:8px;margin:4px 0 10px}
 .qk button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 14.5px "Hind Siliguri";cursor:pointer}
