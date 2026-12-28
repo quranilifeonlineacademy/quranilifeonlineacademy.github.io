@@ -6,6 +6,7 @@ const css=`
 #qmTrig.lite{border-color:#DCE8E0;background:#F1F6F2;color:#14221B}
 #qmTrig.on{background:#E0B415;border-color:#E0B415;color:#14221B}
 #qmTrig[hidden]{display:none!important}
+@media(max-width:380px){#sticky{padding-left:46px!important;gap:6px!important}}
 #qmTrig.fl{position:fixed;left:12px;top:60%;z-index:2147483000;width:46px;height:46px;margin:0;border-radius:50%;border:2px solid #E0B415;background:linear-gradient(150deg,#00703A,#00552C);color:#fff;box-shadow:0 8px 20px -8px rgba(0,40,20,.7);touch-action:none;font-size:20px}#qmTrig.fl.on{background:#E0B415;color:#14221B}
 #qmCv{position:fixed;inset:0;z-index:2147482990;touch-action:none}
 #qmCv.hand{pointer-events:none}
@@ -144,7 +145,7 @@ function flyR(){const g=S.fly;if(!g||bar.hidden){fly.hidden=true;return}let h=''
 /* draggable panel and mini button; position remembered per device size */
 const PK=k=>'qm2_pos_'+k+(DK()?'_d':'_m');
 function place(el,k){if(el.hidden)return;let p=null;try{p=JSON.parse(localStorage.getItem(PK(k)))}catch(x){}
- const w=el.offsetWidth,h=el.offsetHeight;if(!p)p=k==='b'?{x:innerWidth-w-6,y:PH()?innerHeight-h-80:(innerHeight-h)/2}:k==='t'?{x:10,y:Math.round(innerHeight*.55)}:{x:innerWidth-62,y:innerHeight-150};
+ const w=el.offsetWidth,h=el.offsetHeight;if(!p)p=k==='b'?{x:innerWidth-w-6,y:PH()?innerHeight-h-80:(innerHeight-h)/2}:k==='t'?{x:8,y:innerHeight-h-8}:{x:innerWidth-62,y:innerHeight-150};
  p.x=Math.max(4,Math.min(innerWidth-w-4,p.x));p.y=Math.max(4,Math.min(innerHeight-h-4,p.y));el.style.left=p.x+'px';el.style.top=p.y+'px'}
 function drag(el,k,handle,onTap){let d=null;handle.addEventListener('pointerdown',e=>{if(handle===bar&&e.target.closest('button,input'))return;d={sx:e.clientX,sy:e.clientY,x:el.offsetLeft,y:el.offsetTop,m:false};try{handle.setPointerCapture(e.pointerId)}catch(x){}});
  handle.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(Math.abs(dx)+Math.abs(dy)>5)d.m=true;if(!d.m)return;e.preventDefault();if(S.fly||!menu.hidden){S.fly=null;fly.hidden=true;menu.hidden=true}
