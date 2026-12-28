@@ -5,11 +5,13 @@ const css=`
 #qmTrig{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:inherit;font-size:19px;cursor:pointer;display:inline-grid;place-items:center;padding:0;margin:0 3px;vertical-align:middle}
 #qmTrig.lite{border-color:#DCE8E0;background:#F1F6F2;color:#14221B}
 #qmTrig.on{background:#E0B415;border-color:#E0B415;color:#14221B}
-#qmTrig.fl{position:fixed;top:10px;left:10px;z-index:2147483000;box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+#qmTrig.fl{position:fixed;left:12px;top:60%;z-index:2147483000;width:46px;height:46px;margin:0;border-radius:50%;border:2px solid #E0B415;background:linear-gradient(150deg,#00703A,#00552C);color:#fff;box-shadow:0 8px 20px -8px rgba(0,40,20,.7);touch-action:none;font-size:20px}#qmTrig.fl.on{background:#E0B415;color:#14221B}
 #qmCv{position:fixed;inset:0;z-index:2147482990;touch-action:none}
 #qmCv.hand{pointer-events:none}
 #qmCv[hidden],#qmBar[hidden],#qmBoard[hidden],#qmShot[hidden],#qmDot[hidden]{display:none}
 #qmBoard{position:fixed;inset:0;z-index:2147482980}
+#qmBoard.i{background-color:#000;background-repeat:no-repeat;background-position:center;background-size:contain}
+#qmFs{position:fixed;z-index:2147483006;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:16px;background:#00703A;color:#fff;font:700 18px 'Hind Siliguri',sans-serif;padding:16px 22px;box-shadow:0 16px 40px -10px rgba(0,0,0,.6);cursor:pointer}
 #qmBoard.w{background:#FDFDF8;background-image:linear-gradient(rgba(0,85,44,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,85,44,.06) 1px,transparent 1px);background-size:32px 32px}
 #qmBoard.b{background:#1E3A2B;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:6px 6px;box-shadow:inset 0 0 0 14px #6B4A2B,inset 0 0 0 18px #4a3320}
 #qmBar{position:fixed;z-index:2147483001;display:flex;flex-direction:column;align-items:center;gap:4px;width:46px;box-sizing:border-box;padding:4px 5px 6px;background:rgba(30,31,32,.58);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 10px 28px -12px rgba(0,0,0,.55);font:600 12px "Hind Siliguri",sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
@@ -24,7 +26,8 @@ const css=`
 #qmBar .cur{display:block;border-radius:50%;border:2px solid #fff}
 #qmBar.c{width:40px;padding:3px 3px 5px;gap:3px}
 #qmBar.c button{width:31px;height:31px;font-size:15px}
-#qmBar.p{display:grid;grid-template-columns:repeat(5,31px);width:auto;gap:5px;padding:2px 8px 8px;border-radius:20px}
+#qmBar.c2{display:grid;grid-template-columns:repeat(2,34px);width:auto;gap:4px;padding:4px 7px 7px;border-radius:18px}#qmBar.c2 .drag{grid-column:1/-1;justify-self:center}#qmBar.c2 .sep{grid-column:1/-1;width:100%}
+#qmBar.p{display:grid;grid-template-columns:repeat(6,31px);width:auto;gap:5px;padding:2px 8px 8px;border-radius:20px}
 #qmBar.p .drag{grid-column:1/-1;justify-self:center}
 #qmBar.p .sep{display:none}
 #qmBar.p button{width:31px;height:31px;font-size:15px}
@@ -59,29 +62,25 @@ const css=`
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 const T=(id,html,attrs)=>{const e=document.createElement(id);if(html!=null)e.innerHTML=html;Object.assign(e,attrs||{});return e};
-/* trigger button lives in the page header; nothing floats until it is pressed */
-const fab=T('button','✏️',{id:'qmTrig',type:'button',title:'মার্কার / বোর্ড / স্ক্রিনশট'});
-function placeTrig(){const h=document.querySelector('header');if(!h){fab.classList.add('fl');document.body.appendChild(fab);return}
- const bs=h.querySelectorAll('.hb,button,a.btn');const vb=[...bs].filter(b=>b.offsetParent&&b.getBoundingClientRect().width>0);const btn=vb[vb.length-1]||bs[bs.length-1];const box=btn?btn.parentElement:h;
- const bg=getComputedStyle(h).backgroundColor;const m=bg.match(/\d+/g);if(m&&(+m[0]+ +m[1]+ +m[2])>600)fab.classList.add('lite');
- box.insertBefore(fab,btn&&btn.parentElement===box?btn:null)}
+/* trigger button floats at the side and can be dragged */
+const fab=T('button','✏️',{id:'qmTrig',type:'button',title:'মার্কার / বোর্ড / স্ক্রিনশট (ধরে টেনে সরানো যায়)'});
+function placeTrig(){fab.classList.add('fl');document.body.appendChild(fab);place(fab,'t');drag(fab,'t',fab,()=>toggle())}
 const board=T('div',null,{id:'qmBoard',hidden:true});
 const cv=T('canvas',null,{id:'qmCv',hidden:true});
 const bar=T('div',null,{id:'qmBar',hidden:true});
 const fly=T('div',null,{id:'qmFly',hidden:true});
 const dot=T('button','✏️',{id:'qmDot',type:'button',hidden:true,title:'টুলস খুলুন'});
 const canScreen=!!(navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);
-const menu=T('div',`<button type="button" data-s="area">✂️ নির্দিষ্ট জায়গা</button><button type="button" data-s="view">🖥️ যতটুকু স্ক্রিনে দেখা যাচ্ছে</button><button type="button" data-s="full">📄 পুরো পেজ (উপর থেকে নিচ)</button><button type="button" data-s="screen" ${canScreen?'':'disabled'}>💻 পুরো কম্পিউটার স্ক্রিন (টাস্কবার, ট্যাবসহ)${canScreen?'':' · শুধু কম্পিউটারে'}</button>`,{id:'qmShot',hidden:true});
+const menu=T('div',`<button type="button" data-s="area">✂️ নির্দিষ্ট জায়গা</button><button type="button" data-s="view">🖥️ যতটুকু স্ক্রিনে দেখা যাচ্ছে</button><button type="button" data-s="full">📄 পুরো পেজ (উপর থেকে নিচ)</button><button type="button" data-s="mark" ${canScreen?'':'disabled'}>🖊️ পুরো কম্পিউটার স্ক্রিনে দাগ দিন (ট্যাব, টাস্কবারসহ)${canScreen?'':' · শুধু কম্পিউটারে'}</button><button type="button" data-s="screen" ${canScreen?'':'disabled'}>💻 পুরো কম্পিউটার স্ক্রিন (টাস্কবার, ট্যাবসহ)${canScreen?'':' · শুধু কম্পিউটারে'}</button>`,{id:'qmShot',hidden:true});
 const tip=T('div','',{className:'qmTip'});
 document.body.append(board,cv,bar,fly,dot,menu,tip);
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placeTrig);else placeTrig();
 const ctx=cv.getContext('2d');
 const COLS=['#FFFFFF','#111111','#E25544','#F4C343','#66AC5B','#4EA6EC','#8C6CF2'];
 const GRID=(()=>{const a=[],L=[16,30,46,60,76,90],H=[355,18,40,110,178,212,240,270,322];L.forEach((l,r)=>{a.push(`hsl(0,0%,${[0,16,36,64,85,100][r]}%)`);H.forEach(h=>a.push(`hsl(${h},${l>80?90:82}%,${l}%)`))});return a})();
-const S={tool:'pen',col:COLS[2],grid:false,w:4,board:'',mini:false,fly:null,flyW:false,last:{pen:'pen',shape:'rect'}};const PH=()=>!DK(),CP=()=>PH()||innerHeight<700;
-const GRP=()=>CP()?{pen:['pen','hl','erase'],shape:['line','arrow','rect','circ','text']}:{shape:['line','arrow','rect','circ']};const DK=()=>innerWidth>=760;
+const S={tool:'pen',col:COLS[2],grid:false,w:4,board:'',mini:false,fly:null,flyW:false,last:{pen:'pen',shape:'rect'}};const PH=()=>!DK(),CP=()=>PH();
+const GRP=()=>CP()?{pen:['pen','hl'],shape:['arrow','rect','circ','text']}:{shape:['arrow','rect','circ','text']};const DK=()=>innerWidth>=760;
 let ops=[],redo=[],cur=null,DPR=1;
-const TOOLS=[['hand','✋','সরান / স্ক্রল'],['pen','✏️','কলম'],['hl','🖍️','হাইলাইটার'],['line','／','সোজা দাগ'],['arrow','➜','তীর'],['rect','▭','চারকোনা'],['circ','◯','বৃত্ত'],['text','T','লেখা'],['erase','🧽','মুছুন']];
+const TOOLS=[['hand','✋','সরান / স্ক্রল'],['pen','✏️','কলম'],['hl','🖍️','হাইলাইটার'],['arrow','➜','তীর'],['rect','▭','চারকোনা'],['circ','◯','বৃত্ত'],['text','T','লেখা'],['erase','🧽','মুছুন']];
 /* cursors drawn for each tool */
 const svgCur=(svg,x,y,fb)=>`url("data:image/svg+xml,${encodeURIComponent(svg)}") ${x} ${y}, ${fb}`;
 function cursor(){const c=S.col;const m={
@@ -97,12 +96,11 @@ function ui(){const C=CP(),G=GRP();
  const d=Math.min(20,6+S.w);const colB=B('data-g="col"',`<i class="cur" style="background:${S.col};width:${d}px;height:${d}px"></i>`,'রং ও মোটা / চিকন',S.fly==='col','grp');
  let h=`<span class="drag" title="ধরে টেনে সরান"></span>${B('data-a="undo"','↶','আগের ধাপে যান')}${B('data-a="redo"','↷','পরের ধাপে যান')}<span class="sep"></span>`;
  const bd=B('data-g="board"',S.board==='b'?'🟩':'⬜','হোয়াইট / ব্ল্যাক বোর্ড',!!S.board,'grp'),UR=B('data-a="undo"','↶','আগের ধাপে যান')+B('data-a="redo"','↷','পরের ধাপে যান'),MC=B('data-a="min"','▾','ছোট করুন')+B('data-a="close"','✕','মার্কার বন্ধ');
- if(PH()){bar.innerHTML='<span class="drag" title="ধরে টেনে সরান"></span>'+grp('pen','কলম / হাইলাইটার / মুছুন')+grp('shape','দাগ / তীর / চারকোনা / বৃত্ত / লেখা')+colB+T1('hand')+bd+B('data-a="shot"','📸','স্ক্রিনশট')+UR+MC;bar.className='p'}else{
- if(C)h+=grp('pen','কলম / হাইলাইটার / মুছুন')+grp('shape','দাগ / তীর / চারকোনা / বৃত্ত / লেখা')+colB+T1('hand')+bd+B('data-a="shot"','📸','স্ক্রিনশট');
- else h+=T1('hand')+T1('pen')+T1('hl')+T1('erase')+grp('shape','দাগ / তীর / চারকোনা / বৃত্ত')+T1('text')+colB+'<span class="sep"></span>'+B('data-a="wb"','⬜','হোয়াইট বোর্ড',S.board==='w')+B('data-a="bb"','🟩','ব্ল্যাক বোর্ড',S.board==='b')+B('data-a="shot"','📸','স্ক্রিনশট')+B('data-a="clear"','🗑️','সব মুছুন');
+ if(PH()){bar.innerHTML='<span class="drag" title="ধরে টেনে সরান"></span>'+grp('pen','কলম / হাইলাইটার')+T1('erase')+grp('shape','তীর / চারকোনা / বৃত্ত / লেখা')+colB+T1('hand')+bd+B('data-a="shot"','📸','স্ক্রিনশট')+UR+MC;bar.className='p'}else{
+ h+=T1('hand')+T1('pen')+T1('hl')+T1('erase')+T1('arrow')+T1('rect')+T1('circ')+T1('text')+colB+'<span class="sep"></span>'+B('data-a="wb"','⬜','হোয়াইট বোর্ড',S.board==='w')+B('data-a="bb"','🟩','ব্ল্যাক বোর্ড',S.board==='b')+B('data-a="shot"','📸','স্ক্রিনশট')+B('data-a="clear"','🗑️','সব মুছুন');
  h+='<span class="sep"></span>'+B('data-a="min"','▾','ছোট করুন')+B('data-a="close"','✕','মার্কার বন্ধ');
- bar.innerHTML=h;bar.className=C?'c':''}
- lastMode=PH()?'p':C?'c':'d';
+ bar.innerHTML=h;bar.className=innerHeight<860?'c2':''}
+ lastMode=PH()?'p':innerHeight<860?'c2':'d';
  bar.hidden=cv.hidden||S.mini;dot.hidden=cv.hidden||!S.mini;dot.textContent=ic(S.tool)||'✏️';
  requestAnimationFrame(()=>{place(bar,'b');place(dot,'d');flyR()})}
 /* small pop-out beside the bar: colours then thickness, grouped tools, boards */
@@ -119,7 +117,7 @@ function flyR(){const g=S.fly;if(!g||bar.hidden){fly.hidden=true;return}let h=''
 /* draggable panel and mini button; position remembered per device size */
 const PK=k=>'qm2_pos_'+k+(DK()?'_d':'_m');
 function place(el,k){if(el.hidden)return;let p=null;try{p=JSON.parse(localStorage.getItem(PK(k)))}catch(x){}
- const w=el.offsetWidth,h=el.offsetHeight;if(!p)p=k==='b'?{x:innerWidth-w-6,y:PH()?innerHeight-h-80:(innerHeight-h)/2}:{x:innerWidth-62,y:innerHeight-150};
+ const w=el.offsetWidth,h=el.offsetHeight;if(!p)p=k==='b'?{x:innerWidth-w-6,y:PH()?innerHeight-h-80:(innerHeight-h)/2}:k==='t'?{x:10,y:Math.round(innerHeight*.55)}:{x:innerWidth-62,y:innerHeight-150};
  p.x=Math.max(4,Math.min(innerWidth-w-4,p.x));p.y=Math.max(4,Math.min(innerHeight-h-4,p.y));el.style.left=p.x+'px';el.style.top=p.y+'px'}
 function drag(el,k,handle,onTap){let d=null;handle.addEventListener('pointerdown',e=>{if(handle===bar&&e.target.closest('button,input'))return;d={sx:e.clientX,sy:e.clientY,x:el.offsetLeft,y:el.offsetTop,m:false};try{handle.setPointerCapture(e.pointerId)}catch(x){}});
  handle.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(Math.abs(dx)+Math.abs(dy)>5)d.m=true;if(!d.m)return;e.preventDefault();if(S.fly||!menu.hidden){S.fly=null;fly.hidden=true;menu.hidden=true}
@@ -131,13 +129,13 @@ drag(bar,'b',bar);drag(dot,'d',dot,()=>{S.mini=false;ui()});
 const ox=()=>S.board?0:scrollX,oy=()=>S.board?0:scrollY;
 function size(){DPR=window.devicePixelRatio||1;cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';draw()}
 function say(t){tip.textContent=t;tip.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>tip.classList.remove('on'),2200)}
-function head(c,x1,y1,x2,y2,w){const a=Math.atan2(y2-y1,x2-x1),L=10+w*2.2;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-.45),y2-L*Math.sin(a-.45));c.lineTo(x2-L*Math.cos(a+.45),y2-L*Math.sin(a+.45));c.closePath();c.fill()}
+function head(c,x1,y1,x2,y2,w){const a=Math.atan2(y2-y1,x2-x1),L=14+w*3,s=.5;c.save();c.lineJoin='miter';c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-s),y2-L*Math.sin(a-s));c.lineTo(x2-L*Math.cos(a+s),y2-L*Math.sin(a+s));c.closePath();c.fill();c.restore()}
 function one(c,o){c.save();c.lineCap='round';c.lineJoin='round';c.strokeStyle=c.fillStyle=o.col;c.lineWidth=o.w;
  if(o.t==='erase'){c.globalCompositeOperation='destination-out';c.lineWidth=o.w*4}
  if(o.t==='hl'){c.globalAlpha=.35;c.lineWidth=o.w*4;c.lineCap='square'}
  const p=o.p;if(o.t==='pen'||o.t==='hl'||o.t==='erase'){c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));if(p.length===1)c.lineTo(p[0][0]+.1,p[0][1]);c.stroke()}
  else if(o.t==='text'){c.font=`600 ${12+o.w*2.5}px "Hind Siliguri",sans-serif`;c.textBaseline='top';(o.s||'').split('\n').forEach((l,i)=>c.fillText(l,p[0][0],p[0][1]+i*(16+o.w*2.8)))}
- else{const [a,b]=[p[0],p[p.length-1]];c.beginPath();if(o.t==='line'||o.t==='arrow'){c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();if(o.t==='arrow')head(c,a[0],a[1],b[0],b[1],o.w)}else if(o.t==='rect'){c.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}else{c.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);c.stroke()}}
+ else{const [a,b]=[p[0],p[p.length-1]];c.beginPath();if(o.t==='line'||o.t==='arrow'){if(o.t==='arrow'){const L=14+o.w*3,d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>2){const k=Math.max(0,d-L*.8)/d;c.lineCap='butt';c.lineJoin='miter';c.moveTo(a[0],a[1]);c.lineTo(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k);c.stroke();head(c,a[0],a[1],b[0],b[1],o.w)}}else{c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}}else if(o.t==='rect'){c.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}else{c.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);c.stroke()}}
  c.restore()}
 const vis=()=>ops.filter(o=>!!o.b===!!S.board&&(!o.b||o.b===S.board));
 function draw(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(DPR,0,0,DPR,-ox()*DPR,-oy()*DPR);vis().forEach(o=>one(ctx,o));if(cur)one(ctx,cur)}
@@ -180,8 +178,23 @@ async function viewCanvas(W,H,sc,fc){const ex=UI();const parts=[];const inV=r=>r
 function lib(){return window.htmlToImage?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';s.onload=ok;s.onerror=()=>no(new Error('লাইব্রেরি লোড হয়নি'));document.head.appendChild(s)})}
 function save(c){c.toBlob(bl=>{const u=URL.createObjectURL(bl);const a=document.createElement('a');a.download='qurani-life-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.png';a.href=u;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say('স্ক্রিনশট ডাউনলোড হয়েছে')},'image/png')}
 const UI=()=>[bar,fly,dot,menu,tip,cv,board,fab];
+let IM=null;
+function imRect(){const W=innerWidth,H=innerHeight,r=Math.min(W/IM.iw,H/IM.ih);return{x:(W-IM.iw*r)/2,y:(H-IM.ih*r)/2,w:IM.iw*r,h:IM.ih*r}}
+function imApply(){if(!IM)return;const n=imRect(),o=IM;if(o.w)ops.forEach(q=>{if(q.b==='i')q.p=q.p.map(a=>[(a[0]-o.x)/o.w*n.w+n.x,(a[1]-o.y)/o.h*n.h+n.y])});Object.assign(IM,n)}
+async function screenMark(){menu.hidden=true;if(!canScreen){say('এটা শুধু কম্পিউটারে চলে');return}
+ say('তালিকা থেকে "পুরো স্ক্রিন (Entire screen)" বেছে Share চাপুন');let st;try{st=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'monitor'},audio:false,selfBrowserSurface:'include',monitorTypeSurfaces:'include'})}catch(e){say('বাতিল হয়েছে');return}
+ const hide=[bar,dot,menu,tip,fab,cv,board,fly];hide.forEach(e=>e.style.visibility='hidden');
+ try{const v=document.createElement('video');v.muted=true;v.srcObject=st;await v.play();await new Promise(r=>setTimeout(r,500));const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  const url=c.toDataURL('image/jpeg',.92);const el=new Image();el.src=url;await el.decode();ops=ops.filter(o=>o.b!=='i');redo=[];IM={iw:c.width,ih:c.height,el,x:0,y:0,w:0,h:0};
+  S.board='i';board.className='i';board.style.backgroundImage='url('+url+')';board.hidden=false;imApply();setTool(S.tool==='hand'?'pen':S.tool);S.fly=null;
+  if(S.col==='#FFFFFF')S.col=COLS[2];hide.forEach(e=>e.style.visibility='');draw();ui();
+  const b=T('button','⛶ পুরো স্ক্রিন করে দাগ দিন',{id:'qmFs',type:'button'});b.onclick=()=>{b.remove();(document.documentElement.requestFullscreen||(()=>Promise.resolve())).call(document.documentElement).catch(()=>{})};document.body.appendChild(b);setTimeout(()=>b.remove(),20000);
+  say('এখন পুরো কম্পিউটারের ছবির ওপর দাগ দিন, তারপর 📸 চেপে সেভ করুন')}
+ catch(e){say('নেওয়া যায়নি');hide.forEach(e=>e.style.visibility='')}
+ st.getTracks().forEach(t=>t.stop())}
 async function shot(kind,rect){menu.hidden=true;const hide=[bar,dot,menu,tip];hide.forEach(e=>e.style.visibility='hidden');
- try{let W=document.documentElement.clientWidth,H=innerHeight,X=scrollX,Y=scrollY;let base,sc=DPR;
+ try{if(S.board==='i'&&IM){const c=document.createElement('canvas');c.width=IM.iw;c.height=IM.ih;const b=c.getContext('2d');b.drawImage(IM.el,0,0);const r=IM.iw/IM.w;b.setTransform(r,0,0,r,-IM.x*r,-IM.y*r);vis().forEach(o=>one(b,o));save(c);hide.forEach(e=>e.style.visibility='');return}
+  let W=document.documentElement.clientWidth,H=innerHeight,X=scrollX,Y=scrollY;let base,sc=DPR;
   if(S.board){base=document.createElement('canvas');base.width=W*sc;base.height=H*sc;const b=base.getContext('2d');b.fillStyle=S.board==='b'?'#1E3A2B':'#FDFDF8';b.fillRect(0,0,base.width,base.height);b.setTransform(sc,0,0,sc,0,0);vis().forEach(o=>one(b,o));X=0;Y=0}
   else{await lib();
    const sT=setTimeout(()=>say('ছবি তৈরি হচ্ছে...'),500);const fc=await fontCSS();const t0=performance.now();
@@ -205,7 +218,7 @@ async function screenShot(){menu.hidden=true;if(!canScreen){say('ফোনে �
  const hide=[bar,dot,menu,tip];hide.forEach(e=>e.style.visibility='hidden');
  try{const v=document.createElement('video');v.muted=true;v.srcObject=st;await v.play();await new Promise(r=>setTimeout(r,450));const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);save(c)}catch(e){say('স্ক্রিনশট নেওয়া যায়নি')}
  st.getTracks().forEach(t=>t.stop());hide.forEach(e=>e.style.visibility='')}
-menu.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;if(k==='area')pickArea();else if(k==='screen')screenShot();else setTimeout(()=>shot(k),60)});
+menu.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;if(k==='area')pickArea();else if(k==='screen')screenShot();else if(k==='mark')screenMark();else setTimeout(()=>shot(k),60)});
 function setTool(t){S.tool=t;cv.classList.toggle('hand',t==='hand');cursor()}
 function onBtn(e){const b=e.target.closest('button,[data-c]');if(!b)return;
  if(b.dataset.g){const g=b.dataset.g;S.fly=S.fly===g?null:g;S.flyW=false;S.grid=false;menu.hidden=true;ui();return}
@@ -218,11 +231,12 @@ function onBtn(e){const b=e.target.closest('button,[data-c]');if(!b)return;
  else if(a==='shot'){S.fly=null;fly.hidden=true;menu.hidden=!menu.hidden;if(!menu.hidden)beside(menu,b);ui();return}else if(a==='min'){S.mini=true;S.fly=null;menu.hidden=true}else if(a==='close'){toggle(false);return}}draw();ui()}
 bar.addEventListener('click',onBtn);fly.addEventListener('click',onBtn);
 let clearAsk=0;function confirmClear(){const n=Date.now();if(n-clearAsk<2500){clearAsk=0;return true}clearAsk=n;say('সব মুছতে আবার 🗑️ চাপুন');return false}
-function toggle(on){const o=on==null?cv.hidden:on;cv.hidden=!o;menu.hidden=true;fab.classList.toggle('on',o);fab.textContent=o?'✔':'✏️';if(o){S.mini=false;S.fly=null;warm();size();setTool(S.tool);ui();say('দাগ দিন · দুই আঙুলে বা মাউসের চাকায় স্ক্রল · ✋ দিয়ে সাধারণভাবে চালান · প্যানেলটা ⠿ ধরে সরাতে পারবেন')}else{bar.hidden=true;dot.hidden=true;fly.hidden=true;S.fly=null;board.hidden=true;S.board='';ops=[];redo=[];draw()}}
-fab.onclick=()=>toggle();let lastMode='';addEventListener('resize',()=>{if(cv.hidden)return;size();const md=(PH()?'p':CP()?'c':'d');if(md!==lastMode){lastMode=md;ui()}else{place(bar,'b');place(dot,'d');if(S.fly)flyR()}});
+function toggle(on){const o=on==null?cv.hidden:on;cv.hidden=!o;menu.hidden=true;fab.classList.toggle('on',o);fab.textContent=o?'✔':'✏️';if(o){S.mini=false;S.fly=null;warm();size();setTool(S.tool);ui();say('দাগ দিন · দুই আঙুলে বা মাউসের চাকায় স্ক্রল · ✋ দিয়ে সাধারণভাবে চালান · প্যানেলটা ⠿ ধরে সরাতে পারবেন')}else{try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}bar.hidden=true;dot.hidden=true;fly.hidden=true;S.fly=null;board.hidden=true;S.board='';ops=[];redo=[];draw()}}
+let lastMode='';addEventListener('resize',()=>{if(!cv.hidden&&S.board==='i')imApply();if(cv.hidden){if(!fab.hidden)place(fab,'t');return}place(fab,'t');size();const md=(PH()?'p':innerHeight<860?'c2':'d');if(md!==lastMode){lastMode=md;ui()}else{place(bar,'b');place(dot,'d');if(S.fly)flyR()}});
 /* desktop: the bar fades into the page when the mouse leaves and comes back when the mouse returns */
 const HOV=matchMedia('(hover:hover) and (pointer:fine)');let idleT=0;const wake=()=>{clearTimeout(idleT);bar.classList.remove('idle')};const rest=()=>{clearTimeout(idleT);if(!HOV.matches)return;idleT=setTimeout(()=>{if(S.fly||!menu.hidden||bar.matches(':hover')||fly.matches(':hover')||menu.matches(':hover'))return rest();bar.classList.add('idle')},1200)};
 [bar,fly,menu].forEach(e=>{e.addEventListener('mouseenter',wake);e.addEventListener('mouseleave',rest)});cv.addEventListener('pointerdown',rest);
 addEventListener('keydown',e=>{if(cv.hidden)return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();const v=vis();if(v.length){const o=v[v.length-1];ops.splice(ops.lastIndexOf(o),1);redo.push(o)}draw()}});
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placeTrig);else placeTrig();
 window.QL_MARK={toggle};
 })();

@@ -423,11 +423,11 @@ html.js .rv.in{opacity:1;transform:none}
 .lgo.on{background:var(--gold);color:#1b1400}
 .lgsep{display:none}
 .brand span,.bsub,.bar .b-gold{white-space:nowrap}
-@media(min-width:1361px){.nav{flex-wrap:nowrap}}@media(min-width:1361px) and (max-width:1680px){.tool.lang>svg{display:none}.nav a{padding:7px 6px;font-size:13.5px}}
+@media(min-width:1361px){.nav{flex-wrap:nowrap}}@media(min-width:1361px) and (max-width:1680px){.nav a{padding:7px 6px;font-size:13.5px}}
 @media(min-width:1101px) and (max-width:1200px){.bar .b-gold{display:none}}
 .tool.lang::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;border:2px solid rgba(224,180,21,.75);z-index:-1;animation:lring 2.6s cubic-bezier(.2,.6,.3,1) infinite;pointer-events:none}
 @keyframes lring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.18,1.45);opacity:0}}
-@media(max-width:420px){.tool.lang>svg{display:none}.tool.lang{padding:0 4px}}
+@media(max-width:420px){.tool.lang{padding:0 6px 0 7px;gap:4px}.tool.lang>svg{width:15px;height:15px}}
 @media(max-width:480px){.brand{font-size:12.5px;gap:7px}.bsub{letter-spacing:.2px}.brand img{height:46px;width:52px}.lgo{padding:4px 7px}}
 @media(prefers-reduced-motion:reduce){.tool.lang::after{animation:none}}
 #contact.contactbg{position:relative;background:
@@ -767,7 +767,6 @@ html,body{overflow-x:clip;max-width:100%}
 .nav:not(.open){display:flex!important;position:static;flex-direction:row;flex-wrap:nowrap;padding:0;background:none;gap:0}
 .nav:not(.open) a{padding:7px 6px;font-size:13px;white-space:nowrap}
 .nav:not(.open) a.navstu{display:none!important}
-.tool.lang>svg{display:none}
 .lang{margin-left:0}
 }
 .brand{flex:none}
@@ -1870,7 +1869,7 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e)
 new MutationObserver(function(){if(started)build()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script><script src="admission-menu.js" defer></script><script src="bank-unlock.js" defer></script><script src="offers-data.js"></script><script src="offers.js" defer></script>
-<script src="marker.js?v=9" defer></script>
+<script src="marker.js?v=10" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
