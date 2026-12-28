@@ -249,7 +249,7 @@
 (function () {
   var API = (window.QL_CONFIG && window.QL_CONFIG.API_URL) || '';
   if (!API) return;
-  var map = {}, on = false;
+  var map = {};
   function keyOf(img) {
     if (img.dataset.imgKey) return img.dataset.imgKey;
     var src = img.getAttribute('src') || '';
@@ -260,8 +260,9 @@
   function apply() {
     document.querySelectorAll('img').forEach(function (img) {
       var k = keyOf(img); if (!k) return;
-      var url = map[k] || img.dataset.orig;
+      var hide = map[k] === 'hidden', url = (!hide && map[k]) || img.dataset.orig;
       if (img.getAttribute('src') !== url) { img.removeAttribute('srcset'); img.setAttribute('src', url); }
+      if (hide) { img.style.display = 'none'; img.dataset.qlHid = '1'; } else if (img.dataset.qlHid) { img.style.display = ''; delete img.dataset.qlHid; }
     });
   }
   fetch(API).then(function (r) { return r.json(); }).then(function (d) {
@@ -289,44 +290,71 @@
   }
   function el(tag, text, css, fn) { var e = document.createElement(tag); e.textContent = text; e.style.cssText = css; if (fn) e.onclick = fn; return e; }
   var B = 'border:0;border-radius:999px;padding:11px 18px;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer;';
-  function panel(img) {
-    var key = img.dataset.imgKey;
-    var back = el('div', '', 'position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px');
-    var box = el('div', '', 'background:#fff;color:#111;border-radius:16px;padding:20px;display:grid;gap:10px;width:min(320px,100%)');
-    var msg = el('b', 'এই ছবি নিয়ে কী করবেন?', 'font:700 16px "Hind Siliguri",sans-serif');
-    var file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true;
-    function save(url) {
-      var req = url ? post({ action: 'saveContent', items: JSON.stringify([{ key: key, en: url, bn: url }]) }) : post({ action: 'resetContent', key: key });
-      return req.then(function () { if (url) map[key] = url; else delete map[key]; apply(); back.remove(); });
-    }
-    function fail() { msg.textContent = 'হয়নি। অ্যাডমিনে আবার লগইন করে চেষ্টা করুন।'; }
-    file.onchange = function () {
-      if (!file.files[0]) return;
-      msg.textContent = 'আপলোড হচ্ছে, একটু অপেক্ষা করুন...';
-      shrink(file.files[0]).then(function (data) { return post({ action: 'upload', mime: 'image/jpeg', name: key.slice(4), data: data }); })
-        .then(function (r) { return save('https://drive.google.com/thumbnail?id=' + r.id + '&sz=w1600'); }).catch(fail);
-    };
-    box.append(msg, file,
-      el('button', 'নতুন ছবি দিন', B + 'background:#00703A;color:#fff', function () { file.click(); }),
-      el('button', 'আগের ছবি ফেরত আনুন', B + 'background:#FFF6D6;color:#6b5200', function () { save('').catch(fail); }),
-      el('button', 'বন্ধ করুন', B + 'background:#eee;color:#111', function () { back.remove(); }));
-    back.appendChild(box); document.body.appendChild(back);
+  var F = 'font-family:"Hind Siliguri",sans-serif;';
+  function overlay() {
+    var back = el('div', '', 'position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.75);display:grid;place-items:center;padding:12px');
+    var box = el('div', '', 'background:#fff;color:#111;border-radius:16px;padding:16px;display:grid;gap:10px;width:min(420px,100%);max-height:90vh;overflow:auto;' + F);
+    back.appendChild(box); document.body.appendChild(back); return { back: back, box: box };
   }
-  document.addEventListener('click', function (e) {
-    if (!on) return;
-    var img = document.elementsFromPoint(e.clientX, e.clientY).filter(function (x) { return x.tagName === 'IMG' && keyOf(x); })[0];
-    if (!img || e.target.closest('button,.ql-edbar')) return;
-    e.preventDefault(); e.stopPropagation(); panel(img);
-  }, true);
-  if (token()) post({ action: 'me' }).then(function (r) {
-    var u = r.user; if (!u || !(u.role === 'superadmin' || (u.perms || []).indexOf('content') >= 0)) return;
-    var st = document.createElement('style');
-    st.textContent = 'html.ql-imgs img[data-img-key]{outline:4px dashed #E0B415!important;outline-offset:-4px;cursor:pointer}';
-    document.head.appendChild(st);
-    var btn = el('button', '📷 ছবি বদলান', B + 'position:fixed;left:16px;bottom:130px;z-index:9997;background:#fff;color:#00552C;box-shadow:0 8px 20px rgba(0,0,0,.4)', function () {
-      on = !on; document.documentElement.classList.toggle('ql-imgs', on);
-      btn.textContent = on ? '✓ ছবি বদলানো শেষ' : '📷 ছবি বদলান';
+  function save(key, value) {
+    var req = value ? post({ action: 'saveContent', items: JSON.stringify([{ key: key, en: value, bn: value }]) }) : post({ action: 'resetContent', key: key });
+    return req.then(function () { if (value) map[key] = value; else delete map[key]; apply(); });
+  }
+  var FAIL = 'হয়নি। অ্যাডমিনে আবার লগইন করে চেষ্টা করুন।';
+  function crop(key, ratio, file, done) {
+    var o = overlay(), i = new Image(), c = document.createElement('canvas'), z = document.createElement('input');
+    var x = 0, y = 0, last = null;
+    c.width = ratio >= 1 ? 1600 : Math.round(1600 * ratio); c.height = ratio >= 1 ? Math.round(1600 / ratio) : 1600;
+    c.style.cssText = 'max-width:100%;max-height:52vh;margin:auto;border:3px solid #E0B415;touch-action:none;cursor:move';
+    z.type = 'range'; z.min = 1; z.max = 3; z.step = 0.01; z.value = 1;
+    var msg = el('b', 'আঙুল বা মাউস দিয়ে ছবি সরান, নিচের দাগ টেনে বড়-ছোট করুন', '');
+    function draw() {
+      var k = Math.max(c.width / i.width, c.height / i.height) * z.value, w = i.width * k, h = i.height * k;
+      x = Math.min(0, Math.max(c.width - w, x)); y = Math.min(0, Math.max(c.height - h, y));
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, x, y, w, h);
+    }
+    c.onpointerdown = function (e) { last = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); };
+    c.onpointermove = function (e) { if (!last) return; var r = c.width / c.getBoundingClientRect().width; x += (e.clientX - last[0]) * r; y += (e.clientY - last[1]) * r; last = [e.clientX, e.clientY]; draw(); };
+    c.onpointerup = c.onpointercancel = function () { last = null; };
+    z.oninput = draw;
+    var ok = el('button', 'এই ছবি বসান', B + 'background:#00703A;color:#fff', function () {
+      ok.disabled = true; msg.textContent = 'আপলোড হচ্ছে, একটু অপেক্ষা করুন...';
+      post({ action: 'upload', mime: 'image/jpeg', name: key.slice(4), data: c.toDataURL('image/jpeg', 0.85).split(',')[1] })
+        .then(function (r) { return save(key, 'https://drive.google.com/thumbnail?id=' + r.id + '&sz=w1600'); })
+        .then(function () { o.back.remove(); done(); }).catch(function () { ok.disabled = false; msg.textContent = FAIL; });
     });
-    document.body.appendChild(btn);
-  }).catch(function () {});
+    o.box.append(msg, c, z, ok, el('button', 'বাতিল', B + 'background:#eee;color:#111', function () { o.back.remove(); }));
+    i.onload = function () { var k = Math.max(c.width / i.width, c.height / i.height); x = (c.width - i.width * k) / 2; y = (c.height - i.height * k) / 2; draw(); };
+    i.onerror = function () { msg.textContent = 'এই ফাইলটা খোলা যাচ্ছে না। JPG বা PNG ছবি দিন।'; };
+    i.src = URL.createObjectURL(file);
+  }
+  function gallery() {
+    var o = overlay(), seen = {};
+    o.box.append(el('b', 'ওয়েবসাইটের ছবি', 'font-size:18px'), el('button', 'বন্ধ করুন', B + 'background:#eee;color:#111', function () { o.back.remove(); }));
+    document.querySelectorAll('img').forEach(function (img) {
+      var key = keyOf(img); if (!key || seen[key]) return; seen[key] = 1;
+      var row = el('div', '', 'border:1px solid #ddd;border-radius:12px;padding:10px;display:grid;gap:8px');
+      var th = document.createElement('img'); th.dataset.imgKey = 'x'; th.style.cssText = 'width:100%;height:150px;object-fit:contain;background:#f3f3f3';
+      var note = el('span', '', 'color:#a33;font-weight:700');
+      function show() { th.src = (map[key] && map[key] !== 'hidden') ? map[key] : img.dataset.orig; note.textContent = map[key] === 'hidden' ? 'এই ছবি এখন লুকানো আছে' : ''; }
+      var file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true;
+      file.onchange = function () {
+        var ratio = img.clientWidth && img.clientHeight ? img.clientWidth / img.clientHeight : (img.naturalWidth / img.naturalHeight || 1);
+        if (file.files[0]) crop(key, ratio, file.files[0], show); file.value = '';
+      };
+      var bar = el('div', '', 'display:flex;gap:6px;flex-wrap:wrap');
+      var S = B + 'padding:8px 12px;font-size:13px;';
+      bar.append(el('button', 'বদলান', S + 'background:#00703A;color:#fff', function () { file.click(); }),
+        el('button', 'লুকান', S + 'background:#fde8e8;color:#8a1c1c', function () { save(key, 'hidden').then(show).catch(function () { note.textContent = FAIL; }); }),
+        el('button', 'আগেরটা ফেরত', S + 'background:#FFF6D6;color:#6b5200', function () { save(key, '').then(show).catch(function () { note.textContent = FAIL; }); }));
+      show(); row.append(th, note, bar, file); o.box.appendChild(row);
+    });
+  }
+  setInterval(function () {
+    var bar = document.querySelector('.ql-edbar');
+    if (bar && !bar.querySelector('.ql-pics')) {
+      var b = el('button', '🖼 ছবি বদলান', 'background:#fff;color:#00552C', gallery); b.type = 'button'; b.className = 'ql-pics';
+      bar.insertBefore(b, bar.querySelector('.sv'));
+    }
+  }, 500);
 })();
