@@ -244,3 +244,89 @@
     }).catch(function () {});
   }
 })();
+
+/* ---------- ছবি বদলানো (শুধু অ্যাডমিন) ---------- */
+(function () {
+  var API = (window.QL_CONFIG && window.QL_CONFIG.API_URL) || '';
+  if (!API) return;
+  var map = {}, on = false;
+  function keyOf(img) {
+    if (img.dataset.imgKey) return img.dataset.imgKey;
+    var src = img.getAttribute('src') || '';
+    if (/^(https?:|data:|blob:)/.test(src) || !/\.(jpe?g|png|webp)(\?.*)?$/i.test(src) || /logo|bkash|nagad|rocket/i.test(src)) return '';
+    img.dataset.orig = src;
+    return (img.dataset.imgKey = 'img:' + src.split('?')[0].split('/').pop());
+  }
+  function apply() {
+    document.querySelectorAll('img').forEach(function (img) {
+      var k = keyOf(img); if (!k) return;
+      var url = map[k] || img.dataset.orig;
+      if (img.getAttribute('src') !== url) { img.removeAttribute('srcset'); img.setAttribute('src', url); }
+    });
+  }
+  fetch(API).then(function (r) { return r.json(); }).then(function (d) {
+    Object.keys(d.content || {}).forEach(function (k) { if (k.indexOf('img:') === 0 && d.content[k].en) map[k] = d.content[k].en; });
+    apply(); setInterval(apply, 1500);
+  }).catch(function () {});
+
+  function token() { try { return localStorage.getItem('qlTok') || ''; } catch (e) { return ''; } }
+  function post(data) {
+    data.token = token();
+    return fetch(API, { method: 'POST', body: new URLSearchParams(data) }).then(function (r) { return r.json(); })
+      .then(function (r) { if (!r.ok) throw new Error(r.error || 'error'); return r; });
+  }
+  function shrink(file) {
+    return new Promise(function (ok, no) {
+      var i = new Image();
+      i.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(i.width, i.height)), c = document.createElement('canvas');
+        c.width = Math.round(i.width * s); c.height = Math.round(i.height * s);
+        c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+        ok(c.toDataURL('image/jpeg', 0.85).split(',')[1]);
+      };
+      i.onerror = no; i.src = URL.createObjectURL(file);
+    });
+  }
+  function el(tag, text, css, fn) { var e = document.createElement(tag); e.textContent = text; e.style.cssText = css; if (fn) e.onclick = fn; return e; }
+  var B = 'border:0;border-radius:999px;padding:11px 18px;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer;';
+  function panel(img) {
+    var key = img.dataset.imgKey;
+    var back = el('div', '', 'position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px');
+    var box = el('div', '', 'background:#fff;color:#111;border-radius:16px;padding:20px;display:grid;gap:10px;width:min(320px,100%)');
+    var msg = el('b', 'এই ছবি নিয়ে কী করবেন?', 'font:700 16px "Hind Siliguri",sans-serif');
+    var file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true;
+    function save(url) {
+      var req = url ? post({ action: 'saveContent', items: JSON.stringify([{ key: key, en: url, bn: url }]) }) : post({ action: 'resetContent', key: key });
+      return req.then(function () { if (url) map[key] = url; else delete map[key]; apply(); back.remove(); });
+    }
+    function fail() { msg.textContent = 'হয়নি। অ্যাডমিনে আবার লগইন করে চেষ্টা করুন।'; }
+    file.onchange = function () {
+      if (!file.files[0]) return;
+      msg.textContent = 'আপলোড হচ্ছে, একটু অপেক্ষা করুন...';
+      shrink(file.files[0]).then(function (data) { return post({ action: 'upload', mime: 'image/jpeg', name: key.slice(4), data: data }); })
+        .then(function (r) { return save('https://drive.google.com/thumbnail?id=' + r.id + '&sz=w1600'); }).catch(fail);
+    };
+    box.append(msg, file,
+      el('button', 'নতুন ছবি দিন', B + 'background:#00703A;color:#fff', function () { file.click(); }),
+      el('button', 'আগের ছবি ফেরত আনুন', B + 'background:#FFF6D6;color:#6b5200', function () { save('').catch(fail); }),
+      el('button', 'বন্ধ করুন', B + 'background:#eee;color:#111', function () { back.remove(); }));
+    back.appendChild(box); document.body.appendChild(back);
+  }
+  document.addEventListener('click', function (e) {
+    if (!on) return;
+    var img = document.elementsFromPoint(e.clientX, e.clientY).filter(function (x) { return x.tagName === 'IMG' && keyOf(x); })[0];
+    if (!img || e.target.closest('button,.ql-edbar')) return;
+    e.preventDefault(); e.stopPropagation(); panel(img);
+  }, true);
+  if (token()) post({ action: 'me' }).then(function (r) {
+    var u = r.user; if (!u || !(u.role === 'superadmin' || (u.perms || []).indexOf('content') >= 0)) return;
+    var st = document.createElement('style');
+    st.textContent = 'html.ql-imgs img[data-img-key]{outline:4px dashed #E0B415!important;outline-offset:-4px;cursor:pointer}';
+    document.head.appendChild(st);
+    var btn = el('button', '📷 ছবি বদলান', B + 'position:fixed;left:16px;bottom:130px;z-index:9997;background:#fff;color:#00552C;box-shadow:0 8px 20px rgba(0,0,0,.4)', function () {
+      on = !on; document.documentElement.classList.toggle('ql-imgs', on);
+      btn.textContent = on ? '✓ ছবি বদলানো শেষ' : '📷 ছবি বদলান';
+    });
+    document.body.appendChild(btn);
+  }).catch(function () {});
+})();
