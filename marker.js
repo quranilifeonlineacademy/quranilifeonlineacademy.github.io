@@ -5,6 +5,7 @@ const css=`
 #qmTrig{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:inherit;font-size:19px;cursor:pointer;display:inline-grid;place-items:center;padding:0;margin:0 3px;vertical-align:middle}
 #qmTrig.lite{border-color:#DCE8E0;background:#F1F6F2;color:#14221B}
 #qmTrig.on{background:#E0B415;border-color:#E0B415;color:#14221B}
+#qmTrig[hidden]{display:none!important}
 #qmTrig.fl{position:fixed;left:12px;top:60%;z-index:2147483000;width:46px;height:46px;margin:0;border-radius:50%;border:2px solid #E0B415;background:linear-gradient(150deg,#00703A,#00552C);color:#fff;box-shadow:0 8px 20px -8px rgba(0,40,20,.7);touch-action:none;font-size:20px}#qmTrig.fl.on{background:#E0B415;color:#14221B}
 #qmCv{position:fixed;inset:0;z-index:2147482990;touch-action:none}
 #qmCv.hand{pointer-events:none}
@@ -12,7 +13,7 @@ const css=`
 #qmBoard{position:fixed;inset:0;z-index:2147482980}
 #qmBar button{width:31px;height:31px;font-size:15px}#qmBar{width:42px;transition:opacity .35s,transform .22s ease}
 #qmBar.dl{border-radius:0 18px 18px 0;border-left:0}#qmBar.dr{border-radius:18px 0 0 18px;border-right:0}#qmBar.dt{border-radius:0 0 18px 18px;border-top:0}
-#qmBar.dl.hid{transform:translateX(calc(-100% + 13px))}#qmBar.dr.hid{transform:translateX(calc(100% - 13px))}#qmBar.dt.hid{transform:translateY(calc(-100% + 13px))}
+#qmBar.dl.hid{transform:translateX(calc(-100% + 16px))}#qmBar.dr.hid{transform:translateX(calc(100% - 16px))}#qmBar.dt.hid{transform:translateY(calc(-100% + 16px))}
 #qmBar.hid{opacity:.55}#qmBar.drg{transition:none;opacity:.9}
 #qmBar.h{flex-direction:row;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 12px);padding:5px 8px;gap:4px}
 #qmBar.h .drag{width:14px;height:30px}#qmBar.h .drag:before{width:5px;height:22px}#qmBar.h .sep{width:1px;height:24px}
@@ -70,7 +71,7 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 const T=(id,html,attrs)=>{const e=document.createElement(id);if(html!=null)e.innerHTML=html;Object.assign(e,attrs||{});return e};
 /* trigger button floats at the side and can be dragged */
 const fab=T('button','✏️',{id:'qmTrig',type:'button',title:'মার্কার / বোর্ড / স্ক্রিনশট (ধরে টেনে সরানো যায়)'});
-function placeTrig(){fab.classList.add('fl');document.body.appendChild(fab);place(fab,'t');drag(fab,'t',fab,()=>toggle())}
+function placeTrig(){fab.hidden=false;fab.classList.add('fl');document.body.appendChild(fab);place(fab,'t');drag(fab,'t',fab,()=>toggle())}
 const board=T('div',null,{id:'qmBoard',hidden:true});
 const cv=T('canvas',null,{id:'qmCv',hidden:true});
 const bar=T('div',null,{id:'qmBar',hidden:true});
@@ -102,7 +103,7 @@ function ui(){const C=CP(),G=GRP();
  const d=Math.min(20,6+S.w);const colB=B('data-g="col"',`<i class="cur" style="background:${S.col};width:${d}px;height:${d}px"></i>`,'রং ও মোটা / চিকন',S.fly==='col','grp');
  let h=`<span class="drag" title="ধরে টেনে সরান"></span>${B('data-a="undo"','↶','আগের ধাপে যান')}${B('data-a="redo"','↷','পরের ধাপে যান')}<span class="sep"></span>`;
  const bd=B('data-g="board"',S.board==='b'?'🟩':'⬜','হোয়াইট / ব্ল্যাক বোর্ড',!!S.board,'grp'),UR=B('data-a="undo"','↶','আগের ধাপে যান')+B('data-a="redo"','↷','পরের ধাপে যান'),MC=B('data-a="min"','▾','ছোট করুন')+B('data-a="close"','✕','মার্কার বন্ধ');
- if(PH()){bar.innerHTML='<span class="drag" title="ধরে টেনে সরান"></span>'+grp('pen','কলম / হাইলাইটার')+T1('erase')+grp('shape','তীর / চারকোনা / বৃত্ত / লেখা')+colB+T1('hand')+bd+B('data-a="shot"','📸','স্ক্রিনশট')+UR+MC}else{
+ {
  h+=T1('hand')+T1('pen')+T1('hl')+T1('erase')+T1('arrow')+T1('rect')+T1('circ')+T1('text')+colB+'<span class="sep"></span>'+B('data-a="wb"','⬜','হোয়াইট বোর্ড',S.board==='w')+B('data-a="bb"','🟩','ব্ল্যাক বোর্ড',S.board==='b')+B('data-a="shot"','📸','স্ক্রিনশট')+B('data-a="clear"','🗑️','সব মুছুন');
  h+='<span class="sep"></span>'+B('data-a="min"','▾','ছোট করুন')+B('data-a="close"','✕','মার্কার বন্ধ');
  bar.innerHTML=h}
@@ -119,7 +120,7 @@ function barCls(){return 'd'+D+((D==='t'||D==='b')?' h':'')+((D==='l'||D==='r')&
 function setHid(v){HID=v&&D!=='b';bar.classList.toggle('hid',HID)}
 function reveal(){clearTimeout(hideT);setHid(false)}
 function armHide(ms){clearTimeout(hideT);if(D==='b')return;hideT=setTimeout(()=>{if(dragging||S.fly||!menu.hidden||bar.matches(':hover')||fly.matches(':hover')||menu.matches(':hover'))return armHide(900);setHid(true)},ms||1200)}
-function placeBar(){if(bar.hidden)return;bar.style.left='0px';bar.style.top='0px';const w=bar.offsetWidth,h=bar.offsetHeight,W=innerWidth,H=innerHeight,a=DKS.d===D?DKS.a:null;let x,y;
+function placeBar(){if(bar.hidden)return;bar.style.left='0px';bar.style.top='0px';const w=bar.offsetWidth,h=bar.offsetHeight,W=document.documentElement.clientWidth||innerWidth,H=innerHeight,a=DKS.d===D?DKS.a:null;let x,y;
  if(D==='l'||D==='r'){y=Math.max(4,Math.min(H-h-4,a==null?(H-h)/2:a));x=D==='l'?0:W-w}
  else{x=Math.max(4,Math.min(W-w-4,a==null?(W-w)/2:a));y=D==='t'?0:H-h-(PH()?78:10)}
  bar.style.left=x+'px';bar.style.top=y+'px'}
@@ -158,13 +159,13 @@ drag(dot,'d',dot,()=>{S.mini=false;ui()});
 const ox=()=>S.board?0:scrollX,oy=()=>S.board?0:scrollY;
 function size(){DPR=window.devicePixelRatio||1;cv.width=innerWidth*DPR;cv.height=innerHeight*DPR;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';draw()}
 function say(t){tip.textContent=t;tip.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>tip.classList.remove('on'),2200)}
-function head(c,x1,y1,x2,y2,w){const a=Math.atan2(y2-y1,x2-x1),L=14+w*3,s=.5;c.save();c.lineJoin='miter';c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-s),y2-L*Math.sin(a-s));c.lineTo(x2-L*Math.cos(a+s),y2-L*Math.sin(a+s));c.closePath();c.fill();c.restore()}
+function head(c,x1,y1,x2,y2,w){const a=Math.atan2(y2-y1,x2-x1),L=16+w*4,s=.44;c.save();c.lineJoin='miter';c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-L*Math.cos(a-s),y2-L*Math.sin(a-s));c.lineTo(x2-L*Math.cos(a+s),y2-L*Math.sin(a+s));c.closePath();c.fill();c.restore()}
 function one(c,o){c.save();c.lineCap='round';c.lineJoin='round';c.strokeStyle=c.fillStyle=o.col;c.lineWidth=o.w;
  if(o.t==='erase'){c.globalCompositeOperation='destination-out';c.lineWidth=o.w*4}
  if(o.t==='hl'){c.globalAlpha=.35;c.lineWidth=o.w*4;c.lineCap='square'}
  const p=o.p;if(o.t==='pen'||o.t==='hl'||o.t==='erase'){c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));if(p.length===1)c.lineTo(p[0][0]+.1,p[0][1]);c.stroke()}
  else if(o.t==='text'){c.font=`600 ${12+o.w*2.5}px "Hind Siliguri",sans-serif`;c.textBaseline='top';(o.s||'').split('\n').forEach((l,i)=>c.fillText(l,p[0][0],p[0][1]+i*(16+o.w*2.8)))}
- else{const [a,b]=[p[0],p[p.length-1]];c.beginPath();if(o.t==='line'||o.t==='arrow'){if(o.t==='arrow'){const L=14+o.w*3,d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>2){const k=Math.max(0,d-L*.8)/d;c.lineCap='butt';c.lineJoin='miter';c.moveTo(a[0],a[1]);c.lineTo(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k);c.stroke();head(c,a[0],a[1],b[0],b[1],o.w)}}else{c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}}else if(o.t==='rect'){c.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}else{c.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);c.stroke()}}
+ else{const [a,b]=[p[0],p[p.length-1]];c.beginPath();if(o.t==='line'||o.t==='arrow'){if(o.t==='arrow'){const L=16+o.w*4,d=Math.hypot(b[0]-a[0],b[1]-a[1]);if(d>2){const k=Math.max(0,d-L*.8)/d;c.lineCap='butt';c.lineJoin='miter';c.moveTo(a[0],a[1]);c.lineTo(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k);c.stroke();head(c,a[0],a[1],b[0],b[1],o.w)}}else{c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}}else if(o.t==='rect'){c.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}else{c.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);c.stroke()}}
  c.restore()}
 const vis=()=>ops.filter(o=>!!o.b===!!S.board&&(!o.b||o.b===S.board));
 function draw(){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(DPR,0,0,DPR,-ox()*DPR,-oy()*DPR);vis().forEach(o=>one(ctx,o));if(cur)one(ctx,cur)}
@@ -260,7 +261,7 @@ function onBtn(e){const b=e.target.closest('button,[data-c]');if(!b)return;
  else if(a==='shot'){S.fly=null;fly.hidden=true;menu.hidden=!menu.hidden;if(!menu.hidden)beside(menu,b);ui();return}else if(a==='min'){S.mini=true;S.fly=null;menu.hidden=true}else if(a==='close'){toggle(false);return}}draw();ui()}
 bar.addEventListener('click',onBtn);fly.addEventListener('click',onBtn);
 let clearAsk=0;function confirmClear(){const n=Date.now();if(n-clearAsk<2500){clearAsk=0;return true}clearAsk=n;say('সব মুছতে আবার 🗑️ চাপুন');return false}
-function toggle(on){const o=on==null?cv.hidden:on;cv.hidden=!o;menu.hidden=true;fab.classList.toggle('on',o);fab.textContent=o?'✔':'✏️';if(o){S.mini=false;S.fly=null;warm();size();setTool(S.tool);ui();reveal();armHide(2600);say('দাগ দিন · দুই আঙুলে বা মাউসের চাকায় স্ক্রল · ✋ দিয়ে সাধারণভাবে চালান · প্যানেলটা ⠿ ধরে সরাতে পারবেন')}else{try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}bar.hidden=true;dot.hidden=true;fly.hidden=true;S.fly=null;board.hidden=true;S.board='';ops=[];redo=[];draw()}}
+function toggle(on){const o=on==null?cv.hidden:on;cv.hidden=!o;menu.hidden=true;fab.classList.toggle('on',o);fab.hidden=o;if(o){S.mini=false;S.fly=null;warm();size();setTool(S.tool);ui();reveal();armHide(2600);say('দাগ দিন · দুই আঙুলে বা মাউসের চাকায় স্ক্রল · ✋ দিয়ে সাধারণভাবে চালান · প্যানেলটা ⠿ ধরে সরাতে পারবেন')}else{try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}bar.hidden=true;dot.hidden=true;fly.hidden=true;S.fly=null;board.hidden=true;S.board='';ops=[];redo=[];draw()}}
 let lastMode='';addEventListener('resize',()=>{if(!cv.hidden&&S.board==='i')imApply();if(cv.hidden){if(!fab.hidden)place(fab,'t');return}place(fab,'t');size();const md=(PH()?'p':innerHeight<860?'c2':'d');if(md!==lastMode){lastMode=md;ui()}else{placeBar();place(dot,'d');if(S.fly)flyR()}});
 /* desktop: the bar fades into the page when the mouse leaves and comes back when the mouse returns */
 const HOV=matchMedia('(hover:hover) and (pointer:fine)');let idleT=0;const wake=()=>{clearTimeout(idleT);bar.classList.remove('idle')};const rest=()=>{clearTimeout(idleT);if(!HOV.matches||D!=='b')return;idleT=setTimeout(()=>{if(S.fly||!menu.hidden||bar.matches(':hover')||fly.matches(':hover')||menu.matches(':hover'))return rest();bar.classList.add('idle')},1200)};
