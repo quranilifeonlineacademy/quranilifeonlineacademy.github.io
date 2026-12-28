@@ -272,3 +272,27 @@ addEventListener('keydown',e=>{if(cv.hidden)return;if((e.ctrlKey||e.metaKey)&&e.
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placeTrig);else placeTrig();
 window.QL_MARK={toggle};
 })();
+
+;/* মার্কার আইকনের বর্ডার: পেছনের রং অনুযায়ী বদলায় */
+(function(){
+  function rgb(t){const n=(t.match(/[\d.]+/g)||[]).map(Number);return n.length>=3&&(n[3]===undefined||n[3]>.5)?n:null}
+  function behind(el){
+    const r=el.getBoundingClientRect();
+    for(const e of document.elementsFromPoint(r.left+r.width/2,r.top+r.height/2)){
+      if(e===el||el.contains(e))continue;
+      if(/^(IMG|VIDEO|CANVAS)$/.test(e.tagName)&&!/^qm/.test(e.id))return[60,60,60];
+      const s=getComputedStyle(e),c=rgb(s.backgroundColor);if(c)return c;
+      const g=s.backgroundImage.match(/gradient\(.*?(rgb\([^)]*\))/);if(g)return rgb(g[1]);
+    }
+    return[255,255,255];
+  }
+  function paint(){
+    ['qmTrig','qmDot'].forEach(id=>{const el=document.getElementById(id);if(!el||el.hidden||!el.offsetWidth)return;
+      const c=behind(el),light=.299*c[0]+.587*c[1]+.114*c[2]>140;
+      const ring=light?'#00703A':'#F2C832';
+      el.style.setProperty('border','2px solid '+ring,'important');
+      el.style.setProperty('box-shadow','0 0 0 3px '+ring+'66, 0 6px 16px rgba(0,0,0,.35)','important');
+    });
+  }
+  setInterval(paint,300);addEventListener('scroll',paint,{passive:true});
+})();

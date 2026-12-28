@@ -1891,5 +1891,13 @@ new MutationObserver(function(){if(started)build()}).observe(document.documentEl
 <script>/* ad link: #batch-ID opens that course */
 (function(){const m=location.hash.match(/^#batch-([\w-]+)$/);if(!m)return;let n=0;const t=setInterval(()=>{const el=document.getElementById('bmodal');if(++n>40||!el.hidden)return clearInterval(t);try{joinBatch(m[1])}catch(e){}},500)})();
 </script>
+<style>/* কার্ডের বর্ডার: সাদা অংশে সবুজ, গাঢ় অংশে হলুদ */
+@media (hover:hover){
+html body .course:hover,html body .svc:hover,html body .who>div:hover,html body .step:hover,html body .tm:hover,html body .soc:hover,html body .clk:hover,html body .a3>div:hover,html body .pbox:hover,html body .checks li:hover,html body details:hover,html body .cc:hover,html body .post:hover,html body .slot:not([aria-pressed=true]):hover,html body .ayah:hover,html body .qv:hover,html body .baqm:hover,html body .baqg>div:hover,html body .wgrid>div:hover,html body .expl:hover,html body .ctype:hover,html body .bitem:hover,html body .libc:hover,html body .lrole:hover{outline:2px solid light-dark(#00703A,#F2C832)!important;outline-offset:0!important;border-color:transparent!important;box-shadow:0 18px 34px -12px rgba(0,112,58,.45),0 6px 14px -6px rgba(0,112,58,.30)!important}
+html body .bcard:hover{border-color:transparent!important}
+}
+/* বড় পর্দায় ওপরের প্লেটগুলো সবুজের ওপর থাকে, তাই পুরো বর্ডার সোনালি */
+@media (min-width:1100px){html body #benefits .bcard::after{background:linear-gradient(135deg,#FBE38A,#E0B415 55%,#F6CE4A)!important}}
+</style>
 </body>
 </html>
