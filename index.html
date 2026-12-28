@@ -1043,7 +1043,7 @@ header .brand>span{display:inline!important}
  <div class="bar"><div class="wrap">
   <a class="brand" href="#home"><img src="logo.png" alt="Qurani Life Online Academy logo"><span>QURANI LIFE<br><small class="bsub">ONLINE ACADEMY</small></span></a>
   <nav class="nav" id="nav">
-   <a href="#home" data-bn="হোম">Home</a><a href="#courses" data-bn="কোর্স">Courses</a><a href="#services" data-bn="সেবা">Services</a><a href="#admission" data-bn="ভর্তি">Admission</a><a href="#about" data-bn="আমাদের সম্পর্কে">About</a><a href="#principal" data-bn="পরিচালক">Principal</a><a href="#hadiya" data-bn="হাদিয়া">Hadiya</a><a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a><a href="#contact" data-bn="যোগাযোগ">Contact</a>
+   <a href="#home" data-bn="হোম">Home</a><a href="#courses" data-bn="কোর্স">Courses</a><a href="#tools" data-bn="টুলস">Tools</a><a href="#services" data-bn="সেবা">Services</a><a href="#admission" data-bn="ভর্তি">Admission</a><a href="#about" data-bn="আমাদের সম্পর্কে">About</a><a href="#principal" data-bn="পরিচালক">Principal</a><a href="#hadiya" data-bn="হাদিয়া">Hadiya</a><a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a><a href="#contact" data-bn="যোগাযোগ">Contact</a>
   <a href="#salat" class="navstu" data-bn="নামাজের সময়সূচি">Prayer times</a><a href="quran.html" class="navstu" data-bn="ডিজিটাল কুরআন শরীফ">Digital Qur'an</a><a href="quran.html#ampara" class="navstu" data-bn="ডিজিটাল আমপারা">Digital Ampara</a><a href="qaida.html" class="navstu" data-bn="ডিজিটাল কায়দা">Digital Qaida</a><a href="dua.html" class="navstu" data-bn="দোয়া ও যিকির (বড়দের ও শিশুদের)">Duas &amp; Adhkar (adults &amp; kids)</a><a href="hadith.html" class="navstu" data-bn="হাদিস সংকলন">Hadith collection</a><a href="masail.html" class="navstu" data-bn="জরুরি মাসআলা">Essential rulings</a><a href="amal.html" class="navstu" data-bn="আমল ট্র্যাকার, তাসবিহ, ৯৯ নাম, কিবলা">Amal tracker, tasbih, 99 names, Qibla</a><a href="library.html" class="navstu" data-bn="লাইব্রেরি (দোয়া, কায়দা PDF)">Library (PDF books)</a><a href="#member" class="navstu" data-bn="সদস্য হোন / সদস্য লগইন">Become a member / member login</a><a href="#login" class="navstu" data-bn="লগইন (অভিভাবক / শিক্ষক / অ্যাডমিন)">Login (parent / teacher / admin)</a><a href="#track" class="navstu" data-bn="আবেদনের অবস্থা দেখুন">Track application</a><a href="#" class="navstu navtheme" id="navTheme" data-bn="ডার্ক / লাইট মোড">Dark / light mode</a></nav>
     <button class="tool lang" id="langBtn" type="button" aria-label="Switch language: English / বাংলা" title="English / বাংলা"><svg class="i"><use href="#languages"/></svg><span class="lgo" data-l="en">EN</span><span class="lgsep"></span><span class="lgo" data-l="bn">বাং</span></button>
   <a class="tool login" href="#login" title="Login" aria-label="Login"><svg class="i"><use href="#log-in"/></svg><span data-bn="লগইন">Login</span></a>
@@ -1379,6 +1379,7 @@ header .brand>span{display:inline!important}
  </div>
 </div></section>
 
+<div class="morebar" data-page="home"><a class="btn b-deep" href="#tools" data-bn="সব ফ্রি টুল দেখুন">See all free tools</a><a class="btn b-deep" href="#about" data-bn="আমাদের সম্পর্কে জানুন">About us</a></div>
 <footer><div class="wrap">
  <div><a class="brand" href="#home" style="color:#fff"><img src="logo.png" alt="Qurani Life Online Academy logo"><span>QURANI LIFE<br><small class="bsub">ONLINE ACADEMY</small></span></a><p style="margin-top:12px;max-width:36ch">Qur'an at Home, Imaan in Heart.<br>শুদ্ধ কোরআন, সুন্দর আদব, আলোকিত জীবন।</p></div>
  <div><h4 data-bn="দ্রুত লিংক">Quick links</h4><a href="#courses" data-bn="কোর্স">Courses</a><a href="#services" data-bn="সেবা">Services</a><a href="#admission" data-bn="ভর্তি">Admission</a><a href="#about" data-bn="আমাদের সম্পর্কে">About</a><a href="#faq" data-bn="প্রশ্নোত্তর">FAQ</a><a href="#salat" data-bn="নামাজের সময়সূচি">Prayer times</a><a href="library.html" data-bn="লাইব্রেরি">Library</a><a href="#member" data-bn="সদস্য হোন">Become a member</a></div>
@@ -1886,6 +1887,42 @@ new MutationObserver(function(){if(started)build()}).observe(document.documentEl
     el.classList.add('ql-hide');
     setTimeout(function(){ el.remove(); }, 700);
   }, 4800);
+})();
+</script>
+<style>
+html[data-view=home] [data-page]:not([data-page=home]),
+html[data-view=about] [data-page]:not([data-page=about]),
+html[data-view=tools] [data-page]:not([data-page=tools]){display:none!important}
+html[data-view=about] #about,html[data-view=tools] #daily{margin-top:var(--hdh,100px)}
+html[data-view=all] .morebar{display:none}
+.morebar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:28px 16px}
+</style>
+<script>/* হোম, টুলস, আমাদের সম্পর্কে: একই ফাইলে তিন ভাগ */
+(function(){
+  var root=document.documentElement;
+  var pages={tools:['daily','tools','salat','library'],about:['about','principal','services','start','glance','time','virtue','family','youtube','updates','faq']};
+  var home=['home','courses','classtypes','admission','team','reviews','hadiya','contact'];
+  Object.keys(pages).forEach(function(v){pages[v].forEach(function(id){var e=document.getElementById(id);if(e)e.setAttribute('data-page',v)})});
+  home.forEach(function(id){var e=document.getElementById(id);if(e)e.setAttribute('data-page','home')});
+  [].forEach.call(document.body.children,function(e){ /* আইডি ছাড়া অংশ: হোমে */
+    if(!e.hasAttribute('data-page')&&(e.tagName==='SECTION'||(e.previousElementSibling&&e.previousElementSibling.id==='home')))e.setAttribute('data-page','home')});
+  function viewOf(el){var s=el&&el.closest&&el.closest('[data-page]');return s?s.getAttribute('data-page'):null}
+  function setView(v){if(root.getAttribute('data-view')===v)return false;root.setAttribute('data-view',v);dispatchEvent(new Event('resize'));return true}
+  function fromHash(h){
+    if(h==='edit')return 'all';
+    if(h==='apply'||h==='trial'||h==='teacher'||h.indexOf('batch-')===0)return 'home';
+    return h?viewOf(document.getElementById(h)):'home';
+  }
+  function go(){
+    var h=location.hash.slice(1),v=fromHash(h);
+    if(!v){if(!root.getAttribute('data-view'))setView('home');return}
+    if(setView(v)){var t=h&&document.getElementById(h);setTimeout(function(){if(t&&h!=='home')t.scrollIntoView();else scrollTo(0,0)},30)}
+  }
+  /* লুকানো অংশে যেতে চাইলে আগে সেই ভাগ খুলবে */
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href').slice(1),v=h&&fromHash(h);if(v&&root.getAttribute('data-view')!=='all')setView(v)},true);
+  var orig=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(o){var v=viewOf(this);if(v&&root.getAttribute('data-view')!=='all')setView(v);return orig.call(this,o)};
+  addEventListener('hashchange',go);go();
 })();
 </script>
 <script>/* ad link: #batch-ID opens that course */
