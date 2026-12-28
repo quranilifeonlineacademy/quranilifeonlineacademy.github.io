@@ -251,6 +251,7 @@
   if (!API) return;
   var map = {};
   function keyOf(img) {
+    if (img.dataset.qlThumb) return '';
     if (img.dataset.imgKey) return img.dataset.imgKey;
     var src = img.getAttribute('src') || '';
     if (/^(https?:|data:|blob:)/.test(src) || !/\.(jpe?g|png|webp)(\?.*)?$/i.test(src) || /logo|bkash|nagad|rocket/i.test(src)) return '';
@@ -328,13 +329,30 @@
     i.onerror = function () { msg.textContent = 'এই ফাইলটা খোলা যাচ্ছে না। JPG বা PNG ছবি দিন।'; };
     i.src = URL.createObjectURL(file);
   }
+  function placeName(img) {
+    var sec = img.closest('section, article, header, footer'), h = null;
+    for (var n = img.parentElement; n && n !== sec && !h; n = n.parentElement) h = n.querySelector('h2,h3,h4');
+    if (!h && sec) h = sec.querySelector('h1,h2,h3');
+    var t = h ? h.textContent.trim().replace(/\s+/g, ' ').slice(0, 60) : '';
+    return t || img.alt || 'নাম নেই';
+  }
+  function locate(img, back) {
+    back.remove();
+    var page = img.closest('[hidden]');
+    var box = img.parentElement;
+    img.scrollIntoView({ behavior: 'auto', block: 'center' });
+    var old = box.style.outline; box.style.outline = '6px solid #E0B415';
+    var b = el('button', '← ছবির তালিকায় ফিরুন', B + 'position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:2147483600;background:#E0B415;color:#1b1400', function () { box.style.outline = old; b.remove(); gallery(); });
+    document.body.appendChild(b);
+    if (page || !img.getClientRects().length) b.textContent = 'ছবিটা এই পাতায় এখন দেখা যাচ্ছে না। ← ফিরুন';
+  }
   function gallery() {
-    var o = overlay(), seen = {};
+    var o = overlay(), seen = {}, no = 0;
     o.box.append(el('b', 'ওয়েবসাইটের ছবি', 'font-size:18px'), el('button', 'বন্ধ করুন', B + 'background:#eee;color:#111', function () { o.back.remove(); }));
     document.querySelectorAll('img').forEach(function (img) {
       var key = keyOf(img); if (!key || seen[key]) return; seen[key] = 1;
       var row = el('div', '', 'border:1px solid #ddd;border-radius:12px;padding:10px;display:grid;gap:8px');
-      var th = document.createElement('img'); th.dataset.imgKey = 'x'; th.style.cssText = 'width:100%;height:150px;object-fit:contain;background:#f3f3f3';
+      var th = document.createElement('img'); th.dataset.qlThumb = '1'; th.style.cssText = 'width:100%;height:150px;object-fit:contain;background:#f3f3f3';
       var note = el('span', '', 'color:#a33;font-weight:700');
       function show() { th.src = (map[key] && map[key] !== 'hidden') ? map[key] : img.dataset.orig; note.textContent = map[key] === 'hidden' ? 'এই ছবি এখন লুকানো আছে' : ''; }
       var file = document.createElement('input'); file.type = 'file'; file.accept = 'image/*'; file.hidden = true;
@@ -347,7 +365,9 @@
       bar.append(el('button', 'বদলান', S + 'background:#00703A;color:#fff', function () { file.click(); }),
         el('button', 'লুকান', S + 'background:#fde8e8;color:#8a1c1c', function () { save(key, 'hidden').then(show).catch(function () { note.textContent = FAIL; }); }),
         el('button', 'আগেরটা ফেরত', S + 'background:#FFF6D6;color:#6b5200', function () { save(key, '').then(show).catch(function () { note.textContent = FAIL; }); }));
-      show(); row.append(th, note, bar, file); o.box.appendChild(row);
+      bar.append(el('button', 'কোথায় আছে দেখুন', S + 'background:#e8f0ff;color:#123c8c', function () { locate(img, o.back); }));
+      var title = el('b', (++no) + '. ' + placeName(img), 'font-size:15px');
+      show(); row.append(title, th, note, bar, file); o.box.appendChild(row);
     });
   }
   setInterval(function () {
