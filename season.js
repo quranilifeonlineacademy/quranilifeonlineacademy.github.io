@@ -121,17 +121,19 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
   const pins = news.filter(n => n.pin).slice(0, 2);
   return pins.concat(batches.concat(news.filter(n => !pins.includes(n))).slice(0, MAX));
  }
- const CSS = '#latest{padding:40px 14px 16px}#latest .lw{max-width:900px;margin:0 auto}#latest h2{text-align:center;margin:0 0 16px;font-size:clamp(23px,3.4vw,32px)}'
-  + '#latest .lp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px;margin-bottom:12px}'
-  + '#latest .lg{display:flex;gap:12px;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#latest .lg article{flex:0 0 calc(50% - 6px);scroll-snap-align:start}'
-  + '#latest article{position:relative;overflow:hidden;box-sizing:border-box;min-width:0;display:flex;align-items:center;gap:12px;padding:10px;border:1.5px solid #e0b415;border-radius:16px;background:light-dark(#fff,#12241b)}'
+ const CSS = '#latest{padding:14px 14px 10px}#latest .lw{max-width:900px;margin:0 auto}#latest h2{text-align:center;margin:0 0 10px;font-size:clamp(23px,3.4vw,32px)}'
+  + '#latest .lp{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:10px}'
+  + '#latest .lg{display:flex;gap:12px;align-items:flex-start;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .3s}#latest .lg article{flex:0 0 100%;scroll-snap-align:start}'
+  + '#latest article{position:relative;overflow:hidden;display:flow-root;box-sizing:border-box;min-width:0;padding:10px 12px;border:1.5px solid #e0b415;border-radius:16px;background:light-dark(#fff,#12241b)}'
   + '#latest article.pin{background:light-dark(#eef7ee,#17331f);border-left:6px solid #00703a}'
-  + '#latest img,#latest .li{width:128px;height:72px;flex:none;object-fit:cover;border-radius:11px}#latest .li{display:grid;place-items:center;background:light-dark(#eef7ee,#1d3c27)}'
-  + '#latest svg{fill:none;stroke:light-dark(#00703a,#4fd08c);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}#latest .li svg{width:44px;height:44px}#latest .wm{position:absolute;right:-10px;bottom:-14px;width:92px;height:92px;opacity:.09}'
-  + '#latest .lb{position:relative;z-index:1;min-width:0}#latest h3{margin:0;font-size:17px}#latest p{margin:2px 0 0;white-space:pre-line;font-size:14px;line-height:1.55;overflow-wrap:anywhere}#latest small{display:block;color:light-dark(#8a6a00,#f2c832);font-weight:700}'
+  + '#latest img{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;border-radius:11px;margin-bottom:8px}'
+  + '#latest .li{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:light-dark(#eef7ee,#1d3c27);border:1px solid #e0b415}'
+  + '#latest .p0 .li{float:right;margin:0 0 4px 10px}#latest .p1 .li{float:left;margin:0 10px 4px 0}#latest .p2 .li{margin:0 auto 6px}#latest .p2{text-align:center}#latest .p3 .li{margin:6px 0 0 auto}'
+  + '#latest svg{fill:none;stroke:light-dark(#00703a,#4fd08c);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}#latest .li svg{width:28px;height:28px}#latest .wm{position:absolute;right:-10px;bottom:-14px;width:92px;height:92px;opacity:.09}'
+  + '#latest .lb{position:relative;z-index:1}#latest h3{margin:0;font-size:17px}#latest p{margin:2px 0 0;white-space:pre-line;font-size:14px;line-height:1.55;overflow-wrap:anywhere}#latest small{display:block;color:light-dark(#8a6a00,#f2c832);font-weight:700}'
   + '#latest button{border:1.5px solid #e0b415;background:#00703a;color:#fff;font-family:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:6px 14px;margin-top:8px}'
-  + '#latest .ln{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px;font-size:14px}#latest .ln button{width:42px;height:42px;padding:0;margin:0;font-size:20px}'
-  + '@media(max-width:640px){#latest .lg article{flex-basis:100%}#latest img,#latest .li{width:104px;height:60px}}';
+  + '#latest .ln{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:8px;font-size:14px}#latest .ln button{width:42px;height:42px;padding:0;margin:0;font-size:20px}';
+ let fit = () => {}, watch = null;
  function board(){
   clearInterval(timer);
   let sec = document.getElementById('latest');
@@ -146,24 +148,41 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
   }
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const svg = (d, cls) => { const h = el('span'); h.innerHTML = '<svg viewBox="0 0 24 24"' + (cls ? ' class="' + cls + '"' : '') + '>' + d + '</svg>'; return h.firstChild; };
-  const card = s => {
-   const c = s[lang] || s.bn, a = el('article', '', s.pin ? 'pin' : ''), d = iconOf(noPin(s.bn.title) + ' ' + s.bn.text);
-   const icon = () => { const h = el('span', '', 'li'); h.appendChild(svg(d)); a.appendChild(svg(d, 'wm')); return h; };
-   const src = picOf(s.img, s.key, noPin(s.bn.title), s.bn.text);
-   if (src) { const i = el('img'); i.src = src; i.alt = ''; i.onerror = () => i.replaceWith(icon()); a.appendChild(i); } else a.appendChild(icon());
+  const card = (s, n) => {
+   // আইকন এক এক কার্ডে এক এক জায়গায়: ডানে, বামে, মাঝখানে উপরে, নিচে ডানে
+   const pos = n % 4;
+   const c = s[lang] || s.bn, a = el('article', '', (s.pin ? 'pin ' : '') + 'p' + pos), d = iconOf(noPin(s.bn.title) + ' ' + s.bn.text);
+   const icon = () => { const h = el('span', '', 'li'); h.appendChild(svg(d)); return h; };
+   // নিজের দেওয়া ছবি থাকলে পুরো চওড়ায় উপরে, না থাকলে ছোট আইকন
+   const own = String(s.img || '').trim(), src = own && own !== 'none' ? picOf(own) : '';
+   a.appendChild(svg(d, 'wm'));
+   if (src) { const i = el('img'); i.alt = ''; i.onload = () => fit(); i.onerror = () => { i.remove(); fit(); }; i.src = src; a.appendChild(i); }
+   const mark = src ? null : icon();
+   if (mark && pos !== 3) a.appendChild(mark);
    const b = el('div', '', 'lb');
-   if (s.pin) b.appendChild(el('small', bn ? '📌 পিন করা নোটিশ' : '📌 Pinned notice'));
+   if (s.pin) b.appendChild(el('small', bn ? '📌 গুরুত্বপূর্ণ সংবাদ' : '📌 Important news'));
    if (s.start) b.appendChild(el('small', (bn ? 'শুরু: ' : 'Starts: ') + nice(s.start, loc)));
    else if (s.date === today) b.appendChild(el('small', (bn ? 'আজকের আপডেট · ' : 'Updated today · ') + nice(today, loc)));
    b.appendChild(el('h3', noPin(c.title))); b.appendChild(el('p', c.text));
    if (s.go) { const j = el('button', c.btn); j.type = 'button'; j.onclick = s.go; b.appendChild(j); }
-   a.appendChild(b); return a;
+   a.appendChild(b); if (mark && pos === 3) a.appendChild(mark); return a;
   };
   const wrap = el('div', '', 'lw'), pins = el('div', '', 'lp'), track = el('div', '', 'lg'), nav = el('div', '', 'ln');
   wrap.appendChild(el('h2', bn ? 'একাডেমির সর্বশেষ বার্তা' : 'Latest from the Academy'));
-  items.forEach(s => (s.pin ? pins : track).appendChild(card(s)));
+  items.forEach((s, n) => (s.pin ? pins : track).appendChild(card(s, n)));
   if (pins.children.length) wrap.appendChild(pins);
   wrap.appendChild(track); sec.replaceChildren(wrap);
+  // সামনে যে কার্ড, তালিকার উচ্চতা ঠিক ততটুকু
+  fit = () => {
+   const x = track.scrollLeft, w = track.clientWidth;
+   if (!w) return;
+   const h = Math.max(0, ...[...track.children].filter(a => Math.abs(a.offsetLeft - track.firstElementChild.offsetLeft - x) < w / 2).map(a => a.offsetHeight));
+   if (h) track.style.height = h + 'px';
+  };
+  let wait = 0;
+  track.addEventListener('scroll', () => { clearTimeout(wait); wait = setTimeout(fit, 80); }, {passive:true});
+  if (window.ResizeObserver) { if (watch) watch.disconnect(); watch = new ResizeObserver(() => fit()); watch.observe(wrap); [...track.children].forEach(a => watch.observe(a)); }
+  requestAnimationFrame(fit);
   const go = dir => {
    const first = track.firstElementChild; if (!first) return;
    const max = track.scrollWidth - track.clientWidth; let x = track.scrollLeft + dir * (first.offsetWidth + 12);

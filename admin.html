@@ -1044,11 +1044,16 @@ function openStudent(id){const s=(D.students||[]).find(x=>x.ID===id);if(!s)retur
 }
 
 /* ---------- NOTICES ---------- */
+// পিন রাখা হয় বাংলা শিরোনামের শুরুতে 📌 দিয়ে; অন/অফ বাটন এটা নিজেই বসায় ও সরায়
+const noPin=t=>String(t||'').replace(/^\s*(📌\s*)+/u,'');
+const withPin=(t,on)=>(on?'📌 ':'')+noPin(t);
+const isPin=x=>['Title (Bangla)','Title (English)'].some(k=>/^\s*📌/u.test(String(x[k]||'')));
 function notices(edit){const u=edit||{};const ups=(D.updates||[]).slice().reverse();
- $('#view').innerHTML=`<div class="grid c2"><div class="lst card"><h3>সব নোটিশ<small>${ups.length} টি</small></h3>${ups.map(x=>`<div class="row"><img src="${esc(picSrc(x.Image))}" alt="" style="width:74px;height:48px;object-fit:cover;border-radius:8px;background:#eee" onerror="this.style.visibility='hidden'"><div><b>${esc(x['Title (Bangla)']||x['Title (English)'])}</b><div class="sm">${esc(x.Date)} · ${String(x.Show).toUpperCase()==='NO'?'<span class="overdue">লুকানো</span>':'ওয়েবসাইটে দেখাচ্ছে'}</div></div><span style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost sm" data-ued="${x._row}">এডিট</button><button class="btn ghost sm" data-utg="${x._row}">${String(x.Show).toUpperCase()==='NO'?'দেখান':'লুকান'}</button><button class="btn red sm" data-udel="${x._row}">মুছুন</button></span></div>`).join('')||'<div class="sm">কোনো নোটিশ নেই</div>'}</div>
+ $('#view').innerHTML=`<div class="grid c2"><div class="lst card"><h3>সব নোটিশ<small>${ups.length} টি</small></h3>${ups.map(x=>`<div class="row"><img src="${esc(picSrc(x.Image))}" alt="" style="width:74px;height:48px;object-fit:cover;border-radius:8px;background:#eee" onerror="this.style.visibility='hidden'"><div><b>${esc(noPin(x['Title (Bangla)']||x['Title (English)']))}</b><div class="sm">${isPin(x)?'📌 গুরুত্বপূর্ণ সংবাদ · ':''}${esc(x.Date)} · ${String(x.Show).toUpperCase()==='NO'?'<span class="overdue">লুকানো</span>':'ওয়েবসাইটে দেখাচ্ছে'}</div></div><span style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost sm" data-upin="${x._row}">${isPin(x)?'পিন বন্ধ':'পিন চালু'}</button><button class="btn ghost sm" data-ued="${x._row}">এডিট</button><button class="btn ghost sm" data-utg="${x._row}">${String(x.Show).toUpperCase()==='NO'?'দেখান':'লুকান'}</button><button class="btn red sm" data-udel="${x._row}">মুছুন</button></span></div>`).join('')||'<div class="sm">কোনো নোটিশ নেই</div>'}</div>
  <div class="card"><h3>${edit?'নোটিশ এডিট':'নতুন নোটিশ'}</h3><form id="uf">
-  <label class="fld"><span>শিরোনাম (বাংলা) *</span><input name="titleBn" required value="${esc(u['Title (Bangla)'])}"></label>
-  <label class="fld"><span>Title (English)</span><input name="titleEn" value="${esc(u['Title (English)'])}"></label>
+  <label class="fld"><span>শিরোনাম (বাংলা) *</span><input name="titleBn" required value="${esc(noPin(u['Title (Bangla)']))}"></label>
+  <label class="fld"><span>Title (English)</span><input name="titleEn" value="${esc(noPin(u['Title (English)']))}"></label>
+  <label style="display:flex;gap:8px;align-items:center;margin:6px 0 12px;cursor:pointer"><input type="checkbox" name="pin" ${isPin(u)?'checked':''} style="width:20px;height:20px"> <span>📌 গুরুত্বপূর্ণ সংবাদ হিসেবে পিন করুন (সবার উপরে থাকবে, সর্বোচ্চ ২টা)</span></label>
   <label class="fld"><span>বিস্তারিত (বাংলা)</span><textarea name="textBn" rows="3">${esc(u['Text (Bangla)'])}</textarea></label>
   <label class="fld"><span>Details (English)</span><textarea name="textEn" rows="3">${esc(u['Text (English)'])}</textarea></label>
   <div class="f2"><label class="fld"><span>তারিখ</span><input name="date" type="date" value="${esc(u.Date||dayKey(new Date()))}"></label>
@@ -1056,11 +1061,12 @@ function notices(edit){const u=edit||{};const ups=(D.updates||[]).slice().revers
   ${picField(u.Image||'')}
   <label class="fld"><span>কার্যক্রম শুরুর তারিখ (ঐচ্ছিক)</span><input name="start" type="date" value="${esc(String(u.Start||'').slice(0,10))}"><small style="color:var(--muted)">দিলে কার্ডে দেখাবে, ওই দিন পার হলে খবরটা নিজে সরে যাবে।</small></label>
   <div style="display:flex;gap:8px"><button class="btn">${edit?'সেভ করুন':'যোগ করুন'}</button>${edit?'<button class="btn ghost" type="button" id="uc">বাতিল</button>':''}</div></form></div></div>`;
- $('#uf').onsubmit=async e=>{e.preventDefault();const f=formObj(e.target);const r=await api(edit?'editUpdate':'addUpdate',edit?{...f,row:edit._row}:f);if(r.ok){toast('সেভ হয়েছে');await load();location.hash='#notices'}else toast(em(r.error),1)};
+ $('#uf').onsubmit=async e=>{e.preventDefault();const f=formObj(e.target);const on=e.target.elements.pin.checked;delete f.pin;f.titleBn=withPin(f.titleBn,on);f.titleEn=noPin(f.titleEn);const r=await api(edit?'editUpdate':'addUpdate',edit?{...f,row:edit._row}:f);if(r.ok){toast('সেভ হয়েছে');await load();location.hash='#notices'}else toast(em(r.error),1)};
  const c=$('#uc');if(c)c.onclick=()=>notices()}
 const updF=(x,show)=>({show:show||x.Show||'YES',date:x.Date,titleEn:x['Title (English)'],titleBn:x['Title (Bangla)'],textEn:x['Text (English)'],textBn:x['Text (Bangla)'],image:x.Image,start:String(x.Start||'').slice(0,10),row:x._row});
 document.addEventListener('click',async e=>{const f=(a)=>e.target.closest('['+a+']');let b;
  if(b=f('data-ued'))return notices(D.updates.find(x=>String(x._row)===b.dataset.ued));
+ if(b=f('data-upin')){const x=D.updates.find(y=>String(y._row)===b.dataset.upin),on=!isPin(x),v=updF(x);b.disabled=true;const r=await api('editUpdate',{...v,titleBn:withPin(v.titleBn,on),titleEn:noPin(v.titleEn)});if(r.ok){toast(on?'পিন হয়েছে':'পিন বন্ধ হয়েছে');load()}else{b.disabled=false;toast(em(r.error),1)}return}
  if(b=f('data-utg')){const x=D.updates.find(y=>String(y._row)===b.dataset.utg);const r=await api('editUpdate',updF(x,String(x.Show).toUpperCase()==='NO'?'YES':'NO'));if(r.ok){toast('সেভ হয়েছে');load()}else toast(em(r.error),1);return}
  if(b=f('data-udel')){if(!confirm('নোটিশটি মুছে যাবে। মুছবেন?'))return;const r=await api('deleteUpdate',{row:b.dataset.udel});if(r.ok){toast('মুছে ফেলা হয়েছে');load()}else toast(em(r.error),1);return}
  if(b=f('data-reset')){if(!confirm('আগের মূল লেখায় ফিরিয়ে নেবেন?'))return;const r=await api('resetContent',{key:b.dataset.reset});if(r.ok){toast('আগের লেখায় ফিরেছে');load()}else toast(em(r.error),1)}});
