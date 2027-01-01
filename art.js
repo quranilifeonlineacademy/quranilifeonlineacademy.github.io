@@ -49,7 +49,7 @@
     [/রমজান|রমযান|রোজা|ইফতার|সাহরি|ramadan|ramzan|fasting/i, ['lantern', 'moon', 'dates', 'quran', 'lamp', 'mosque']],
     [/ভর্তি|ব্যাচ|কোর্স|ফি\b|ক্লাস শুরু|admission|batch|course|enrol|offer|অফার|ফ্রি/i, ['books', 'desk', 'pen', 'quran', 'calendar', 'gift']],
     [/কুরআন|কোরআন|তিলাওয়াত|তাজবীদ|তাজওয়িদ|হিফজ|নাজেরা|কায়দা|সূরা|qur|tajw|hifz|qaida/i, ['quran', 'lamp', 'books', 'flower', 'moon']],
-    [/দোয়া|যিকির|নামাজ|সালাত|জুমা|dua|dhikr|salah|prayer|jumu/i, ['beads', 'mosque', 'lamp', 'sunrise', 'quran']],
+    [/দোয়া|যিকির|নামাজ|সালাত|জুমা|জুমু|dua|dhikr|salah|prayer|jumu/i, ['beads', 'mosque', 'lamp', 'sunrise', 'quran']],
     [/ক্লাস|শিক্ষক|পরীক্ষা|ফলাফল|class|teacher|exam|result|seminar|সেমিনার/i, ['desk', 'books', 'pen', 'calendar', 'horn']],
     [/ছুটি|দিবস|holiday|\bday\b/i, ['calendar', 'palm', 'mountain', 'sunrise', 'flower']],
     [null, ['horn', 'bell', 'mosque', 'calendar', 'quran', 'flower', 'lantern', 'palm']]
