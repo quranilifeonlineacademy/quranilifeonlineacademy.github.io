@@ -90,6 +90,7 @@ footer .brand img{height:72px;width:82px}
 .kick{font:700 18px "Noto Serif Bengali",serif;color:var(--gold)}
 .hero h1{font:700 clamp(36px,5vw,60px)/1.08 Lora,serif;margin-top:8px;letter-spacing:.5px}
 .hero .tag{font:600 clamp(20px,2.2vw,26px)/1.4 var(--head);margin-top:14px}
+.hero .motto{font:700 clamp(17px,1.8vw,21px)/1.5 var(--head);color:#F5D76E;margin:4px 0 0}
 .hero .desc{color:#C7DCCD;margin-top:10px;max-width:56ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .chip{font:600 14px var(--body);color:inherit;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;border:1px solid rgba(224,180,21,.45);background:rgba(255,255,255,.05);font-size:14px;font-weight:600}
@@ -1040,6 +1041,7 @@ header .brand>span{display:inline!important}
 <symbol id="log-in" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></symbol></svg>
 <script>document.documentElement.classList.add('js')</script>
 <script src="config.js"></script>
+<script src="art.js?v=1"></script>
 
 <header class="top">
  <div class="bar"><div class="wrap">
@@ -1064,6 +1066,7 @@ header .brand>span{display:inline!important}
    <p class="kick">কুরআনী লাইফ অনলাইন একাডেমি</p>
    <h1><span class="shn gw">QURANI LIFE</span><br><span class="shn ga">ONLINE ACADEMY</span></h1>
    <p class="tag" data-bn="আপনার ঘরেই জ্বলে উঠুক কুরআনের আলো">Let the light of the Qur'an shine in your home</p>
+   <p class="motto" data-bn="শুদ্ধ কুরআন, সুন্দর আদব, আলোকিত জীবন">Pure Qur'an, beautiful manners, an enlightened life</p>
    <p class="desc" data-bn="সন্তানের কণ্ঠে শুদ্ধ তিলাওয়াত, এর চেয়ে বড় প্রশান্তি আর কী হতে পারে? অভিজ্ঞ শিক্ষকের তত্ত্বাবধানে one-to-one live class, বাংলাদেশ কিংবা প্রবাস থেকে।">What could bring more peace than pure recitation in your child's voice? One-to-one live classes with experienced teachers, from Bangladesh or abroad.</p>
    <div class="chips" id="heroChips" style="display:none"></div>
    <div class="cta"><a class="btn b-gold" href="#admission" data-bn="ভর্তি হতে চাই">Apply now</a><a class="btn b-line" href="#trial" data-bn="ফ্রি ট্রায়াল">Free trial</a></div>
@@ -1530,7 +1533,7 @@ const render=()=>{
  $('#teamGrid').innerHTML=tlist.map((m,k)=>{const nm=bn?m.bn:m.en,sb=bn?m.sbn:m.sen;const ini=String(nm||'').replace(/^(hafez|hafiz|mawlana|maulana|qari|mufti|ustaz|ustazah|হাফেজ|মাওলানা|ক্বারী|মুফতি|উস্তায|উস্তাযা)\.?\s+/ig,'').replace(/^(hafez|hafiz|mawlana|maulana|qari|mufti|ustaz|ustazah|হাফেজ|মাওলানা|ক্বারী|মুফতি|উস্তায|উস্তাযা)\.?\s+/ig,'').trim().slice(0,1);const tg=m.tag?L(m.tag):m.for?(FORL[m.for]?L(FORL[m.for]):m.for):'';return `<div class="tm rv"><div class="ban"><img src="${TBAN[k%TBAN.length]}" alt="" loading="lazy"></div>${m.sample?`<span class="smp">${bn?'নমুনা':'Sample'}</span>`:''}${m.photo?`<div class="av ph"><img src="${esc(mediaUrl(m.photo,'image',400))}" alt="" loading="lazy"></div>`:`<div class="av"><span class="ini">${esc(ini)}</span></div>`}<h3>${esc(nm)}</h3>${sb?`<p>${esc(sb)}</p>`:''}${tg?`<span class="tg">${esc(tg)}</span>`:''}</div>`}).join('');
  $('#revGrid').innerHTML=REVS.map(revCard).join('');$('#revGrid').hidden=!REVS.length;
  $('#bankRows').innerHTML=BANK.map(([k,v,c])=>`<tr><td>${esc(L(k))}</td><td>${esc(v)}</td><td>${c?`<button class="cp" type="button" data-copy="${esc(v)}">${bn?'কপি':'Copy'}</button>`:''}</td></tr>`).join('');
- $('#board').innerHTML=UPDATES.map((u,k)=>`<article class="course">${NEWSADM&&u.row?`<div class="nbtn"><button type="button" data-nedit="${k}">${bn?'এডিট':'Edit'}</button><button type="button" data-nhide="${k}">${bn?'লুকান':'Hide'}</button><button type="button" data-ndel="${k}">${bn?'মুছুন':'Delete'}</button></div>`:''}<div class="ph"><img src="${esc(newsImg(u.img))}" alt="" loading="lazy"></div><span style="font-size:13px;font-weight:800;color:var(--goldD)">${esc(L(u.d))}</span><h3>${esc(L(u.t))}</h3><p>${esc(L(u.p))}</p></article>`).join('');
+ $('#board').innerHTML=UPDATES.map((u,k)=>`<article class="course">${NEWSADM&&u.row?`<div class="nbtn"><button type="button" data-nedit="${k}">${bn?'এডিট':'Edit'}</button><button type="button" data-nhide="${k}">${bn?'লুকান':'Hide'}</button><button type="button" data-ndel="${k}">${bn?'মুছুন':'Delete'}</button></div>`:''}${u.img!=='none'?`<div class="ph"><img src="${esc(u.img?newsImg(u.img):window.QL_ART?QL_ART(u.row?'n'+u.row:u.t.bn,u.t.bn,u.p.bn):newsImg(''))}" alt="" loading="lazy"></div>`:''}<span style="font-size:13px;font-weight:800;color:var(--goldD)">${esc(L(u.d))}</span><h3>${esc(L(u.t))}</h3><p>${esc(L(u.p))}</p></article>`).join('');
  $('#board').insertAdjacentHTML('afterbegin',AU.map(a=>`<article class="course"><div style="padding:18px"><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div></article>`).join(''));
  $('#library').hidden=!LIB.length;$('#libGrid').innerHTML=LIB.slice(0,4).map(b=>`<a class="libc" href="library.html?book=${encodeURIComponent(b.id)}"><div class="lcov">${(b.preview||[])[0]?`<img src="${esc(mediaUrl(b.preview[0],'image',500))}" alt="" loading="lazy" draggable="false">`:`<span>﷽</span>`}</div><div class="lbd"><b>${esc(b.title)}</b>${b.cat?`<small>${esc(b.cat)}</small>`:''}<em>${bn?'প্রিভিউ দেখুন':'See preview'} →</em></div></a>`).join('');
  const na=$('#newsAdmin');na.hidden=!NEWSADM;if(NEWSADM)na.innerHTML=`<span>${ic('lock')}${bn?'আপনি অ্যাডমিন হিসেবে লগইন আছেন':'You are signed in as staff'}</span><button class="btn b-deep b-sm" type="button" id="newsAdd">${ic('pen-line')}${bn?'নতুন খবর যোগ করুন':'Add news'}</button>`;
@@ -1723,13 +1726,14 @@ async function shrinkPic(file){try{const bm=await createImageBitmap(file);const 
 function newsForm(u){const bn=LANG==='bn',r=(u&&u.raw)||{};const today=new Date().toISOString().slice(0,10);
  openG(`<span class="mkick">${ic('pen-line')}${bn?'আঙিনার খবর':'News'}</span><h3>${u?(bn?'খবর এডিট করুন':'Edit news'):(bn?'নতুন খবর যোগ করুন':'Add news')}</h3>
  <form class="bform" id="nwF" novalidate><div class="row"><label><span>${bn?'তারিখ':'Date'}</span><input type="date" name="date" value="${esc(String(r.Date||today).slice(0,10))}"></label><label><span>${bn?'ছবি (ঐচ্ছিক)':'Picture (optional)'}</span><input type="file" name="pic" accept="image/*"></label></div>
+ <label><span>${bn?'ছবি না দিলে':'If no file is chosen'}</span><select name="picmode"><option value="keep">${r.Image&&r.Image!=='none'?(bn?'আগের ছবি থাকবে':'Keep current picture'):(bn?'একাডেমির ডিজাইন (অটো)':'Academy design (auto)')}</option>${r.Image&&r.Image!=='none'?`<option value="">${bn?'আগেরটা সরিয়ে অটো ডিজাইন':'Use auto design instead'}</option>`:''}<option value="none" ${r.Image==='none'?'selected':''}>${bn?'ছবি ছাড়া':'No picture'}</option></select></label>
  <label><span>${bn?'শিরোনাম (বাংলা)':'Title (Bangla)'}</span> <span class="req">*</span><input name="titleBn" value="${esc(r['Title (Bangla)']||'')}" required></label>
  <label><span>${bn?'শিরোনাম (ইংরেজি)':'Title (English)'}</span><input name="titleEn" value="${esc(r['Title (English)']||'')}"></label>
  <label><span>${bn?'বিস্তারিত (বাংলা)':'Details (Bangla)'}</span><textarea name="textBn" rows="3">${esc(r['Text (Bangla)']||'')}</textarea></label>
  <label><span>${bn?'বিস্তারিত (ইংরেজি)':'Details (English)'}</span><textarea name="textEn" rows="3">${esc(r['Text (English)']||'')}</textarea></label>
  <p class="err" aria-live="polite"></p><button class="btn b-deep" type="submit">${ic('check')}${bn?'সেভ করে ওয়েবসাইটে দেখান':'Save and publish'}</button><p class="sm">${bn?'ইংরেজি ঘর খালি রাখলে বাংলা লেখাই দুই ভাষায় দেখাবে।':'If English is empty, the Bangla text is shown in both languages.'}</p></form>`,'nbox');
  const f=$('#nwF');f.addEventListener('submit',async e=>{e.preventDefault();const err=f.querySelector('.err'),btn=f.querySelector('button[type=submit]');if(!f.titleBn.value.trim()){err.textContent=bn?'বাংলা শিরোনাম লিখুন।':'Please write the Bangla title.';return}
-  btn.disabled=true;err.textContent=bn?'সেভ হচ্ছে...':'Saving...';let image=r.Image||'';
+  btn.disabled=true;err.textContent=bn?'সেভ হচ্ছে...':'Saving...';const pm=f.picmode.value;let image=pm==='keep'?(r.Image==='none'?'':r.Image||''):pm;
   const file=f.pic.files[0];if(file){const data=await shrinkPic(file);if(data){const up=await staffPost({action:'upload',mime:'image/jpeg',name:file.name,data});if(up.ok)image=up.id;else{btn.disabled=false;err.textContent=bn?'ছবি আপলোড হয়নি।':'Picture upload failed.';return}}}
   const tb=f.titleBn.value.trim(),te=f.titleEn.value.trim()||tb,xb=f.textBn.value.trim(),xe=f.textEn.value.trim()||xb;
   const res=await staffPost({action:u?'editUpdate':'addUpdate',row:u?u.row:'',show:'YES',date:f.date.value,titleBn:tb,titleEn:te,textBn:xb,textEn:xe,image});btn.disabled=false;
@@ -1809,7 +1813,7 @@ $$('form[data-form]').forEach(f=>f.addEventListener('submit',e=>{
 }));
 
 /* sheet content */
-const fromSheet=d=>{window.QL_DATA=d;dispatchEvent(new CustomEvent('ql-data',{detail:d}));const two=(o,k)=>({en:o[k+' (English)']||'',bn:o[k+' (Bangla)']||o[k+' (English)']||''});
+const fromSheet=(d,cached)=>{if(cached!==true){store.set('ql-data',JSON.stringify(d));window.QL_DATA=d;dispatchEvent(new CustomEvent('ql-data',{detail:d}))}const two=(o,k)=>({en:o[k+' (English)']||'',bn:o[k+' (Bangla)']||o[k+' (English)']||''});
  if(d.courses&&d.courses.length)COURSES=d.courses.map((o,i)=>{const pe=String(o['Points (English)']||'').split(',').map(x=>x.trim()).filter(Boolean),pb=String(o['Points (Bangla)']||'').split(',').map(x=>x.trim()).filter(Boolean);return{n:o.Step||String(i+1),val:o['Form value']||o['Title (English)'],icon:['book-open','book-open-check','scroll-text'][i%3],t:two(o,'Title'),d:two(o,'Description'),l:pe.map((x,j)=>({en:x,bn:pb[j]||x})),img:o.Image}});
  if(d.batches)BATCHES=d.batches;fillBatchSel();
  if(d.reviews)REVS=d.reviews;if(d.teachers)TEACHERS=d.teachers;{const tm=document.getElementById('team');if(tm)tm.hidden=d.showTeachers===false}REVAUTO=!!d.reviewAuto;
@@ -1841,6 +1845,7 @@ const io=()=>{autoTag();if(!('IntersectionObserver' in window)){$$('.rv').forEac
 const rvCheck=()=>{const h=innerHeight;document.querySelectorAll('.rv:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<h*.96&&r.bottom>0)e.classList.add('in')})};addEventListener('scroll',rvCheck,{passive:true});addEventListener('resize',rvCheck);setInterval(rvCheck,1200);
 
 setLang(store.get('ql-lang')||'bn');syncThemeIcon();
+if(!window.QL_DATA)try{const c=JSON.parse(store.get('ql-data')||'null');if(c)fromSheet(c,true)}catch(e){}
 const savedC=store.get('ql-country');
 if(!savedC){const sec=$('#courses');if(sec&&'IntersectionObserver' in window){let t;const io=new IntersectionObserver(a=>{clearTimeout(t);if(a[0].isIntersecting)t=setTimeout(()=>{io.disconnect();if(!store.get('ql-country'))modal.hidden=false},3000)},{rootMargin:'-30% 0px'});io.observe(sec)}}else if(savedC!=='skip')$$('form[data-form] .countrySel').forEach(s=>{s.value=savedC;applyCountry(s.form,savedC)});
 setInterval(renderClocks,30000);startAuto();route();
@@ -1932,6 +1937,30 @@ html[data-view=all] .morebar{display:none}
 <script>/* ad link: #batch-ID opens that course */
 (function(){const m=location.hash.match(/^#batch-([\w-]+)$/);if(!m)return;let n=0;const t=setInterval(()=>{const el=document.getElementById('bmodal');if(++n>40||!el.hidden)return clearInterval(t);try{joinBatch(m[1])}catch(e){}},500)})();
 </script>
-<script src="season.js?v=3"></script>
+<script>/* যেকোনো লেখায় **দুই তারার মাঝের অংশ** বোল্ড হয়ে দেখাবে */
+(function(){
+  var re=/\*\*([^*\n]+?)\*\*/g, skip=/^(SCRIPT|STYLE|TEXTAREA|INPUT|TITLE|NOSCRIPT)$/;
+  function fix(n){
+    var p=n.parentNode, s=n.nodeValue;
+    if(!p||skip.test(p.nodeName)||p.isContentEditable||s.indexOf('**')<0)return;
+    re.lastIndex=0; if(!re.test(s))return;
+    if(p.nodeName==='OPTION'){n.nodeValue=s.replace(re,'$1');return}
+    var f=document.createDocumentFragment();
+    s.split(re).forEach(function(t,i){if(!t)return;if(i%2){var b=document.createElement('strong');b.textContent=t;f.appendChild(b)}else f.appendChild(document.createTextNode(t))});
+    p.replaceChild(f,n);
+  }
+  function walk(r){
+    if(r.nodeType===3)return fix(r);
+    if(r.nodeType!==1)return;
+    var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT), a=[], n;
+    while(n=w.nextNode())a.push(n);
+    a.forEach(fix);
+  }
+  walk(document.body);
+  new MutationObserver(function(list){list.forEach(function(m){if(m.type==='characterData')fix(m.target);else m.addedNodes.forEach(walk)})})
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script src="season.js?v=5"></script>
 </body>
 </html>

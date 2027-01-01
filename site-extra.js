@@ -23,17 +23,27 @@
   });
 
   function show(el) { el.innerHTML = bn() ? el.dataset.bn : el.dataset.en; }
+  /* বদলানো লেখা ফোনে জমা রাখি, যাতে পরের বার পুরনো লেখা আর না ভাসে */
+  var CK = 'ql-content';
+  var readCache = function () { try { return JSON.parse(localStorage.getItem(CK) || '{}') || {}; } catch (e) { return {}; } };
+  var writeCache = function (m) { try { localStorage.setItem(CK, JSON.stringify(m)); } catch (e) {} };
+  window.QL_CONTENT_CACHE = { read: readCache, write: writeCache };
+  editable.forEach(function (el) { el.qlOrig = { en: el.dataset.en, bn: el.dataset.bn }; });
   function applyContent(map) {
-    if (!map) return;
+    if (!map || document.documentElement.classList.contains('ql-editing')) return;
     editable.forEach(function (el) {
-      var o = map[el.dataset.k];
-      if (!o) return;
-      if (o.en) el.dataset.en = o.en;
-      if (o.bn) el.dataset.bn = o.bn;
+      var o = map[el.dataset.k] || {};
+      el.dataset.en = o.en || el.qlOrig.en;
+      el.dataset.bn = o.bn || el.qlOrig.bn;
       show(el);
     });
   }
-  if (API) fetch(API).then(function (r) { return r.json(); }).then(function (d) { applyContent(d.content); }).catch(function () {});
+  var cached = readCache();
+  if (Object.keys(cached).length) applyContent(cached);
+  if (API) fetch(API + '?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d.content) return;
+    writeCache(d.content); applyContent(d.content);
+  }).catch(function () {});
 
   /* ---------- helpers ---------- */
   function post(data) {
@@ -204,7 +214,7 @@
     var b = bar.querySelector('.sv'); b.disabled = true; b.textContent = 'সেভ হচ্ছে...';
     post({ action: 'saveContent', token: getTok(), items: JSON.stringify(items) }).then(function (r) {
       b.disabled = false; b.textContent = 'সেভ করুন';
-      if (r.ok) { dirty = {}; editable.forEach(function (el) { el.classList.remove('dirty'); }); count(); toast('সেভ হয়েছে! এখন থেকে সবাই নতুন লেখা দেখবে।'); }
+      if (r.ok) { var cc = readCache(); items.forEach(function (it) { cc[it.key] = { en: it.en, bn: it.bn }; }); writeCache(cc); dirty = {}; editable.forEach(function (el) { el.classList.remove('dirty'); }); count(); toast('সেভ হয়েছে! এখন থেকে সবাই নতুন লেখা দেখবে।'); }
       else toast('সেভ হয়নি: ' + (r.error === 'login required' ? 'আবার লগইন করুন' : r.error === 'not allowed' ? 'এই কাজের অনুমতি নেই' : r.error), false);
     }).catch(function () { b.disabled = false; b.textContent = 'সেভ করুন'; toast('ইন্টারনেট সমস্যা, আবার চেষ্টা করুন।', false); });
   }
@@ -266,9 +276,15 @@
       if (hide) { img.style.display = 'none'; img.dataset.qlHid = '1'; } else if (img.dataset.qlHid) { img.style.display = ''; delete img.dataset.qlHid; }
     });
   }
-  fetch(API).then(function (r) { return r.json(); }).then(function (d) {
-    Object.keys(d.content || {}).forEach(function (k) { if (k.indexOf('img:') === 0 && d.content[k].en) map[k] = d.content[k].en; });
-    apply(); setInterval(apply, 1500);
+  var C = window.QL_CONTENT_CACHE;
+  function take(content) {
+    Object.keys(map).forEach(function (k) { delete map[k]; });
+    Object.keys(content || {}).forEach(function (k) { if (k.indexOf('img:') === 0 && content[k].en) map[k] = content[k].en; });
+  }
+  if (C) { take(C.read()); apply(); }
+  setInterval(apply, 1500);
+  fetch(API + '?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.content) { take(d.content); apply(); }
   }).catch(function () {});
 
   function token() { try { return localStorage.getItem('qlTok') || ''; } catch (e) { return ''; } }
@@ -299,7 +315,7 @@
   }
   function save(key, value) {
     var req = value ? post({ action: 'saveContent', items: JSON.stringify([{ key: key, en: value, bn: value }]) }) : post({ action: 'resetContent', key: key });
-    return req.then(function () { if (value) map[key] = value; else delete map[key]; apply(); });
+    return req.then(function () { if (value) map[key] = value; else delete map[key]; var C2 = window.QL_CONTENT_CACHE; if (C2) { var cc = C2.read(); if (value) cc[key] = { en: value, bn: value }; else delete cc[key]; C2.write(cc); } apply(); });
   }
   var FAIL = 'হয়নি। অ্যাডমিনে আবার লগইন করে চেষ্টা করুন।';
   function crop(key, ratio, file, done) {

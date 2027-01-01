@@ -1,16 +1,7 @@
-// ওয়েবসাইটের অটো পপআপ কার্ড: নববর্ষ, অনুমোদিত মৌসুমি শুভেচ্ছা, খোলা ব্যাচ, "আমাদের আঙিনা"-র নতুন খবর।
+// ওয়েবসাইটের অটো পপআপ কার্ড (লেখা বদলাবেন অ্যাডমিন প্যানেলের "পপআপ কার্ড" পাতা থেকে): অনুমোদিত শুভেচ্ছা, খোলা ব্যাচ, "আমাদের আঙিনা"-র নতুন খবর।
 // এক ভিজিটে একটাই কার্ড, আর প্রতিটি কার্ড দিনে একবার।
 
-// নিজে হাতে কার্ড যোগ করতে চাইলে নিচের তালিকায় একটি অংশ কপি করে তারিখ ও লেখা বদলান (from / to = বছর-মাস-দিন)
-const SEASONS = [
- {from:'2026-12-31', to:'2027-01-07',
-  bn:{title:'নতুন বছরের শুভেচ্ছা ২০২৭', text:'একটি বছর চলে গেল, জীবন থেকেও কমল একটি বছর। আসুন নিজেকে জিজ্ঞেস করি, আখিরাতের জন্য কী জমা করলাম। নতুন বছরে প্রতিদিন অল্প হলেও কুরআন পড়ি, সময়মতো নামাজ পড়ি আর মানুষের হক আদায় করি। আল্লাহ আমাদের আগামী দিনগুলো ঈমান ও কল্যাণে ভরিয়ে দিন।', btn:'ওয়েবসাইটে প্রবেশ করুন'},
-  en:{title:'Welcome to 2027', text:'A year has passed, and our lives are shorter by one year. Let us ask what we have sent ahead for the Hereafter. This year, may we read the Quran every day, even a little, pray on time and give people their rights. May Allah fill the days ahead with faith and goodness.', btn:'Enter the website'},
-  ar:{title:'عام جديد مبارك بالخير', text:'وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ (الحشر: ١٨). اللهم اجعل أيامنا القادمة عامرةً بالإيمان والقرآن والعمل الصالح.', btn:'ادخل الموقع'}
- }
-];
-
-const CARD_SEASON_DAYS = 7;  // মাসব্যাপী উপলক্ষের (রজব, শাবান, রমজান) কার্ড প্রথম কত দিন দেখাবে
+// ছবির ডিজাইন আসে art.js থেকে, হোম পেজের বার্তা অংশও এই ফাইলে
 const CARD_NEWS_DAYS = 5;    // আঙিনার খবর কত দিন পর্যন্ত কার্ড হয়ে আসবে
 const CARD_BATCH = true;     // খোলা ব্যাচের কার্ড বন্ধ করতে false দিন
 
@@ -27,18 +18,16 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
  const busy = () => /^#(batch-|apply|trial|teacher|member|track)/.test(location.hash)
   || ['modal','bmodal','gmodal'].some(id => { const m = document.getElementById(id); return m && !m.hidden; });
 
- function fixed(){
-  return SEASONS.filter(x => today >= x.from && today <= x.to)
-   .map(x => ({key:x.from, bn:x.bn, en:x.en, ar:x.ar}));
- }
-
  function fromSite(d){
   const ups = d.updates || [], out = [];
   const pair = (t, p, btn, btnEn, t2, p2) => ({bn:{title:t, text:p, btn}, en:{title:t2 || t, text:p2 || p, btn:btnEn}});
   // ১. অনুমোদিত মৌসুমি শুভেচ্ছা
   ups.filter(u => u.Popup).forEach(u => {
-   if (isDate(u.Date) && String(u.Date).slice(0,10) < ago(CARD_SEASON_DAYS - 1)) return;
-   out.push(Object.assign({key:u.Popup}, pair(u['Title (Bangla)'], u['Text (Bangla)'], 'ওয়েবসাইটে প্রবেশ করুন', 'Enter the website', u['Title (English)'], u['Text (English)'])));
+   const c = pair(u['Title (Bangla)'], u['Text (Bangla)'], 'ওয়েবসাইটে প্রবেশ করুন', 'Enter the website', u['Title (English)'], u['Text (English)']);
+   if (u['Title (Arabic)'] && u['Text (Arabic)']) c.ar = {title:u['Title (Arabic)'], text:u['Text (Arabic)'], btn:'ادخل الموقع'};
+   c.key = u.Popup;
+   c.img = u.Image;
+   out.push(c);
   });
   // ২. ভর্তি খোলা আছে এমন ব্যাচ
   if (CARD_BATCH) (d.batches || []).filter(b => !b.full && !(isDate(b.startDate) && String(b.startDate).slice(0,10) < ago(7))).forEach(b => {
@@ -55,9 +44,18 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
    if (!t) return;
    const c = pair(t, u['Text (Bangla)'] || u['Text (English)'] || '', 'ঠিক আছে', 'OK', u['Title (English)'], u['Text (English)']);
    c.key = 'news-' + String(u.Date).slice(0,10) + '-' + t.slice(0,30);
+   c.img = u.Image;
    out.push(c);
   });
   return out;
+ }
+
+ // নিজের ছবি থাকলে সেটা, 'none' হলে ছবি ছাড়া, খালি থাকলে বিষয় বুঝে একাডেমির ডিজাইন
+ function picOf(img, key, title, text){
+  const v = String(img || '').trim();
+  if (v === 'none') return '';
+  if (!v) return window.QL_ART ? QL_ART(key, title, text) : '';
+  return !/\./.test(v) && v.length > 20 ? 'https://lh3.googleusercontent.com/d/' + v + '=w900' : v;
  }
 
  function render(s){
@@ -82,6 +80,14 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
   q('b').onclick = () => { close(); if (s.go) s.go(); };
   w.onclick = e => { if (e.target === w) close(); };
   document.addEventListener('keydown', esc);
+  const src = picOf(s.img, s.key, s.bn.title, s.bn.text);
+  if (src) {
+   const i = document.createElement('img');
+   i.src = src;
+   i.alt = ''; i.onerror = () => i.remove();
+   i.style.cssText = 'display:block;width:100%;max-height:38vh;object-fit:contain;border-radius:14px;margin:26px 0 12px';
+   w.firstChild.insertBefore(i, q('l'));
+  }
   mark(s.key);
   show('bn'); document.body.appendChild(w);
  }
@@ -92,7 +98,64 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
   if (s) render(s);
  }
 
- tryShow(fixed());
- if (window.QL_DATA) tryShow(fromSite(window.QL_DATA));
- else addEventListener('ql-data', e => tryShow(fromSite(e.detail)), {once:true});
+
+ /* ===== হোম পেজের "একাডেমির সর্বশেষ বার্তা" অংশ: পপআপে যা আসে সব, আর সব খবর, যত খুশি ===== */
+ const FIRST = 6;
+ let items = [], all = false;
+ function boardItems(d){
+  const ups = d.updates || [];
+  const batches = fromSite({batches:d.batches, updates:[]}).map(c => ({key:c.key, img:'', bn:c.bn, en:c.en, go:c.go, date:today}));
+  const news = ups.filter(u => u['Title (Bangla)'] || u['Title (English)']).map(u => {
+   const t = u['Title (Bangla)'] || u['Title (English)'], p = u['Text (Bangla)'] || u['Text (English)'] || '';
+   return {key:u.Popup || 'news-' + String(u.Date).slice(0,10) + '-' + t.slice(0,30), img:u.Image, date:String(u.Date || '').slice(0,10),
+    bn:{title:t, text:p}, en:{title:u['Title (English)'] || t, text:u['Text (English)'] || p}};
+  });
+  return batches.concat(news.sort((a, b) => a.date < b.date ? 1 : -1));
+ }
+ function board(){
+  let sec = document.getElementById('latest');
+  if (!items.length) { if (sec) sec.remove(); return; }
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'bn', bn = lang === 'bn';
+  if (!sec) {
+   const after = document.getElementById('benefits') || document.getElementById('home');
+   if (!after) return;
+   sec = document.createElement('section'); sec.id = 'latest'; sec.setAttribute('data-page', 'home');
+   const host = after.closest('section:not(#home)') || after;
+   host.parentNode.insertBefore(sec, host.nextSibling);
+   const st = document.createElement('style');
+   st.textContent = '#latest{padding:44px 16px 8px}#latest .lw{max-width:1120px;margin:0 auto}#latest h2{text-align:center;margin:0 0 20px;font-size:clamp(23px,3.4vw,34px)}'
+    + '#latest .lg{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}'
+    + '#latest article{display:flex;flex-direction:column;border:1.5px solid rgba(0,112,58,.22);border-radius:18px;overflow:hidden;background:light-dark(#fff,#12241b);box-shadow:0 16px 30px -22px rgba(0,55,28,.6)}'
+    + '#latest img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}#latest .lb{padding:14px 16px 16px}#latest h3{margin:2px 0 6px;font-size:18px}'
+    + '#latest p{margin:0;white-space:pre-line;font-size:14.5px;line-height:1.7}#latest small{color:#a8810a;font-weight:700}'
+    + '#latest button{border:0;border-radius:999px;padding:10px 20px;font-family:inherit;font-weight:700;cursor:pointer;background:#00703A;color:#fff}#latest .lb button{margin-top:12px;font-size:14px}#latest .lm{text-align:center;margin-top:18px}';
+   document.head.appendChild(st);
+  }
+  const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const wrap = el('div', '', 'lw'), grid = el('div', '', 'lg');
+  wrap.appendChild(el('h2', bn ? 'একাডেমির সর্বশেষ বার্তা' : 'Latest from the Academy'));
+  (all ? items : items.slice(0, FIRST)).forEach(s => {
+   const c = s[lang] || s.bn, a = el('article'), src = picOf(s.img, s.key, s.bn.title, s.bn.text);
+   if (src) { const i = el('img'); i.src = src; i.alt = ''; i.loading = 'lazy'; i.onerror = () => i.remove(); a.appendChild(i); }
+   const b = el('div', '', 'lb');
+   if (/^\d{4}-\d{2}-\d{2}$/.test(s.date) && !s.go) b.appendChild(el('small', new Date(s.date + 'T12:00:00+06:00').toLocaleDateString(bn ? 'bn-BD' : 'en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Dhaka'})));
+   b.appendChild(el('h3', c.title)); b.appendChild(el('p', c.text));
+   if (s.go) { const j = el('button', c.btn); j.type = 'button'; j.onclick = s.go; b.appendChild(j); }
+   a.appendChild(b); grid.appendChild(a);
+  });
+  wrap.appendChild(grid);
+  if (items.length > FIRST) {
+   const m = el('div', '', 'lm'), btn = el('button', all ? (bn ? 'কম দেখুন' : 'Show less') : (bn ? 'সব বার্তা দেখুন (' + items.length.toLocaleString('bn-BD') + ')' : 'See all (' + items.length + ')'));
+   btn.type = 'button'; btn.onclick = () => { all = !all; board(); if (!all) sec.scrollIntoView(); };
+   m.appendChild(btn); wrap.appendChild(m);
+  }
+  sec.replaceChildren(wrap);
+ }
+ new MutationObserver(board).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+
+ function onData(d){ items = boardItems(d); board(); tryShow(fromSite(d)); }
+ if (window.QL_DATA) onData(window.QL_DATA);
+ addEventListener('ql-data', e => onData(e.detail));
+ // আগেরবারের তালিকা সাথে সাথে দেখাই (নতুনটা এলেই বদলে যাবে)
+ if (!window.QL_DATA) try { const c = JSON.parse(localStorage.getItem('ql-data') || 'null'); if (c) { items = boardItems(c); board(); } } catch (e) {}
 })();

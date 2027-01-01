@@ -1,6 +1,6 @@
 // Qurani Life Online Academy: service worker (অফলাইন সাপোর্টসহ)
 // কনটেন্ট বদলালে VERSION-এর সংখ্যা বাড়িয়ে দিন, তাহলে পুরনো ক্যাশ মুছে যাবে।
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'qurani-' + VERSION;       // সাইটের নিজের ফাইল
 const RT = 'qurani-data-v1';             // ফন্ট ও কুরআনের ডেটা (ভার্সন বদলালেও মুছবে না)
 
@@ -10,7 +10,7 @@ const PRECACHE = [
   '/masail.html', '/amal.html', '/islamic-studies.html', '/student.html', '/library.html',
   '/config.js', '/ilm.js', '/duas.js', '/duas-mb.js', '/kids-sc.js', '/names99.js',
   '/marker.js', '/prayer.js', '/site-extra.js', '/bio.js', '/admission-menu.js', '/bank-unlock.js',
-  '/offers-data.js', '/offers.js', '/enroll.html',
+  '/offers-data.js', '/offers.js', '/enroll.html', '/art.js', '/season.js',
   '/manifest.json', '/logo.png', '/icon-192.png', '/icon-512.png', '/emblem.png',
   '/hero.jpg', '/about.jpg', '/bkash.webp', '/nagad.webp', '/rocket.webp',
   '/slide1.jpg', '/slide2.jpg', '/slide3.jpg', '/slide4.jpg', '/course1.jpg', '/director.jpg', '/director_card.jpg',
@@ -110,8 +110,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // ---------- চলমান কোর্সের ফাইল: আগে নেটওয়ার্ক ----------
-  if (url.pathname === '/offers-data.js' || url.pathname === '/offers.js') {
+  // ---------- কোডের ফাইল: আগে নেটওয়ার্ক, যাতে বদল সাথে সাথে পৌঁছায় ----------
+  if (url.pathname.endsWith('.js')) {
     event.respondWith(
       fetch(req).then((res) => put(CACHE, req, res)).catch(() => caches.match(req, { ignoreSearch: true }))
     );
