@@ -1,6 +1,6 @@
 // Qurani Life Online Academy: service worker (অফলাইন সাপোর্টসহ)
 // কনটেন্ট বদলালে VERSION-এর সংখ্যা বাড়িয়ে দিন, তাহলে পুরনো ক্যাশ মুছে যাবে।
-const VERSION = 'v4';
+const VERSION = 'v7';
 const CACHE = 'qurani-' + VERSION;       // সাইটের নিজের ফাইল
 const RT = 'qurani-data-v1';             // ফন্ট ও কুরআনের ডেটা (ভার্সন বদলালেও মুছবে না)
 

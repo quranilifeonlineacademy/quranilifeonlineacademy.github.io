@@ -1510,7 +1510,8 @@ const NEXT={trial:[{en:'Application received',bn:'আবেদন গ্রহ�
  admission:[{en:'Application received',bn:'আবেদন গ্রহণ করা হয়েছে'},{en:'Our representative contacts you on WhatsApp',bn:'প্রতিনিধি WhatsApp-এ যোগাযোগ করবেন'},{en:'Teacher and class time fixed',bn:'শিক্ষক ও ক্লাসের সময় ঠিক'},{en:'Pay the hadiya and regular classes begin',bn:'হাদিয়া পরিশোধ ও নিয়মিত ক্লাস শুরু'}],
  teacher:[{en:'Application received',bn:'আবেদন গ্রহণ করা হয়েছে'},{en:'Our team reviews your details',bn:'টিম আপনার তথ্য যাচাই করবে'},{en:'If selected, we contact you on WhatsApp',bn:'নির্বাচিত হলে WhatsApp-এ যোগাযোগ'}]};
 const render=()=>{
- const tk=TICK.map(t=>`<span>${esc(L(t))}</span>`).join('');$('#ticker').innerHTML=tk+tk;
+ const AU=window.autoItems?autoItems(BATCHES,LANG==='bn'):[];
+ const tk=AU.map(a=>`<span>${esc(a.tick)}</span>`).join('')+TICK.map(t=>`<span>${esc(L(t))}</span>`).join('');$('#ticker').innerHTML=tk+tk;
  $('#heroChips').innerHTML=COURSES.slice(0,7).map((c,k)=>`<button class="chip" type="button" data-detail="${k}"><i>${ic(c.icon)}</i>${esc(L(c.t))}</button>`).join('');
  $('#benefits').innerHTML=BEN.map(b=>`<div class="bcard"><span class="bic">${ic(b.i)}</span><span>${esc(L(b))}</span></div>`).join('');
  $('#slides').innerHTML=SLIDES.map((s,k)=>`<div class="slide"><img src="${imgSrc(s.img)}" alt="" loading="lazy" style="object-position:${s.pos||'center'}"><div><span class="num">0${k+1} / 0${SLIDES.length}</span><h3>${esc(L(s.t))}</h3><p>${esc(L(s.p))}</p></div></div>`).join('');
@@ -1530,6 +1531,7 @@ const render=()=>{
  $('#revGrid').innerHTML=REVS.map(revCard).join('');$('#revGrid').hidden=!REVS.length;
  $('#bankRows').innerHTML=BANK.map(([k,v,c])=>`<tr><td>${esc(L(k))}</td><td>${esc(v)}</td><td>${c?`<button class="cp" type="button" data-copy="${esc(v)}">${bn?'কপি':'Copy'}</button>`:''}</td></tr>`).join('');
  $('#board').innerHTML=UPDATES.map((u,k)=>`<article class="course">${NEWSADM&&u.row?`<div class="nbtn"><button type="button" data-nedit="${k}">${bn?'এডিট':'Edit'}</button><button type="button" data-nhide="${k}">${bn?'লুকান':'Hide'}</button><button type="button" data-ndel="${k}">${bn?'মুছুন':'Delete'}</button></div>`:''}<div class="ph"><img src="${esc(newsImg(u.img))}" alt="" loading="lazy"></div><span style="font-size:13px;font-weight:800;color:var(--goldD)">${esc(L(u.d))}</span><h3>${esc(L(u.t))}</h3><p>${esc(L(u.p))}</p></article>`).join('');
+ $('#board').insertAdjacentHTML('afterbegin',AU.map(a=>`<article class="course"><div style="padding:18px"><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p></div></article>`).join(''));
  $('#library').hidden=!LIB.length;$('#libGrid').innerHTML=LIB.slice(0,4).map(b=>`<a class="libc" href="library.html?book=${encodeURIComponent(b.id)}"><div class="lcov">${(b.preview||[])[0]?`<img src="${esc(mediaUrl(b.preview[0],'image',500))}" alt="" loading="lazy" draggable="false">`:`<span>﷽</span>`}</div><div class="lbd"><b>${esc(b.title)}</b>${b.cat?`<small>${esc(b.cat)}</small>`:''}<em>${bn?'প্রিভিউ দেখুন':'See preview'} →</em></div></a>`).join('');
  const na=$('#newsAdmin');na.hidden=!NEWSADM;if(NEWSADM)na.innerHTML=`<span>${ic('lock')}${bn?'আপনি অ্যাডমিন হিসেবে লগইন আছেন':'You are signed in as staff'}</span><button class="btn b-deep b-sm" type="button" id="newsAdd">${ic('pen-line')}${bn?'নতুন খবর যোগ করুন':'Add news'}</button>`;
  $('#faqList').innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(L(q))}</summary><p>${esc(L(a))}</p></details>`).join('');
@@ -1930,5 +1932,6 @@ html[data-view=all] .morebar{display:none}
 <script>/* ad link: #batch-ID opens that course */
 (function(){const m=location.hash.match(/^#batch-([\w-]+)$/);if(!m)return;let n=0;const t=setInterval(()=>{const el=document.getElementById('bmodal');if(++n>40||!el.hidden)return clearInterval(t);try{joinBatch(m[1])}catch(e){}},500)})();
 </script>
+<script src="season.js?v=2"></script>
 </body>
 </html>
