@@ -38,6 +38,8 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
    const line = loc => [b.name, b.course, when ? (loc === 'bn-BD' ? 'ক্লাস শুরু ' : 'Starts ') + when.toLocaleDateString(loc, {day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Dhaka'}) : '', b.desc].filter(Boolean).join('\n');
    const c = pair('ভর্তি চলছে', line('bn-BD'), 'ব্যাচে ভর্তি হোন', 'Join this batch', 'Admission open', line('en-GB'));
    c.key = 'batch-' + b.id;
+   // ব্যাচের ছবির ঘরের শুরুতে 📌 থাকলে কার্ডটি পিন করা
+   c.pin = /^📌/u.test(String(b.img || '')); c.img = noPin(b.img);
    c.go = () => { if (typeof openBatches === 'function') { openBatches(); joinBatch(b.id); } };
    out.push(c);
   });
@@ -111,15 +113,15 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
  let items = [], timer = 0, holdUntil = 0;
  function boardItems(d){
   const ups = (d.updates || []).filter(live);
-  const batches = fromSite({batches:d.batches, updates:[]}).map(c => ({key:c.key, img:'', bn:c.bn, en:c.en, go:c.go}));
+  const batches = fromSite({batches:d.batches, updates:[]}).map(c => ({key:c.key, img:c.img, pin:c.pin, bn:c.bn, en:c.en, go:c.go}));
   const news = ups.filter(u => u['Title (Bangla)'] || u['Title (English)']).map(u => {
    const t = u['Title (Bangla)'] || u['Title (English)'], p = u['Text (Bangla)'] || u['Text (English)'] || '';
    return {key:u.Popup || 'news-' + String(u.Date).slice(0,10) + '-' + t.slice(0,30), img:u.Image, date:String(u.Date || '').slice(0,10), start:startOf(u),
     pin:/^\s*📌/u.test(t) || /^\s*📌/u.test(u['Title (English)'] || ''),
     bn:{title:t, text:p}, en:{title:u['Title (English)'] || t, text:u['Text (English)'] || p}};
   }).sort((a, b) => a.date < b.date ? 1 : -1);
-  const pins = news.filter(n => n.pin).slice(0, 2);
-  return pins.concat(batches.concat(news.filter(n => !pins.includes(n))).slice(0, MAX));
+  const all = batches.concat(news), pins = all.filter(n => n.pin).slice(0, 2);
+  return pins.concat(all.filter(n => !pins.includes(n)).slice(0, MAX));
  }
  const CSS = '#latest{padding:14px 14px 10px}#latest .lw{max-width:900px;margin:0 auto}#latest h2{text-align:center;margin:0 0 10px;font-size:clamp(23px,3.4vw,32px)}'
   + '#latest .lp{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:10px}'

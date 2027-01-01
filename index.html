@@ -1840,7 +1840,7 @@ const fromSheet=(d,cached)=>{if(cached!==true){store.set('ql-data',JSON.stringif
  if(d.courses&&d.courses.length)COURSES=d.courses.map((o,i)=>{const pe=String(o['Points (English)']||'').split(',').map(x=>x.trim()).filter(Boolean),pb=String(o['Points (Bangla)']||'').split(',').map(x=>x.trim()).filter(Boolean);return{n:o.Step||String(i+1),val:o['Form value']||o['Title (English)'],icon:['book-open','book-open-check','scroll-text'][i%3],t:two(o,'Title'),d:two(o,'Description'),l:pe.map((x,j)=>({en:x,bn:pb[j]||x})),img:o.Image}});
  if(d.batches)BATCHES=d.batches;fillBatchSel();
  if(d.reviews)REVS=d.reviews;if(d.teachers)TEACHERS=d.teachers;{const tm=document.getElementById('team');if(tm)tm.hidden=d.showTeachers===false}REVAUTO=!!d.reviewAuto;
- if(d.ticker&&d.ticker.length)TICK=d.ticker.map(t=>({en:t.en||t.bn,bn:t.bn||t.en}));
+ if(d.ticker&&d.ticker.length)TICK=d.ticker.map(t=>({en:String(t.en||t.bn).replace(/^📌\s*/u,''),bn:String(t.bn||t.en).replace(/^📌\s*/u,'')}));
  if(d.updates&&d.updates.length)UPDATES=d.updates.map(o=>({d:{en:String(o.Date||'').slice(0,10),bn:String(o.Date||'').slice(0,10)},t:two(o,'Title'),p:two(o,'Text'),img:o.Image,row:o.row,raw:o}));
  if(d.library)LIB=d.library;
  if(d.faq&&d.faq.length)FAQ=d.faq.map(o=>[two(o,'Question'),two(o,'Answer')]);render();io()};
@@ -1984,6 +1984,6 @@ html[data-view=all] .morebar{display:none}
     .observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script src="season.js?v=7"></script>
+<script src="season.js?v=8"></script>
 </body>
 </html>

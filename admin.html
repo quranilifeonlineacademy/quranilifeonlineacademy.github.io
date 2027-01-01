@@ -786,7 +786,7 @@ const PAGES=[
  {id:'reports',t:'উপস্থিতি ও রিপোর্ট',s:'মাসিক উপস্থিতি ও শিক্ষকদের ক্লাসের হিসাব',i:'chart',p:'students'},
  {id:'ticker',t:'উপরের নোটিশ লাইন',s:'ওয়েবসাইটের উপরে চলমান হলুদ লাইন',i:'ticker',p:'notices',sec:'ওয়েবসাইট'},
  {id:'notices',t:'নোটিশ',s:'ওয়েবসাইটের আপডেট',i:'mega',p:'notices'},
- {id:'cards',t:'পপআপ কার্ড',s:'ওয়েবসাইট খুললে যে শুভেচ্ছা কার্ড আসে',i:'mega',p:'notices'},
+ {id:'cards',t:'পপআপ কার্ড',s:'ওয়েবসাইটের সব কার্ড এক জায়গায়',i:'mega',p:'notices'},
  {id:'content',t:'ওয়েবসাইটের লেখা',s:'হোম পেজের লেখা বদলান',i:'edit',p:'content'},
  {id:'reviews',t:'রিভিউ / মতামত',s:'লেখা, স্ক্রিনশট, ভয়েস ও ভিডিও মতামত',i:'star',p:'content'},
  {id:'tcards',t:'ওয়েবসাইটের শিক্ষক',s:'ওয়েবসাইটে দেখানো শিক্ষক পরিচিতি',i:'idcard',p:'content'},
@@ -1048,20 +1048,23 @@ function openStudent(id){const s=(D.students||[]).find(x=>x.ID===id);if(!s)retur
 const noPin=t=>String(t||'').replace(/^\s*(📌\s*)+/u,'');
 const withPin=(t,on)=>(on?'📌 ':'')+noPin(t);
 const isPin=x=>['Title (Bangla)','Title (English)'].some(k=>/^\s*📌/u.test(String(x[k]||'')));
-function notices(edit){const u=edit||{};const ups=(D.updates||[]).slice().reverse();
- $('#view').innerHTML=`<div class="grid c2"><div class="lst card"><h3>সব নোটিশ<small>${ups.length} টি</small></h3>${ups.map(x=>`<div class="row"><img src="${esc(picSrc(x.Image))}" alt="" style="width:74px;height:48px;object-fit:cover;border-radius:8px;background:#eee" onerror="this.style.visibility='hidden'"><div><b>${esc(noPin(x['Title (Bangla)']||x['Title (English)']))}</b><div class="sm">${isPin(x)?'📌 গুরুত্বপূর্ণ সংবাদ · ':''}${esc(x.Date)} · ${String(x.Show).toUpperCase()==='NO'?'<span class="overdue">লুকানো</span>':'ওয়েবসাইটে দেখাচ্ছে'}</div></div><span style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost sm" data-upin="${x._row}">${isPin(x)?'পিন বন্ধ':'পিন চালু'}</button><button class="btn ghost sm" data-ued="${x._row}">এডিট</button><button class="btn ghost sm" data-utg="${x._row}">${String(x.Show).toUpperCase()==='NO'?'দেখান':'লুকান'}</button><button class="btn red sm" data-udel="${x._row}">মুছুন</button></span></div>`).join('')||'<div class="sm">কোনো নোটিশ নেই</div>'}</div>
- <div class="card"><h3>${edit?'নোটিশ এডিট':'নতুন নোটিশ'}</h3><form id="uf">
+const pinBox=on=>`<label style="display:flex;gap:8px;align-items:center;margin:6px 0 12px;cursor:pointer"><input type="checkbox" name="pin" ${on?'checked':''} style="width:20px;height:20px"> <span>📌 গুরুত্বপূর্ণ সংবাদ হিসেবে পিন করুন (সবার উপরে থাকবে, সর্বোচ্চ ২টা)</span></label>`;
+const newsForm=(u,edit)=>`<form id="uf">
   <label class="fld"><span>শিরোনাম (বাংলা) *</span><input name="titleBn" required value="${esc(noPin(u['Title (Bangla)']))}"></label>
   <label class="fld"><span>Title (English)</span><input name="titleEn" value="${esc(noPin(u['Title (English)']))}"></label>
-  <label style="display:flex;gap:8px;align-items:center;margin:6px 0 12px;cursor:pointer"><input type="checkbox" name="pin" ${isPin(u)?'checked':''} style="width:20px;height:20px"> <span>📌 গুরুত্বপূর্ণ সংবাদ হিসেবে পিন করুন (সবার উপরে থাকবে, সর্বোচ্চ ২টা)</span></label>
+  ${pinBox(isPin(u))}
   <label class="fld"><span>বিস্তারিত (বাংলা)</span><textarea name="textBn" rows="3">${esc(u['Text (Bangla)'])}</textarea></label>
   <label class="fld"><span>Details (English)</span><textarea name="textEn" rows="3">${esc(u['Text (English)'])}</textarea></label>
   <div class="f2"><label class="fld"><span>তারিখ</span><input name="date" type="date" value="${esc(u.Date||dayKey(new Date()))}"></label>
   <label class="fld"><span>দেখাবে?</span><select name="show"><option value="YES">হ্যাঁ</option><option value="NO" ${String(u.Show).toUpperCase()==='NO'?'selected':''}>না</option></select></label></div>
   ${picField(u.Image||'')}
   <label class="fld"><span>কার্যক্রম শুরুর তারিখ (ঐচ্ছিক)</span><input name="start" type="date" value="${esc(String(u.Start||'').slice(0,10))}"><small style="color:var(--muted)">দিলে কার্ডে দেখাবে, ওই দিন পার হলে খবরটা নিজে সরে যাবে।</small></label>
-  <div style="display:flex;gap:8px"><button class="btn">${edit?'সেভ করুন':'যোগ করুন'}</button>${edit?'<button class="btn ghost" type="button" id="uc">বাতিল</button>':''}</div></form></div></div>`;
- $('#uf').onsubmit=async e=>{e.preventDefault();const f=formObj(e.target);const on=e.target.elements.pin.checked;delete f.pin;f.titleBn=withPin(f.titleBn,on);f.titleEn=noPin(f.titleEn);const r=await api(edit?'editUpdate':'addUpdate',edit?{...f,row:edit._row}:f);if(r.ok){toast('সেভ হয়েছে');await load();location.hash='#notices'}else toast(em(r.error),1)};
+  <div style="display:flex;gap:8px"><button class="btn">${edit?'সেভ করুন':'যোগ করুন'}</button>${edit?'<button class="btn ghost" type="button" id="uc" data-close>বাতিল</button>':''}</div></form>`;
+function newsBind(edit){$('#uf').onsubmit=async e=>{e.preventDefault();const f=formObj(e.target);const on=e.target.elements.pin.checked;delete f.pin;f.titleBn=withPin(f.titleBn,on);f.titleEn=noPin(f.titleEn);const r=await api(edit?'editUpdate':'addUpdate',edit?{...f,row:edit._row}:f);if(r.ok){toast('সেভ হয়েছে');closeAll();await load();if(PAGE!=='cards')location.hash='#notices'}else toast(em(r.error),1)}}
+function notices(edit){const u=edit||{};const ups=(D.updates||[]).slice().reverse();
+ $('#view').innerHTML=`<div class="grid c2"><div class="lst card"><h3>সব নোটিশ<small>${ups.length} টি</small></h3>${ups.map(x=>`<div class="row"><img src="${esc(picSrc(x.Image))}" alt="" style="width:74px;height:48px;object-fit:cover;border-radius:8px;background:#eee" onerror="this.style.visibility='hidden'"><div><b>${esc(noPin(x['Title (Bangla)']||x['Title (English)']))}</b><div class="sm">${isPin(x)?'📌 গুরুত্বপূর্ণ সংবাদ · ':''}${esc(x.Date)} · ${String(x.Show).toUpperCase()==='NO'?'<span class="overdue">লুকানো</span>':'ওয়েবসাইটে দেখাচ্ছে'}</div></div><span style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost sm" data-upin="${x._row}">${isPin(x)?'পিন বন্ধ':'পিন চালু'}</button><button class="btn ghost sm" data-ued="${x._row}">এডিট</button><button class="btn ghost sm" data-utg="${x._row}">${String(x.Show).toUpperCase()==='NO'?'দেখান':'লুকান'}</button><button class="btn red sm" data-udel="${x._row}">মুছুন</button></span></div>`).join('')||'<div class="sm">কোনো নোটিশ নেই</div>'}</div>
+ <div class="card"><h3>${edit?'নোটিশ এডিট':'নতুন নোটিশ'}</h3>${newsForm(u,!!edit)}</div></div>`;
+ newsBind(edit);
  const c=$('#uc');if(c)c.onclick=()=>notices()}
 const updF=(x,show)=>({show:show||x.Show||'YES',date:x.Date,titleEn:x['Title (English)'],titleBn:x['Title (Bangla)'],textEn:x['Text (English)'],textBn:x['Text (Bangla)'],image:x.Image,start:String(x.Start||'').slice(0,10),row:x._row});
 document.addEventListener('click',async e=>{const f=(a)=>e.target.closest('['+a+']');let b;
@@ -1189,13 +1192,14 @@ function batchModal(b){b=b||{Duration:45,Status:'Open'};const ds=String(b['Class
   <label class="fld"><span>ওয়েবসাইটে দেখাবে?</span><select name="Show on website"><option value="YES">হ্যাঁ, দেখাবে</option><option value="NO" ${b['Show on website']==='NO'?'selected':''}>না, লুকানো</option></select></label>
   <label class="fld"><span>নোট (শুধু অফিসের জন্য)</span><input name="Notes" value="${esc(b.Notes)}"></label></div>
   <div class="fld"><span style="font-size:12.5px;font-weight:600;color:var(--muted)">সদস্য শিক্ষার্থী</span><input id="bq" placeholder="নাম বা ID দিয়ে খুঁজুন" style="margin:6px 0"><div id="bml" style="max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px">${S.filter(x=>(x.Status||'Active')!=='Left').map(x=>`<label style="display:flex;gap:8px;align-items:center;padding:4px 0" data-n="${esc((x.Name+' '+x.ID).toLowerCase())}"><input type="checkbox" name="mem" value="${esc(x.ID)}" style="width:auto" ${mem.includes(x.ID)?'checked':''}> ${esc(x.Name)} <span class="sm" style="color:var(--muted)">${esc(x.ID)} ${x['Batch ID']&&x['Batch ID']!==b.ID?'· এখন '+esc(x['Batch ID'])+'-এ':''}</span></label>`).join('')||'<span class="sm">কোনো শিক্ষার্থী নেই</span>'}</div></div>
-  ${picField(b['Card image']||'')}
+  ${picField(noPin(b['Card image']))}
+  ${pinBox(batchPinned(b))}
   <p class="err" id="berr"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">সেভ করুন</button><button class="btn ghost" type="button" data-close>বাতিল</button>${b.ID&&isSA()?'<button class="btn red" type="button" id="bdel" style="margin-left:auto">ব্যাচ মুছুন</button>':''}</div></form>`);
  $('#bq').oninput=e=>{const q=e.target.value.toLowerCase();$$('#bml label').forEach(l=>l.style.display=l.dataset.n.includes(q)?'':'none')};
- $('#bf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const f=Object.fromEntries(fd);f['Class days']=fd.getAll('cd').join(',');delete f.cd;const members=fd.getAll('mem');delete f.mem;const cardPic=f.image||'';delete f.image;
+ $('#bf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const f=Object.fromEntries(fd);f['Class days']=fd.getAll('cd').join(',');delete f.cd;const members=fd.getAll('mem');delete f.mem;const cardPic=withPin(f.image||'',e.target.elements.pin.checked).trim();delete f.image;delete f.pin;
   f['WhatsApp group']=(f['WhatsApp group']||'').trim();if(f['WhatsApp group']&&!/^https:\/\/chat\.whatsapp\.com\//.test(f['WhatsApp group'])){$('#berr').textContent='WhatsApp গ্রুপ লিংক https://chat.whatsapp.com/ দিয়ে শুরু হতে হবে';return}
     const btn=e.target.querySelector('.btn');btn.disabled=true;const r=await api('batchSave',b.ID?{id:b.ID,fields:f,members}:{fields:f,members});if(r.ok){const pc=await api('batchPic',{id:r.id||b.ID,image:cardPic});if(!pc.ok)toast('ছবি সেভ হয়নি: '+em(pc.error),1);const fee=String(f.payFee||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g,'');const pr=await api('paySave',{id:r.id||b.ID,pay:f.payOn,fee});if(!pr.ok){btn.disabled=false;b.ID=r.id||b.ID;toast('ব্যাচ সেভ হয়েছে, কিন্তু পেমেন্ট সেটিং সেভ হয়নি। Apps Script-এ New version Deploy করুন।');return}}btn.disabled=false;
-  if(r.ok){toast('ব্যাচ সেভ হয়েছে');closeAll();await load();location.hash='#batches'}else $('#berr').textContent=em(r.error)};
+  if(r.ok){toast('ব্যাচ সেভ হয়েছে');closeAll();await load();if(PAGE!=='cards')location.hash='#batches'}else $('#berr').textContent=em(r.error)};
  const d=$('#bdel');if(d)d.onclick=async()=>{if(!confirm('ব্যাচটি মুছে যাবে। সদস্যরা One-to-one হিসেবে থেকে যাবে। মুছবেন?'))return;const r=await api('batchDelete',{id:b.ID});if(r.ok){toast('মুছে ফেলা হয়েছে');closeAll();load()}else toast(em(r.error),1)}}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-batch]');if(r)batchModal((D.batches||[]).find(b=>b.ID===r.dataset.batch))});
 
@@ -1220,18 +1224,43 @@ async function cards(fresh){
   if(!r.ok){$('#view').innerHTML=`<div class="note">${esc(em(r.error))}<br>Apps Script-এ নতুন Seasons ফাইল বসিয়ে New version দিয়ে Deploy করা হয়েছে কিনা দেখুন।</div>`;return}
   CARDS=r.cards;CTODAY=r.today}
  if(PAGE!=='cards')return;
+ hubDraw()}
+// এক পাতায় সব কার্ড: নিজের ও মৌসুমি কার্ড, নোটিশ/খবর, ব্যাচ (কোর্স)
+let HUB=[];
+const batchPinned=b=>/^📌/u.test(String(b['Card image']||''));
+const thumb=v=>`<img src="${esc(picSrc(noPin(v)))}" alt="" style="width:74px;height:48px;object-fit:cover;border-radius:8px;background:#eee;${picSrc(noPin(v))?'':'visibility:hidden'}">`;
+function hubItems(){
  const ord={'অনুমোদনের অপেক্ষায়':0,'এখন চলছে':1,'সামনে আসবে':2,'বন্ধ':3,'মেয়াদ শেষ':4};
- const list=[...CARDS].sort((a,b)=>ord[cardState(a)[0]]-ord[cardState(b)[0]]||(a.From<b.From?1:-1));
- $('#view').innerHTML=`<div class="note">ওয়েবসাইট খুললে যে কার্ড আসে, সেগুলো এখানে। ভর্তি ব্যাচের কার্ড <b>ব্যাচ</b> পাতা থেকে আর খবরের কার্ড <b>নোটিশ</b> পাতা থেকে নিজে তৈরি হয়। বোল্ড করতে লেখা বেছে <b>B</b> চাপুন।</div>
- <div style="margin-bottom:14px"><button class="btn" id="cnew" type="button">+ নতুন কার্ড</button></div>
- <div class="grid" style="gap:10px">${list.map(c=>{const [st,col]=cardState(c),i=CARDS.indexOf(c);return `<div class="card notr" style="padding:14px"><span class="pill" style="color:${col};border:1px solid currentColor">${st}</span>${c.Image&&c.Image!=='none'?`<img src="${esc(picSrc(c.Image))}" alt="" style="display:block;max-width:180px;max-height:110px;border-radius:10px;margin-top:8px">`:''}
-  <h3 style="margin:8px 0 4px;font-size:16px">${boldHtml(c['Title (Bangla)'])}</h3><div style="font-size:13.5px;white-space:pre-line">${boldHtml(c['Text (Bangla)'])}</div>
-  <div style="color:var(--muted);font-size:12.5px;margin:6px 0 10px">${esc(c.From)} থেকে ${esc(c.To)}</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" type="button" data-cedit="${i}">সম্পাদনা</button>${c.Status==='Approved'?`<button class="btn ghost sm" type="button" data-cset="${i}:Rejected">বন্ধ করুন</button>`:`<button class="btn sm" type="button" data-cset="${i}:Approved">${c.Status==='Pending'?'অনুমোদন করুন':'চালু করুন'}</button>`}${c.Status==='Pending'?`<button class="btn red sm" type="button" data-cset="${i}:Rejected">বাতিল করুন</button>`:''}${/^card-/.test(c.ID)?`<button class="btn red sm" type="button" data-cdel="${i}">মুছুন</button>`:''}</div></div>`}).join('')||'<div class="card">এখনো কোনো কার্ড নেই।</div>'}</div>`;
- $('#cnew').onclick=()=>cardModal()}
+ const season=CARDS.map(c=>{const [st,col]=cardState(c);return {kind:'card',src:c,type:/^card-/.test(c.ID)?'নিজের কার্ড':'মৌসুমি কার্ড',title:noPin(c['Title (Bangla)']),sub:c.From+' থেকে '+c.To,img:c.Image,pin:isPin(c),st,col,rank:ord[st],date:c.From}});
+ const news=(D.updates||[]).map(x=>{const off=String(x.Show).toUpperCase()==='NO';return {kind:'news',src:x,type:'খবর / নোটিশ',title:noPin(x['Title (Bangla)']||x['Title (English)']),sub:x.Date,img:x.Image,pin:isPin(x),st:off?'বন্ধ':'দেখাচ্ছে',col:off?'#B23B3B':'#00703A',rank:off?3:1,date:String(x.Date)}});
+ const bat=can('students')?(D.batches||[]).map(b=>{const off=b.Status==='Closed'||b['Show on website']==='NO';return {kind:'batch',src:b,type:'ব্যাচ / কোর্স',title:b.Name,sub:b.Course||'',img:b['Card image'],pin:batchPinned(b),st:off?'বন্ধ':'দেখাচ্ছে',col:off?'#B23B3B':'#00703A',rank:off?3:1,date:String(b['Start date']||'')}}):[];
+ return season.concat(news,bat).sort((a,b)=>b.pin-a.pin||a.rank-b.rank||(a.date<b.date?1:-1))}
+function hubDraw(){
+ HUB=hubItems();const pins=HUB.filter(h=>h.pin&&h.rank===1).length;
+ $('#view').innerHTML=`<div class="note">ওয়েবসাইটের সব কার্ড এই এক পাতায়: নিজের কার্ড, মৌসুমি কার্ড, খবর/নোটিশ ও ব্যাচ (কোর্স)। <b>পিন</b> করলে কার্ডটা হোম পেজে সবার উপরে থাকে (সর্বোচ্চ ২টা)।${pins>2?` <b style="color:#B23B3B">এখন ${pins}টা পিন আছে, বাড়তিগুলো উপরে থাকবে না।</b>`:''}</div>
+ <div style="margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cnew" type="button">+ নতুন কার্ড</button><button class="btn ghost" id="nnew" type="button">+ নতুন খবর</button>${can('students')?'<button class="btn ghost" id="bnew" type="button">+ নতুন ব্যাচ</button>':''}</div>
+ <div class="grid" style="gap:10px">${HUB.map((h,i)=>{const c=h.src,wait=h.kind==='card'&&c.Status!=='Approved';return `<div class="card" style="padding:14px${h.pin?';border:2px solid var(--gold)':''}">
+  <div style="display:flex;gap:12px;align-items:center">${thumb(h.img)}<div style="min-width:0;flex:1"><b>${h.pin?'📌 ':''}${esc(h.title)}</b><div class="sm" style="color:var(--muted)">${h.type} · ${esc(h.sub)} · <span style="color:${h.col};font-weight:700">${h.st}</span></div></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${wait?'':`<button class="btn ${h.pin?'gold':'ghost'} sm" type="button" data-hpin="${i}">${h.pin?'পিন বন্ধ':'পিন চালু'}</button>`}<button class="btn ghost sm" type="button" data-hedit="${i}">এডিট ও ছবি</button>${h.kind==='card'?(c.Status==='Approved'?`<button class="btn ghost sm" type="button" data-hshow="${i}">বন্ধ করুন</button>`:`<button class="btn sm" type="button" data-hshow="${i}">${c.Status==='Pending'?'অনুমোদন করুন':'চালু করুন'}</button>`):''}${h.kind==='news'?`<button class="btn ghost sm" type="button" data-hshow="${i}">${h.rank===3?'চালু করুন':'বন্ধ করুন'}</button>`:''}${h.kind==='news'||(h.kind==='card'&&/^card-/.test(c.ID))?`<button class="btn red sm" type="button" data-hdel="${i}">মুছুন</button>`:''}</div></div>`}).join('')||'<div class="card">এখনো কোনো কার্ড নেই।</div>'}</div>`;
+ $('#cnew').onclick=()=>cardModal();$('#nnew').onclick=()=>newsModal();const bn=$('#bnew');if(bn)bn.onclick=()=>batchModal()}
+function newsModal(u){openModal(`<h3>${u?'খবর এডিট':'নতুন খবর'}</h3>${newsForm(u||{},!!u)}`);newsBind(u)}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-hpin],[data-hedit],[data-hshow],[data-hdel]');if(!b)return;
+ const d=b.dataset,h=HUB[+(d.hpin??d.hedit??d.hshow??d.hdel)],c=h.src;
+ if(d.hedit!==undefined)return h.kind==='card'?cardModal(c):h.kind==='news'?newsModal(c):batchModal(c);
+ if(d.hdel!==undefined&&!confirm('এটি মুছে যাবে। মুছবেন?'))return;
+ b.disabled=true;let r;
+ if(d.hpin!==undefined){const on=!h.pin;
+  if(h.kind==='news'){const v=updF(c);r=await api('editUpdate',{...v,titleBn:withPin(v.titleBn,on),titleEn:noPin(v.titleEn)})}
+  else if(h.kind==='card'){const f={From:c.From,To:c.To,Status:c.Status,Start:String(c.Start||'').slice(0,10),Image:c.Image||''};CARD_F.forEach(([k])=>f[k]=c[k]||'');f['Title (Bangla)']=withPin(f['Title (Bangla)'],on);f['Title (English)']=noPin(f['Title (English)']);r=await api('cardSave',{id:c.ID,fields:f})}
+  else r=await api('batchPic',{id:c.ID,image:withPin(c['Card image'],on).trim()})}
+ else if(d.hshow!==undefined)r=h.kind==='card'?await api('cardStatus',{id:c.ID,status:c.Status==='Approved'?'Rejected':'Approved'}):await api('editUpdate',updF(c,h.rank===3?'YES':'NO'));
+ else r=h.kind==='card'?await api('cardDelete',{id:c.ID}):await api('deleteUpdate',{row:c._row});
+ if(!r.ok){b.disabled=false;toast(em(r.error),1);return}
+ toast('সেভ হয়েছে');await load()});
 function cardModal(c){c=c||{From:CTODAY,To:CTODAY,Status:'Approved'};
  openModal(`<h3>${c.ID?'কার্ড সম্পাদনা':'নতুন কার্ড'}</h3><form id="cf" class="notr">
-  ${CARD_F.map(([k,l,n])=>`<div class="fld"><span>${l}</span>${n>1?`<button class="btn ghost sm" type="button" data-bold="${k}" style="float:right"><b>B</b></button><textarea name="${k}" rows="${n}" maxlength="1200" ${/Arabic/.test(k)?'dir="rtl"':''}>${esc(c[k])}</textarea>`:`<input name="${k}" maxlength="150" ${/Arabic/.test(k)?'dir="rtl"':''} value="${esc(c[k])}">`}</div>`).join('')}
+  ${CARD_F.map(([k,l,n])=>`<div class="fld"><span>${l}</span>${n>1?`<button class="btn ghost sm" type="button" data-bold="${k}" style="float:right"><b>B</b></button><textarea name="${k}" rows="${n}" maxlength="1200" ${/Arabic/.test(k)?'dir="rtl"':''}>${esc(c[k])}</textarea>`:`<input name="${k}" maxlength="150" ${/Arabic/.test(k)?'dir="rtl"':''} value="${esc(noPin(c[k]))}">`}</div>`).join('')}
+  ${pinBox(isPin(c))}
   ${picField(c.Image||'')}
   <label class="fld"><span>কার্যক্রম/কোর্স শুরুর তারিখ (ঐচ্ছিক)</span><input type="date" name="Start" value="${esc(c.Start||'')}"><small style="color:var(--muted)">দিলে কার্ডে দেখাবে, ওই দিন পার হলে কার্ডটা নিজে সরে যাবে।</small></label>
   <label class="fld"><span>কবে থেকে *</span><input type="date" name="From" required value="${esc(c.From)}"></label>
@@ -1241,7 +1270,7 @@ function cardModal(c){c=c||{From:CTODAY,To:CTODAY,Status:'Approved'};
  $$('[data-bold]').forEach(b=>b.onclick=e=>{e.preventDefault();const t=$('#cf').elements[b.dataset.bold];const s=t.selectionStart,n=t.selectionEnd,sel=t.value.slice(s,n);if(!sel.trim()){toast('আগে যে লেখা বোল্ড করবেন সেটা বেছে নিন',1);return}
   t.setRangeText(sel.split('\n').map(x=>x.trim()?x.replace(/^(\s*)(.*?)(\s*)$/,'$1**$2**$3'):x).join('\n'),s,n,'end');t.focus()});
  $('#cf').elements.Start.onchange=e=>{const v=e.target.value,to=$('#cf').elements.To;if(v&&to.value<v)to.value=v};
- $('#cf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.Image=f.image;delete f.image;$('#csave').disabled=true;const r=await api('cardSave',{id:c.ID||'',fields:f});
+ $('#cf').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));f.Image=f.image;delete f.image;f['Title (Bangla)']=withPin(f['Title (Bangla)'],e.target.elements.pin.checked);f['Title (English)']=noPin(f['Title (English)']);delete f.pin;$('#csave').disabled=true;const r=await api('cardSave',{id:c.ID||'',fields:f});
   if(r.ok){toast('কার্ড সেভ হয়েছে');closeAll();cards()}else{$('#csave').disabled=false;$('#cerr').textContent=em(r.error)}}}
 document.addEventListener('click',async e=>{let b=e.target.closest('[data-cedit]');if(b)return cardModal(CARDS[+b.dataset.cedit]);
  b=e.target.closest('[data-cset]');if(b){const [i,status]=b.dataset.cset.split(':');b.disabled=true;const r=await api('cardStatus',{id:CARDS[+i].ID,status});if(r.ok){toast('সেভ হয়েছে');cards()}else{b.disabled=false;toast(em(r.error),1)}return}
