@@ -1075,6 +1075,58 @@ header .brand>span{display:inline!important}
  </div></div>
  <div class="ticker"><a class="ptchip" id="ptChip" href="#salat" aria-label="Prayer times" title="Prayer times"></a><div class="tkw" aria-hidden="true"><div class="track" id="ticker"></div></div></div>
 </header>
+<style>
+.nav .dd,.acct{position:relative}
+.nav .ddb{background:none;border:1px solid transparent;font:inherit;font-size:14px;font-weight:600;color:#fff;padding:7px 9px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.nav .ddb::after{content:" ▾";color:#f2c832}
+.nav .dd.on>.ddb{border-color:#E0B415}
+.ddm{display:none;flex-direction:column;background:var(--deep);border:1px solid #E0B415;border-radius:12px;padding:6px;z-index:90;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.nav .ddm{position:absolute;top:calc(100% + 6px);left:0;min-width:200px}
+.dd.on>.ddm{display:flex}
+.ddm a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.ddm a:hover{background:rgba(255,255,255,.12)}
+.ddm.acm{position:fixed;right:12px;max-width:calc(100vw - 24px)}
+.ddm.acm.show{display:flex}
+.acm a{white-space:normal}
+.bar .happly{display:inline-flex!important}
+.nav.open{flex-wrap:nowrap;max-height:calc(100vh - 140px);overflow-y:auto}
+.nav.open>*{flex:none}
+.nav.open .ddb{width:100%;text-align:left;font-size:15px}
+.nav.open .ddm{position:static;box-shadow:none;margin:2px 0 6px}
+</style>
+<script>
+(function(){
+ var nav=document.getElementById('nav'), log=document.querySelector('header.top a.tool.login'); if(!nav) return;
+ var old={}; nav.querySelectorAll('a').forEach(function(a){old[a.getAttribute('href')]=a});
+ var theme=old['#'];
+ function item(x,bn,en){var a=old[x]?old[x].cloneNode(false):document.createElement('a'); a.href=x; a.removeAttribute('class'); a.setAttribute('data-bn',bn); a.textContent=en; return a}
+ function closeAll(but){var am=document.querySelector('.acm'); if(am&&!(but&&but.classList.contains('acct'))) am.classList.remove('show'); document.querySelectorAll('header.top .dd').forEach(function(d){if(d!==but) d.classList.remove('on')})}
+ function menu(d,list){var m=document.createElement('div'); m.className='ddm'; list.forEach(function(i){m.appendChild(item(i[0],i[1],i[2]))}); d.appendChild(m); return m}
+ var G=[['#home','হোম','Home'],
+  ['কোর্স','Courses',[['#courses','সব কোর্স','All courses'],['#hadiya','হাদিয়া (ফি)','Hadiya (fees)']]],
+  ['কুরআন শিক্ষা','Learn Qur\'an',[['quran.html','কুরআন শরীফ','Qur\'an'],['quran.html#ampara','আমপারা','Ampara'],['qaida.html','কায়দা','Qaida']]],
+  ['দোয়া ও আমল','Duas & practice',[['dua.html','দোয়া ও যিকির','Duas & adhkar'],['hadith.html','হাদিস','Hadith'],['masail.html','জরুরি মাসআলা','Essential rulings'],['#salat','নামাজের সময়','Prayer times'],['amal.html','তাসবিহ ও কিবলা','Tasbih & Qibla']]],
+  ['আমাদের সম্পর্কে','About us',[['#about','একাডেমি পরিচিতি','Our academy'],['#principal','পরিচালক','Principal'],['#faq','প্রশ্নোত্তর','FAQ'],['#contact','যোগাযোগ','Contact']]]];
+ nav.textContent='';
+ G.forEach(function(g){
+  if(g[0].charAt(0)==='#'){nav.appendChild(item(g[0],g[1],g[2]));return}
+  var d=document.createElement('div'),b=document.createElement('button');
+  d.className='dd'; b.type='button'; b.className='ddb'; b.setAttribute('data-bn',g[0]); b.textContent=g[1]; d.appendChild(b); menu(d,g[2]); nav.appendChild(d);
+  b.addEventListener('click',function(){closeAll(d); d.classList.toggle('on')});
+ });
+ if(theme) nav.appendChild(theme);
+ if(log){
+  var w=document.createElement('div'); w.className='dd acct'; log.parentNode.insertBefore(w,log); w.appendChild(log);
+  var m=menu(w,[['#login','অভিভাবক / শিক্ষক / অ্যাডমিন লগইন','Parent / teacher / admin login'],['#member','নতুন সদস্য হোন / সদস্য লগইন','Become a member / member login'],['#track','আমার ভর্তি আবেদনের অবস্থা','My application status']]);
+  m.classList.add('acm'); document.body.appendChild(m);
+  log.addEventListener('click',function(e){e.preventDefault(); e.stopImmediatePropagation(); closeAll(w); m.style.top=(log.getBoundingClientRect().bottom+6)+'px'; m.classList.toggle('show')},true);
+  window.addEventListener('scroll',function(){m.classList.remove('show')},{passive:true});
+ }
+ document.addEventListener('click',function(e){if(!e.target.closest('header.top .dd,.acm')||e.target.closest('.ddm a')) closeAll()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape') closeAll()});
+})();
+</script>
+
 <script>(function(){var h=document.querySelector('header.top');if(!h)return;var f=function(){document.documentElement.style.setProperty('--hdh',h.offsetHeight+'px')};f();if(window.ResizeObserver)new ResizeObserver(f).observe(h);addEventListener('resize',f)})();</script>
 
 <section class="hero band" id="home">
