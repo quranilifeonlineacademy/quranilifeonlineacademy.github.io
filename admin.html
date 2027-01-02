@@ -1651,5 +1651,65 @@ function siteSettings(){const st=D.settings||{};const host=$('#view .grid.c11');
 const syncTh=()=>{const t=$('#themeT');if(t&&window.QL_THEME)t.textContent=QL_THEME.get()==='dark'?'☀️':'🌙'};$('#themeT').onclick=()=>{if(window.QL_THEME)QL_THEME.toggle();syncTh()};document.addEventListener('qltheme',syncTh);syncTh();
 if(TOKEN)start();
 </script>
+<script>
+/* লেখা সাজানো: ফোন/কম্পিউটার প্রিভিউ, সিলেক্ট করে বোল্ড/ইটালিক/আন্ডারলাইন, নিশ্চিত করলে ঘরে বসে */
+(function(){
+ var M={B:'**',STRONG:'**',I:'__',EM:'__',U:'++'};
+ var css=document.createElement('style');
+ css.textContent='.qe-open{display:block;margin:6px 0 10px;border:1.5px solid #00703a;background:#eef7ee;color:#00552c;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}'
+ +'#qe{position:fixed;inset:0;z-index:99999;background:#dfeae2;display:flex;flex-direction:column;color:#14301f}'
+ +'#qe .h{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:#00703a}'
+ +'#qe button,#qf button{font:inherit;font-weight:700;border:1.5px solid #e0b415;background:#fff;color:#00552c;border-radius:10px;padding:8px 14px;cursor:pointer}'
+ +'#qe button.on{background:#e0b415;color:#1c1500}'
+ +'#qe .s{flex:1;overflow:auto;padding:18px 10px}#qe .c{box-sizing:border-box;margin:0 auto;max-width:100%;background:#fff;border:2px solid #00703a;border-radius:16px;padding:16px}'
+ +'#qe .e{outline:0;min-height:120px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;line-height:1.7}'
+ +'#qf{position:fixed;z-index:100000;display:none;gap:6px;background:#00552c;padding:6px;border-radius:12px}';
+ document.head.appendChild(css);
+ function html(t){
+  t=t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  return t.replace(/\*\*([^\n]+?)\*\*/g,'<b>$1</b>').replace(/__([^_\n]+?)__/g,'<i>$1</i>').replace(/\+\+([^\n]+?)\+\+/g,'<u>$1</u>');
+ }
+ function text(n){
+  if(n.nodeType===3) return n.nodeValue.replace(/\u00a0/g,' ');
+  if(n.nodeName==='BR') return '\n';
+  var s=''; n.childNodes.forEach(function(c){s+=text(c)});
+  var m=M[n.nodeName];
+  if(m) s=s.split('\n').map(function(l){var x=l.match(/^(\s*)(.*?)(\s*)$/); return x[2]?x[1]+m+x[2]+m+x[3]:l}).join('\n');
+  if(/^(DIV|P)$/.test(n.nodeName)&&n.previousSibling) s='\n'+s;
+  return s;
+ }
+ function btn(label,fn){var b=document.createElement('button'); b.type='button'; b.textContent=label; b.onmousedown=function(e){e.preventDefault()}; b.onclick=fn; return b}
+ function tools(box){[['বোল্ড','bold'],['ইটালিক','italic'],['আন্ডারলাইন','underline'],['সাধারণ','removeFormat']].forEach(function(x){box.appendChild(btn(x[0],function(){document.execCommand(x[1])}))})}
+ function open(area){
+  var o=document.createElement('div'); o.id='qe'; o.className='notr';
+  var h=document.createElement('div'); h.className='h';
+  var s=document.createElement('div'); s.className='s';
+  var c=document.createElement('div'); c.className='c';
+  var ed=document.createElement('div'); ed.className='e'; ed.contentEditable='true'; ed.dir=area.dir||'auto'; ed.innerHTML=html(area.value);
+  var f=document.createElement('div'); f.id='qf'; f.className='notr'; tools(f);
+  var ph,pc;
+  function size(w,on){c.style.width=w+'px'; c.style.maxWidth='none'; c.style.zoom=Math.min(1,(innerWidth-24)/w); ph.classList.toggle('on',on===ph); pc.classList.toggle('on',on===pc)}
+  ph=btn('📱 ফোন',function(){size(360,ph)}); pc=btn('💻 কম্পিউটার',function(){size(900,pc)});
+  h.append(ph,pc); tools(h);
+  function close(){document.removeEventListener('selectionchange',sel); o.remove(); f.remove()}
+  h.append(btn('বাতিল',close),btn('✔ নিশ্চিত করুন',function(){
+   var v=text(ed).replace(/\n+$/,''), max=area.maxLength;
+   if(max>0&&v.length>max){alert('লেখা বেশি বড় হয়ে গেছে, একটু ছোট করুন।');return}
+   area.value=v; area.dispatchEvent(new Event('input',{bubbles:true})); area.dispatchEvent(new Event('change',{bubbles:true})); close();
+  }));
+  ed.addEventListener('paste',function(e){e.preventDefault(); document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
+  function sel(){
+   var g=getSelection(); if(!g.rangeCount||g.isCollapsed||!ed.contains(g.anchorNode)){f.style.display='none';return}
+   var r=g.getRangeAt(0).getBoundingClientRect(); f.style.display='flex';
+   f.style.left=Math.max(6,Math.min(r.left,innerWidth-f.offsetWidth-6))+'px'; f.style.top=Math.min(r.bottom+44,innerHeight-60)+'px';
+  }
+  document.addEventListener('selectionchange',sel);
+  c.appendChild(ed); s.appendChild(c); o.append(h,s); document.body.append(o,f);
+  if(innerWidth<700) size(360,ph); else size(900,pc);
+ }
+ function add(){document.querySelectorAll('textarea:not([data-qe])').forEach(function(a){a.setAttribute('data-qe',''); var b=document.createElement('button'); b.type='button'; b.className='qe-open notr'; b.textContent='✏️ সাজিয়ে দেখুন'; b.onclick=function(){open(a)}; a.insertAdjacentElement('afterend',b)})}
+ new MutationObserver(add).observe(document.body,{childList:true,subtree:true}); add();
+})();
+</script>
 </body>
 </html>
