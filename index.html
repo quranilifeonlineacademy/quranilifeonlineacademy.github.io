@@ -2037,5 +2037,32 @@ html[data-view=all] .morebar{display:none}
 })();
 </script>
 <script src="season.js?v=8"></script>
+<style>
+/* বর্ডার সবসময় থাকবে না: স্ক্রল করে মাঝখানে এলে বা মাউস রাখলে ছায়াসহ জ্বলে উঠবে */
+.qlb:not(#_):not(#__){border:2px solid transparent!important;outline:0!important;transition:border-color .45s,box-shadow .45s!important}
+.qlb.qlive:not(#_):not(#__),.qlb:not(#_):not(#__):hover{border-color:var(--qlb)!important;box-shadow:0 0 0 1px var(--qlb),0 14px 30px -10px rgba(0,90,48,.55),0 0 18px -4px var(--qlb)!important}
+</style>
+<script>
+(function(){
+ var SEL='a.soc,a.tcard,article.course,article.ctype,.ayah,.baq,.baqm,.dcta,.expl,.formbox,.guide,.pbox,.pt-forb,.pt-side,.pt-w,.qv,.soc.pcard,.step,.svc,.tm,.vrev,.warn,.ytband,.bcard,#latest article';
+ /* সবুজ বর্ডার; পেছনে ব্র্যান্ডের সবুজ থাকলে মিশে যায়, তাই শুধু সেখানে সোনালি; ডার্ক মোডে উজ্জ্বল সবুজ */
+ function color(el){
+  for(var e=el.parentElement;e&&e.nodeType===1;e=e.parentElement){
+   var s=getComputedStyle(e), c=(s.backgroundImage+' '+s.backgroundColor).match(/rgba?\([^)]+\)/g)||[];
+   for(var i=0;i<c.length;i++){var v=c[i].match(/[\d.]+/g).map(Number); if(v.length>3&&v[3]<0.5) continue;
+    if(v[1]>=85&&v[1]>v[0]*2) return '#E0B415';
+    return 0.3*v[0]+0.59*v[1]+0.11*v[2]<90?'#2FAE6C':'#00703A';}
+  }
+  return '#00703A';
+ }
+ var wait=0;
+ var io=new IntersectionObserver(function(l){l.forEach(function(x){x.target.classList.toggle('qlive',x.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});
+ function paint(){wait=0; document.querySelectorAll(SEL).forEach(function(e){e.style.setProperty('--qlb',color(e)); if(!e.classList.contains('qlb')){e.classList.add('qlb'); io.observe(e)}})}
+ function later(){if(!wait) wait=setTimeout(paint,80)}
+ new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+ new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','lang']});
+ addEventListener('hashchange',later); addEventListener('load',later); later();
+})();
+</script>
 </body>
 </html>
