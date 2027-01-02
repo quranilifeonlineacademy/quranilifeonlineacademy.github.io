@@ -135,6 +135,7 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
   + '#latest .lb{position:relative;z-index:1}#latest h3{margin:0;font-size:17px}#latest p{margin:2px 0 0;white-space:pre-line;font-size:14px;line-height:1.55;overflow-wrap:anywhere}#latest small{display:block;color:light-dark(#8a6a00,#f2c832);font-weight:700}'
   + '#latest button{border:1.5px solid #e0b415;background:#00703a;color:#fff;font-family:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:6px 14px;margin-top:8px}'
   + '#latest .ln{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:8px;font-size:14px}#latest .ln button{width:42px;height:42px;padding:0;margin:0;font-size:20px}';
+ const FIX = '#latest{padding-top:18px}@media(min-width:761px){#latest{padding-top:44px}}#latest .lg{box-sizing:content-box;gap:16px;padding:8px 6px 22px;scroll-padding:0 6px}#latest article{text-align:center}#latest h3,#latest p{text-wrap:balance}#latest .lp{margin-bottom:0;padding:0 6px}';
  let fit = () => {}, watch = null;
  function board(){
   clearInterval(timer);
@@ -146,13 +147,13 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
    if (!courses) return;
    sec = document.createElement('section'); sec.id = 'latest'; sec.setAttribute('data-page', 'home');
    courses.parentNode.insertBefore(sec, courses);
-   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+   const st = document.createElement('style'); st.textContent = CSS + FIX; document.head.appendChild(st);
   }
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const svg = (d, cls) => { const h = el('span'); h.innerHTML = '<svg viewBox="0 0 24 24"' + (cls ? ' class="' + cls + '"' : '') + '>' + d + '</svg>'; return h.firstChild; };
   const card = (s, n) => {
-   // আইকন এক এক কার্ডে এক এক জায়গায়: ডানে, বামে, মাঝখানে উপরে, নিচে ডানে
-   const pos = n % 4;
+   // আইকন ও লেখা সব সময় মাঝখানে
+   const pos = 2;
    const c = s[lang] || s.bn, a = el('article', '', (s.pin ? 'pin ' : '') + 'p' + pos), d = iconOf(noPin(s.bn.title) + ' ' + s.bn.text);
    const icon = () => { const h = el('span', '', 'li'); h.appendChild(svg(d)); return h; };
    // নিজের দেওয়া ছবি থাকলে পুরো চওড়ায় উপরে, না থাকলে ছোট আইকন
@@ -162,7 +163,8 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
    const mark = src ? null : icon();
    if (mark && pos !== 3) a.appendChild(mark);
    const b = el('div', '', 'lb');
-   if (s.pin) b.appendChild(el('small', bn ? '📌 গুরুত্বপূর্ণ সংবাদ' : '📌 Important news'));
+   // পিনের শিরোনাম কার্ডের বিষয় থেকে নিজে ঠিক হবে
+   if (s.pin) { const t = noPin(s.bn.title) + ' ' + s.en.title; const k = /শুভেচ্ছা|মুবারক|মোবারক|mubarak|greeting|happy|new year/i.test(t) ? ['🌙 শুভেচ্ছা বার্তা','🌙 Greetings'] : /ভর্তি|admission/i.test(t) ? ['📌 ভর্তি নোটিশ','📌 Admission notice'] : ['📌 গুরুত্বপূর্ণ নোটিশ','📌 Important notice']; b.appendChild(el('small', bn ? k[0] : k[1])); }
    if (s.start) b.appendChild(el('small', (bn ? 'শুরু: ' : 'Starts: ') + nice(s.start, loc)));
    else if (s.date === today) b.appendChild(el('small', (bn ? 'আজকের আপডেট · ' : 'Updated today · ') + nice(today, loc)));
    b.appendChild(el('h3', noPin(c.title))); b.appendChild(el('p', c.text));

@@ -1077,6 +1077,9 @@ header .brand>span{display:inline!important}
 </header>
 <style>
 .nav .dd,.acct{position:relative}
+header.top .acct,header.top .acct:hover{background:none!important;border:0!important;box-shadow:none!important;transform:none!important;padding:0!important;border-radius:12px}
+header.top a.tool.login{border-radius:12px!important;overflow:hidden;outline-offset:0}
+.ql-card p{white-space:pre-line;text-align:center;text-wrap:balance}
 .nav .ddb{background:none;border:1px solid transparent;font:inherit;font-size:14px;font-weight:600;color:#fff;padding:7px 9px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .nav .ddb::after{content:" ▾";color:#f2c832}
 .nav .dd.on>.ddb{border-color:#E0B415}
@@ -2038,7 +2041,7 @@ html[data-view=all] .morebar{display:none}
     .observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
-<script src="season.js?v=9"></script>
+<script src="season.js?v=10"></script>
 <style>
 /* বর্ডার সবসময় থাকবে না: স্ক্রল করে মাঝখানে এলে বা মাউস রাখলে ছায়াসহ জ্বলে উঠবে */
 .qlb:not(#_):not(#__){border:2px solid transparent!important;outline:0!important;transition:border-color .45s,box-shadow .45s!important}
@@ -2058,8 +2061,10 @@ html[data-view=all] .morebar{display:none}
   return '#00703A';
  }
  var wait=0;
- var io=new IntersectionObserver(function(l){l.forEach(function(x){x.target.classList.toggle('qlive',x.isIntersecting)})},{rootMargin:'-30% 0px -30% 0px'});
- function paint(){wait=0; document.querySelectorAll(SEL).forEach(function(e){e.style.setProperty('--qlb',color(e)); if(!e.classList.contains('qlb')){e.classList.add('qlb'); io.observe(e)}})}
+ /* ফোনে স্ক্রল করলে শুধু মাঝখানের কার্ডে বর্ডার; কম্পিউটারে শুধু মাউস রাখলে */
+ var touch=matchMedia('(hover: none)').matches;
+ var io=new IntersectionObserver(function(l){l.forEach(function(x){x.target.classList.toggle('qlive',x.isIntersecting)})},{rootMargin:'-49% 0px -49% 0px'});
+ function paint(){wait=0; document.querySelectorAll(SEL).forEach(function(e){e.style.setProperty('--qlb',color(e)); if(!e.classList.contains('qlb')){e.classList.add('qlb'); if(touch) io.observe(e)}})}
  function later(){if(!wait) wait=setTimeout(paint,80)}
  new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
  new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','lang']});
