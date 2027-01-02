@@ -35,7 +35,7 @@ const CARD_BATCH = true;     // খোলা ব্যাচের কার্�
   // ২. ভর্তি খোলা আছে এমন ব্যাচ
   if (CARD_BATCH) (d.batches || []).filter(b => !b.full && !(isDate(b.startDate) && String(b.startDate).slice(0,10) < today)).forEach(b => {
    const when = isDate(b.startDate) ? new Date(String(b.startDate).slice(0,10) + 'T12:00:00+06:00') : null;
-   const line = loc => [b.name, b.course, when ? (loc === 'bn-BD' ? 'ক্লাস শুরু ' : 'Starts ') + when.toLocaleDateString(loc, {day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Dhaka'}) : '', b.desc].filter(Boolean).join('\n');
+   const line = loc => [(loc === 'en-GB' && b.nameEn) || b.name, b.course, when ? (loc === 'bn-BD' ? 'ক্লাস শুরু ' : 'Starts ') + when.toLocaleDateString(loc, {day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Dhaka'}) : '', (loc === 'en-GB' && b.descEn) || b.desc].filter(Boolean).join('\n');
    const c = pair('ভর্তি চলছে', line('bn-BD'), 'ব্যাচে ভর্তি হোন', 'Join this batch', 'Admission open', line('en-GB'));
    c.key = 'batch-' + b.id;
    // ব্যাচের ছবির ঘরের শুরুতে 📌 থাকলে কার্ডটি পিন করা

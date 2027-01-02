@@ -209,7 +209,7 @@
   function onInput(e) { e.currentTarget.classList.add('dirty'); dirty[e.currentTarget.dataset.k] = e.currentTarget; count(); }
   function save() {
     capture();
-    var items = Object.keys(dirty).map(function (k) { var el = dirty[k]; return { key: k, en: el.dataset.en, bn: el.dataset.bn }; });
+    var items = Object.keys(dirty).map(function (k) { var el = dirty[k]; var o = el.qlOrig || {}; return { key: k, en: el.dataset.bn !== o.bn && el.dataset.en === o.en ? '' : el.dataset.en, bn: el.dataset.bn }; });
     if (!items.length) { toast('কোনো বদল নেই।'); return; }
     var b = bar.querySelector('.sv'); b.disabled = true; b.textContent = 'সেভ হচ্ছে...';
     post({ action: 'saveContent', token: getTok(), items: JSON.stringify(items) }).then(function (r) {

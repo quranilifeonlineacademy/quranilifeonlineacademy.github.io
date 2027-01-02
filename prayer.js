@@ -121,7 +121,7 @@
     var b = bangla(y[0], y[1], y[2]);
     return {
       en: bn() ? WD_BN[wd] + ', ' + num(y[2]) + ' ' + GM_BN[y[1] - 1] + ' ' + num(y[0]) : new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: S.tz }).format(now),
-      bangla: num(b.d) + ' ' + BMONTH[b.m] + ' ' + num(b.y) + (bn() ? ' বঙ্গাব্দ · ' + BSEASON[b.m] : ' BS'),
+      bangla: num(b.d) + ' ' + (bn() ? BMONTH[b.m] : ['Boishakh','Joishtho','Asharh','Srabon','Bhadro','Ashwin','Kartik','Ogrohayon','Poush','Magh','Falgun','Choitro'][b.m]) + ' ' + num(b.y) + (bn() ? ' বঙ্গাব্দ · ' + BSEASON[b.m] : ' BS'),
       hijri: hijri(now)
     };
   }

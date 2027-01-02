@@ -263,6 +263,10 @@ html[data-ql=dark] .sg.ok:hover,html[data-ql=dark] .sg.on{background:#163a24}htm
 <script src="config.js"></script>
 <script>
 const DICT=[
+['ব্যাচের নাম (English), খালি রাখলে নিজে অনুবাদ হবে','Batch name (English), auto-translated if left empty'],
+['ছোট বর্ণনা (English), না লিখলেও চলবে','Short description (English), optional'],
+['কতদিন চলবে (English), না লিখলেও চলবে','Course length (English), optional'],
+['ইংরেজি লেখা সেভ হয়নি: ','English text was not saved: '],
 ['পাসওয়ার্ড "—" দেখালে সেটা আগের সিস্টেমে তৈরি, তাই জানা নেই। "পাসওয়ার্ড" বাটন দিয়ে নতুন দিলে এখানে দেখা যাবে।','If a password shows "—", it was made in the old system and is unknown. Set a new one with the "Password" button and it will show here.'],
 ['Super admin সব করতে পারে। Employee শুধু অনুমতি পাওয়া বিভাগ দেখে। Teacher শুধু নিজের শিক্ষার্থী আর ক্লাস দেখে, কারো যোগাযোগের তথ্য দেখে না।','Super admins can do everything. Employees see only the sections they are allowed. Teachers see only their own students and classes, never anyone\'s contact details.'],
 ['ওয়েবসাইটের একদম উপরে যে হলুদ লাইনে লেখাগুলো চলতে থাকে, সেগুলো এখানে বদলান। বাংলা আর English দুটোই দিন।','Edit the lines that scroll in the yellow bar at the very top of the website. Fill in both Bangla and English.'],
@@ -1175,6 +1179,7 @@ function batches(){const B=D.batches||[],S=D.students||[];
 function batchModal(b){b=b||{Duration:45,Status:'Open'};const ds=String(b['Class days']||'').split(',');const S=D.students||[];const mem=S.filter(x=>x['Batch ID']===b.ID).map(x=>x.ID);
  openModal(`<h3>${b.ID?'ব্যাচ এডিট · '+esc(b.ID):'নতুন ব্যাচ'}</h3><form id="bf"><div class="f2">
   <label class="fld"><span>ব্যাচের নাম *</span><input name="Name" required value="${esc(b.Name)}" placeholder="যেমন: নূরানী সন্ধ্যা ব্যাচ (ছেলে)"></label>
+  <label class="fld full"><span>ব্যাচের নাম (English), খালি রাখলে নিজে অনুবাদ হবে</span><input name="nameEn" value="${esc(b['Name (English)'])}" placeholder="Ramadan Quran Course"></label>
   <label class="fld"><span>কোর্স</span><input name="Course" list="bcl" value="${esc(b.Course)}"><datalist id="bcl"><option value="Special Quran Learning Course – From Basic Level"><option value="Special Quran Learning Course – For Students with Basic Knowledge"><option value="Tafsirul Quran Class"></datalist></label>
   <label class="fld"><span>শিক্ষক</span><select name="Teacher ID"><option value="">এখনো ঠিক হয়নি</option>${teachers().map(t=>`<option value="${esc(t.ID)}" ${b['Teacher ID']===t.ID?'selected':''}>${esc(t.Name)}</option>`).join('')}</select></label>
   <label class="fld"><span>সর্বোচ্চ শিক্ষার্থী</span><input name="Capacity" inputmode="numeric" value="${esc(b.Capacity)}" placeholder="যেমন: 6"></label>
@@ -1186,6 +1191,8 @@ function batchModal(b){b=b||{Duration:45,Status:'Open'};const ds=String(b['Class
   <label class="fld"><span>কতদিন চলবে</span><input name="Length" value="${esc(b.Length)}" placeholder="যেমন: ৩ মাস"></label>
   <label class="fld full"><span>ব্যাচে কী কী থাকবে (প্রতি লাইনে একটি)</span><textarea name="Includes" rows="4" placeholder="যেমন:&#10;সহীহ তিলাওয়াত ও তাজবীদ&#10;প্রতিদিনের মাসআলা">${esc(b.Includes)}</textarea></label>
   <label class="fld full"><span>ছোট বর্ণনা (ওয়েবসাইটে দেখাবে)</span><textarea name="Description" rows="2">${esc(b.Description)}</textarea></label>
+  <label class="fld full"><span>ছোট বর্ণনা (English), না লিখলেও চলবে</span><input name="descEn" value="${esc(b['Desc (English)'])}" placeholder=""></label>
+  <label class="fld"><span>কতদিন চলবে (English), না লিখলেও চলবে</span><input name="lengthEn" value="${esc(b['Length (English)'])}" placeholder="3 months"></label>
   <label class="fld full"><span>এই ব্যাচের WhatsApp গ্রুপ লিংক</span><input name="WhatsApp group" value="${esc(b['WhatsApp group'])}" placeholder="https://chat.whatsapp.com/..."></label>
   <label class="fld"><span>অনলাইন পেমেন্ট</span><select name="payOn"><option value="NO">বন্ধ</option><option value="YES" ${String(b['Online pay']).toUpperCase()==='YES'?'selected':''}>চালু</option></select></label>
   <label class="fld"><span>কোর্স ফি (টাকা)</span><input name="payFee" inputmode="numeric" value="${esc(b.Fee||'')}" placeholder="যেমন: 500"></label>
@@ -1196,9 +1203,9 @@ function batchModal(b){b=b||{Duration:45,Status:'Open'};const ds=String(b['Class
   ${pinBox(batchPinned(b))}
   <p class="err" id="berr"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">সেভ করুন</button><button class="btn ghost" type="button" data-close>বাতিল</button>${b.ID&&isSA()?'<button class="btn red" type="button" id="bdel" style="margin-left:auto">ব্যাচ মুছুন</button>':''}</div></form>`);
  $('#bq').oninput=e=>{const q=e.target.value.toLowerCase();$$('#bml label').forEach(l=>l.style.display=l.dataset.n.includes(q)?'':'none')};
- $('#bf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const f=Object.fromEntries(fd);f['Class days']=fd.getAll('cd').join(',');delete f.cd;const members=fd.getAll('mem');delete f.mem;const cardPic=withPin(f.image||'',e.target.elements.pin.checked).trim();delete f.image;delete f.pin;
+ $('#bf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);const f=Object.fromEntries(fd);f['Class days']=fd.getAll('cd').join(',');delete f.cd;const members=fd.getAll('mem');delete f.mem;const cardPic=withPin(f.image||'',e.target.elements.pin.checked).trim();delete f.image;delete f.pin;const en={nameEn:f.nameEn,descEn:f.descEn,lengthEn:f.lengthEn};delete f.nameEn;delete f.descEn;delete f.lengthEn;[['nameEn','Name','Name (English)'],['descEn','Description','Desc (English)'],['lengthEn','Length','Length (English)']].forEach(([k,bnKey,enKey])=>{if(b.ID&&String(f[bnKey]||'')!==String(b[bnKey]||'')&&en[k]===String(b[enKey]||''))en[k]=''});
   f['WhatsApp group']=(f['WhatsApp group']||'').trim();if(f['WhatsApp group']&&!/^https:\/\/chat\.whatsapp\.com\//.test(f['WhatsApp group'])){$('#berr').textContent='WhatsApp গ্রুপ লিংক https://chat.whatsapp.com/ দিয়ে শুরু হতে হবে';return}
-    const btn=e.target.querySelector('.btn');btn.disabled=true;const r=await api('batchSave',b.ID?{id:b.ID,fields:f,members}:{fields:f,members});if(r.ok){const pc=await api('batchPic',{id:r.id||b.ID,image:cardPic});if(!pc.ok)toast('ছবি সেভ হয়নি: '+em(pc.error),1);const fee=String(f.payFee||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g,'');const pr=await api('paySave',{id:r.id||b.ID,pay:f.payOn,fee});if(!pr.ok){btn.disabled=false;b.ID=r.id||b.ID;toast('ব্যাচ সেভ হয়েছে, কিন্তু পেমেন্ট সেটিং সেভ হয়নি। Apps Script-এ New version Deploy করুন।');return}}btn.disabled=false;
+    const btn=e.target.querySelector('.btn');btn.disabled=true;const r=await api('batchSave',b.ID?{id:b.ID,fields:f,members}:{fields:f,members});if(r.ok){const pc=await api('batchPic',{id:r.id||b.ID,image:cardPic});if(!pc.ok)toast('ছবি সেভ হয়নি: '+em(pc.error),1);const pe=await api('batchEn',{id:r.id||b.ID,...en});if(!pe.ok)toast('ইংরেজি লেখা সেভ হয়নি: '+em(pe.error),1);const fee=String(f.payFee||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g,'');const pr=await api('paySave',{id:r.id||b.ID,pay:f.payOn,fee});if(!pr.ok){btn.disabled=false;b.ID=r.id||b.ID;toast('ব্যাচ সেভ হয়েছে, কিন্তু পেমেন্ট সেটিং সেভ হয়নি। Apps Script-এ New version Deploy করুন।');return}}btn.disabled=false;
   if(r.ok){toast('ব্যাচ সেভ হয়েছে');closeAll();await load();if(PAGE!=='cards')location.hash='#batches'}else $('#berr').textContent=em(r.error)};
  const d=$('#bdel');if(d)d.onclick=async()=>{if(!confirm('ব্যাচটি মুছে যাবে। সদস্যরা One-to-one হিসেবে থেকে যাবে। মুছবেন?'))return;const r=await api('batchDelete',{id:b.ID});if(r.ok){toast('মুছে ফেলা হয়েছে');closeAll();load()}else toast(em(r.error),1)}}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-batch]');if(r)batchModal((D.batches||[]).find(b=>b.ID===r.dataset.batch))});
