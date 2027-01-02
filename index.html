@@ -2065,5 +2065,26 @@ html[data-view=all] .morebar{display:none}
  addEventListener('hashchange',later); addEventListener('load',later); later();
 })();
 </script>
+<style>
+/* কোনা ঠিক করা: ঘুরতে থাকা/কাটা পড়া ঘরের কার্ডে আভা ভেতরের দিকে, লগইনের চারকোনা আভা বন্ধ */
+.qlb.qlin:not(#_):not(#__):not(#___){box-shadow:none!important}
+.qlb.qlin.qlive:not(#_):not(#__):not(#___),.qlb.qlin:not(#_):not(#__):not(#___):hover{box-shadow:inset 0 0 0 1px var(--qlb)!important}
+header .dd.acct:not(#_){box-shadow:none!important;background:none!important}
+/* কম্পিউটারে বর্ডার শুধু মাউস রাখলে; মাউস সরালে চলে যাবে। ফোনে আগের মতোই মাঝখানে এলে */
+@media(hover:hover){.qlb.qlb.qlive:not(#_):not(#__):not(#___):not(:hover){border-color:transparent!important;box-shadow:none!important}}
+</style>
+<script>
+/* কার্ড যদি তার ঘরের কিনারার একদম কাছে থাকে, বাইরের আভা কেটে চারকোনা দেখায় */
+(function(){
+ function cut(e){var r=e.getBoundingClientRect(); if(!r.width)return false;
+  for(var p=e.parentElement;p&&p!==document.body;p=p.parentElement){var c=getComputedStyle(p); if(c.overflowX==='visible')continue;
+   var b=p.getBoundingClientRect(); if(r.left-b.left<22||b.right-r.right<22||r.top-b.top<22||b.bottom-r.bottom<22)return true}
+  return false}
+ var t=0; function run(){t=0; document.querySelectorAll('.qlb').forEach(function(e){e.classList.toggle('qlin',cut(e))})}
+ function later(){if(!t)t=setTimeout(run,200)}
+ new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
+ addEventListener('resize',later); addEventListener('load',later); addEventListener('hashchange',later); later();
+})();
+</script>
 </body>
 </html>
